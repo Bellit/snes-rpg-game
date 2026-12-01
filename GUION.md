@@ -1,0 +1,168 @@
+# Crónicas de Brezal: guion
+
+> Documento de trabajo. Contiene **todos los spoilers**. Los nombres son propuestas y se pueden cambiar.
+
+## La premisa
+
+En el valle de Brezal los días son cada año más cortos. Un joven sin memoria despierta en el bosque de musgo con una espada y una cinta verde con un sol bordado. El sabio de la aldea le cuenta la leyenda: cuatro **Luces del Alba** escondidas en el valle mantienen el sol atado a Brezal, y solo reuniéndolas se evitará la noche eterna.
+
+El joven acepta la misión. No sabe que es precisamente lo que vino a impedir.
+
+## El mundo
+
+**El valle de Brezal.** Un valle verde rodeado de montañas y de la **Bruma Gris**, una niebla que nadie que la haya cruzado ha vuelto a atravesar. Los aldeanos creen que más allá no hay nada.
+
+**El Gran Ocaso.** Cada otoño los días se acortan un poco más. Al atardecer, las criaturas del bosque se vuelven agresivas. Los aldeanos lo llaman «la hora del musgo».
+
+**Las cuatro Luces del Alba.** Cristales que guardan la luz del sol, cada uno en su santuario:
+
+| Luz | Santuario | Episodio |
+|---|---|---|
+| Luz de Ámbar | Cueva de cristal | 1 |
+| Luz de Rocío | Lago Sereno | 2 |
+| Luz de Piedra | Ruinas del Reloj de Sol | 3 |
+| Luz de Viento | Cumbre de los Vientos | 4 |
+
+La leyenda dice que **la luz quema cualquier mano** que intente arrancarla de su altar.
+
+**La verdad (no se descubre hasta el episodio 5).** Hace trescientos años, un invierno terrible asoló el mundo. Los **Guardianes del Alba**, dirigidos por Tobías, forjaron los cristales para **robar el calor del sol** y encerrarlo en el valle, y alzaron la Bruma para ocultarlo. Brezal sobrevivió, pero el resto del mundo, las **Tierras del Crepúsculo**, quedó en un atardecer helado que dura ya tres siglos. El sol, encadenado, se apaga poco a poco: por eso los días se acortan.
+
+## Personajes
+
+**Aren** (el héroe). No recuerda nada, ni siquiera su nombre: se lo dice Tobías. Es valiente y curioso, y le cuesta quedarse quieto. Lleva una cinta verde con un sol bordado.
+*En realidad:* viene de más allá de la Bruma. Es el hermano pequeño de Nyra y cruzó al valle para romper los cristales. Tobías le borró la memoria con la Luz de Ámbar.
+
+**Abuelo Tobías.** El anciano sabio de Brezal, cariñoso y paciente. Todos lo conocen de toda la vida… y nadie recuerda haberlo visto joven.
+*En realidad:* es el último de los Guardianes del Alba y lleva trescientos años vivo gracias a la luz robada. Quiere completar el **Alba Eterna**: absorber el sol entero dentro del valle para que en Brezal sea mediodía para siempre, aunque el resto del mundo se hunda en la noche. Los Guardianes no pueden tocar los cristales una vez colocados; alguien de fuera sí. Por eso necesita a Aren.
+*No es malvado:* ama a su gente y tiene miedo. Su arco es el de alguien que hizo algo terrible por amor y no supo parar.
+
+**Nyra, la Dama del Ocaso.** Una figura encapuchada que aparece en los santuarios rodeada de lechuzas de sombra. Al principio parece la villana: intenta llevarse los cristales e impedir que Aren los reúna.
+*En realidad:* es la hermana mayor de Aren y la líder de los exiliados del Crepúsculo. Quiere liberar el sol. Cuando ve la cinta de Aren lo reconoce, pero él no la recuerda.
+
+**Marta.** La madre de Pip. Práctica, protectora, con carácter. En la segunda mitad es quien organiza a los aldeanos que despiertan del hechizo.
+
+**Pip.** El hijo de Marta, de 9 años. Travieso, curioso y más listo de lo que parece. Es el primero en notar que algo no cuadra con Tobías, y acaba siendo el compañero inseparable de Aren.
+
+**Secundarios por crear:** la herrera de Brezal (mejora la espada), el barquero del Lago Sereno y el anciano de Velaluna (el pueblo de los exiliados).
+
+## El giro argumental
+
+Durante los cuatro primeros episodios el jugador cree que la historia es la clásica: el héroe reúne cristales para salvar el mundo de la oscuridad. En el **episodio 5**, durante la Fiesta de la Cosecha, Tobías coloca las cuatro Luces en el altar y empieza el **Alba Eterna**:
+
+- El sol se detiene en lo alto.
+- Los aldeanos se quedan **congelados en la luz**, inmóviles.
+- Más allá de la Bruma, el mundo se apaga.
+
+Tobías le confiesa a Aren que él lo trajo, que le borró la memoria y que nunca fue «un viajero».
+
+La segunda mitad del juego le da la vuelta a todo: **la oscuridad no era el enemigo**, y la «villana» era su hermana.
+
+### Pistas sembradas antes del giro
+
+Cada episodio deja una pequeña pista para que el giro sea sorprendente pero justo:
+
+1. **Episodio 1:** Tobías dice «Hacía lunas que nadie cruzaba el bosque»… pero llama a Aren por su nombre antes de que nadie se lo diga. Y la Luz de Ámbar **no quema** a Aren, aunque la leyenda dice que quema cualquier mano.
+2. **Episodio 2:** Nyra ve la cinta de Aren y se queda paralizada: «¿De dónde has sacado eso?». Huye sin atacarle.
+3. **Episodio 3:** Los murales de las ruinas muestran a los Guardianes con **el bastón de Tobías** y, al fondo, un mundo oscuro más allá de las montañas.
+4. **Episodio 4:** Durante la fiesta, Pip comenta que la sombra del abuelo Tobías no aparece a la luz de las hogueras. Nadie le hace caso.
+
+## Los 8 episodios
+
+Cada episodio es un capítulo jugable de unos 20-40 minutos: una zona nueva o ampliada, un enemigo o mecánica nueva, un objeto o habilidad nueva, un jefe y un momento de historia. Se pueden ir haciendo uno a uno.
+
+### Episodio 1: El despertar en el musgo
+- **Historia:** Aren despierta en el bosque sin recuerdos y llega a Brezal. Tobías lo acoge y le cuenta la leyenda de las Luces. Marta busca a Pip, que se ha escapado a la cueva de cristal. Aren lo encuentra al fondo, atrapado junto al altar de la Luz de Ámbar, protegido por un guardián. La luz no le quema. Al volver, Tobías sonríe: «Así que la luz te acepta…».
+- **Zonas:** bosque de musgo (tutorial), Brezal y la cueva de cristal, convertida en una mazmorra con varias salas.
+- **Nuevo en el juego:** **cofres**, **llaves y puertas cerradas**, corazones que sueltan los enemigos y un contenedor de corazón (vida máxima +1).
+- **Enemigos nuevos:** murciélagos de cristal (vuelo en picado).
+- **Jefe:** **el Guardián de Cuarzo**, un gólem de cristal que lanza esquirlas. Solo es vulnerable con el ataque cargado cuando abre el pecho.
+- **Música nueva:** tema del jefe.
+- **Ya hecho:** el bosque, Brezal, la cueva (sin mazmorra), los aldeanos, el combate, el sonido.
+
+### Episodio 2: El lago de los susurros
+- **Historia:** el siguiente santuario está bajo el Lago Sereno. Un barquero lleva a Aren a la isla del templo. Allí aparece por primera vez la Dama del Ocaso, con sus lechuzas de sombra; ve la cinta de Aren y huye. Aren consigue la Luz de Rocío.
+- **Zonas:** orillas del lago y templo sumergido.
+- **Nuevo:** el **brazalete de raíz** para empujar y arrastrar bloques. Puzles de corrientes y niveles de agua.
+- **Enemigos:** ranas saltarinas y lechuzas de sombra.
+- **Jefe:** **la Anguila de Nenúfar**, que surge del agua en distintos puntos.
+
+### Episodio 3: Las ruinas del reloj de sol
+- **Historia:** unas ruinas antiguas al pie de la montaña. Los murales cuentan la historia de los Guardianes, aunque Aren no la entiende del todo. Primer duelo corto contra Nyra, que le suplica que no siga. Luz de Piedra.
+- **Zonas:** ruinas con salas oscuras.
+- **Nuevo:** la **linterna del Alba**, para iluminar salas oscuras y revelar murales y pasadizos. Puzles con las sombras de un reloj de sol.
+- **Enemigos:** estatuas que se mueven cuando no las miras.
+- **Jefe:** **el Centinela del Gnomon**, una estatua gigante que gira con el sol.
+
+### Episodio 4: La cumbre de los vientos
+- **Historia:** Brezal celebra la Fiesta de la Cosecha y Pip ve algo raro en Tobías. Aren sube a la cumbre a por la última Luz. Arriba le espera Nyra, que le cuenta que viene de más allá de la Bruma, que el valle le está robando el sol al mundo y que él también viene de allí. Aren no la cree. Combaten, Nyra cae al vacío y Aren vuelve con la cuarta Luz.
+- **Zonas:** sendero de montaña con viento y la cima.
+- **Nuevo:** las **botas de viento**, que dan un impulso en la carrera para saltar huecos.
+- **Enemigos:** cabras de roca que embisten y ráfagas de viento que empujan.
+- **Jefe:** **Nyra**. Un duelo, no una pelea para matar.
+
+### Episodio 5: El Alba Eterna *(el giro)*
+- **Historia:** en el altar de la fiesta, Tobías coloca las cuatro Luces. El sol se detiene, los aldeanos se congelan en la luz y Tobías confiesa la verdad. Crea un **reflejo de luz de Aren** para detenerlo. Pip, que se había escondido en la cueva, se libra del hechizo. Nyra, que sobrevivió a la caída, rompe la Bruma lo justo para sacar a Aren y a Pip del valle. Al cruzar, Aren **recupera la memoria**: Nyra es su hermana.
+- **Zonas:** Brezal congelado en luz blanca (la misma aldea con otra paleta, sin música, en silencio).
+- **Jefe:** **el Reflejo de Aren**, que copia tus ataques, incluido el giro.
+- **Episodio corto e intenso.** Es el momento emocional central del juego.
+
+### Episodio 6: Las tierras del crepúsculo
+- **Historia:** al otro lado de la Bruma, un mundo helado en un atardecer perpetuo. Velaluna, el pueblo de los exiliados. Aren entiende lo que hizo y lo que sacrificó al venir. Nyra le enseña a usar el **manto del Ocaso**. Para volver a la Torre del Alba tienen que entrar al valle por debajo, por las Raíces del Mundo.
+- **Zonas:** llanura helada, Velaluna y un bosque de cristales de hielo.
+- **Nuevo:** el **manto del Ocaso**, para **cambiar entre día y noche** en ciertas zonas. De noche aparecen caminos, puentes de sombra y criaturas distintas. Esta es la mecánica principal de la segunda mitad.
+- **Enemigos:** lobos de escarcha y espíritus de luz robada.
+- **Jefe:** **el Lobo del Invierno Largo**.
+
+### Episodio 7: Las raíces del mundo
+- **Historia:** un viaje subterráneo bajo la Bruma hasta los cimientos de la Torre del Alba, que ha surgido en el centro de Brezal. Por el camino, Aren libera a Marta y a otros aldeanos congelados, que se unen para ayudar. Nyra resulta herida protegiendo a Pip, y Aren sigue solo.
+- **Zonas:** cavernas de raíces luminosas y la base de la torre.
+- **Nuevo:** puzles que combinan día y noche con los objetos anteriores (brazalete, linterna y botas).
+- **Jefes:** **los dos últimos Guardianes**, ecos de luz de los compañeros de Tobías.
+
+### Episodio 8: El amanecer compartido
+- **Historia:** la cima de la Torre del Alba. Tobías, fundido con el sol robado, se convierte en el **Custodio del Alba**. Aren no destruye las Luces: con el manto del Ocaso **devuelve su luz al cielo**. La Bruma se disuelve y, por primera vez en trescientos años, amanece en todo el mundo a la vez. Tobías, convertido en luz, le pide perdón a Brezal y se queda en el cielo como el lucero del alba.
+- **Zonas:** la torre (subida vertical) y la cima.
+- **Jefe final en tres fases:**
+  1. El Custodio de día.
+  2. El Custodio de noche, combatiendo con el manto.
+  3. Tobías ya sin fuerzas: no se le ataca, se le habla.
+- **Final:** Brezal y Velaluna se encuentran. Epílogo con Aren, Nyra, Pip y Marta viendo amanecer.
+
+## Progresión de habilidades
+
+| Episodio | Objeto o habilidad | Para qué sirve |
+|---|---|---|
+| (ya) | Espada, carga y carrera | Combate básico y moverse rápido |
+| 1 | Llaves | Abrir puertas en las mazmorras |
+| 2 | Brazalete de raíz | Empujar y arrastrar bloques |
+| 3 | Linterna del Alba | Iluminar salas y ver lo oculto |
+| 4 | Botas de viento | Saltar huecos en carrera |
+| 6 | Manto del Ocaso | Cambiar día y noche |
+| 8 | Las cuatro Luces, devueltas | El final |
+
+Cada objeto nuevo sirve también en las zonas anteriores, para volver y encontrar secretos (contenedores de corazón).
+
+## Tono y temas
+
+- **Tono:** cálido y luminoso en la primera mitad y melancólico en la segunda, con esperanza al final. Hay humor ligero gracias a Pip.
+- **Temas:**
+  - El miedo a perder lo que amas puede hacer que lo destruyas.
+  - Ninguna luz es buena si se le roba a otro.
+  - La memoria y la identidad: Aren se elige a sí mismo.
+- **Paleta por mitades:**
+  - Primera mitad: verdes, dorados y cielos de tarde.
+  - Episodio 5: blanco quemado.
+  - Segunda mitad: violetas, azules fríos y luces cálidas en Velaluna.
+
+## Notas de producción
+
+Lo que hace falta construir para poder contar esta historia, por orden aproximado:
+
+1. **Sistema de eventos e indicadores** (por ejemplo, «Pip rescatado» o «Luz de Ámbar conseguida»): los diálogos y las puertas cambian según lo que has hecho.
+2. **Escenas con diálogo** sin control del jugador: personajes que caminan y hablan.
+3. **Mazmorras de varias salas** con cofres, llaves y puertas.
+4. **Jefes** con varios ataques y su música.
+5. **Gráficos por zona:** cargar los sprites de cada zona por separado (ahora la memoria de sprites está llena).
+6. **Guardar partida** en la memoria con pila del cartucho.
+7. **ROM más grande:** el juego completo necesitará entre 1 y 2 MB (ahora ocupa 256 KB).
+8. **El cambio día/noche** (episodio 6): cambiar de paleta en tiempo real, algo que la SNES hace muy bien.
