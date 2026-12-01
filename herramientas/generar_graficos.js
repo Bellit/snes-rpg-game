@@ -70,9 +70,9 @@ rect(cueva, 15, 27, 16, 27, 'C');
 rect(cueva, 14, 9, 17, 17, ':');
 rect(cueva, 4, 3, 27, 9, ':');
 rect(cueva, 3, 12, 9, 24, ':');
-rect(cueva, 10, 15, 11, 16, ':');
+rect(cueva, 10, 15, 13, 16, ':'); // passage between the west room and the central corridor
 rect(cueva, 22, 12, 28, 20, ':');
-rect(cueva, 20, 14, 21, 15, ':');
+rect(cueva, 18, 14, 21, 15, ':'); // passage between the east room and the central corridor
 varios(cueva, [[6, 4], [25, 4], [4, 13], [27, 19], [20, 5], [8, 23], [23, 13]], 'k');
 rect(cueva, 14, 12, 14, 13, '#'); // the corridor narrows where the locked door is
 rect(cueva, 17, 12, 17, 13, '#');
@@ -107,6 +107,29 @@ function escribirZona(nombre, z, r) {
   console.log(`  ${nombre}: ${r.numTiles} tiles, ${r.pal.length / 32} paleta(s)${r.corregidos ? `, ${r.corregidos} tiles ajustados de paleta` : ''}`);
   return r;
 }
+
+// ---------------------------------------------------------------- reachability
+// Checks that, walking from the entrance, the important points can be reached (in blocks).
+// 'cerrados' = blocks that are still closed off (for example a locked door).
+function comprobarAlcance(nombre, z, inicio, objetivos, cerrados = []) {
+  const bloqueado = new Set(cerrados.map(([x, y]) => x + ',' + y));
+  const visto = new Set([inicio.join(',')]), cola = [inicio];
+  while (cola.length) {
+    const [x, y] = cola.shift();
+    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+      const nx = x + dx, ny = y + dy, k = nx + ',' + ny;
+      if (nx < 0 || ny < 0 || nx >= ANCHO || ny >= ALTO || visto.has(k) || bloqueado.has(k) || !PASABLE.has(z[ny][nx])) continue;
+      visto.add(k);
+      cola.push([nx, ny]);
+    }
+  }
+  for (const [x, y, que] of objetivos) if (!visto.has(x + ',' + y)) throw new Error(`${nombre}: no se puede llegar andando a ${que} (bloque ${x}, ${y})`);
+}
+const PUERTA_CUEVA = [[15, 12], [16, 12]];
+comprobarAlcance('cueva', cueva, [15, 25], [[5, 15, 'el cofre de la llave'], [26, 15, 'el cofre del corazón'], [15, 13, 'la puerta']], PUERTA_CUEVA);
+comprobarAlcance('cueva', cueva, [15, 25], [[15, 1, 'el pasillo del santuario']]);
+comprobarAlcance('santuario', santuario, [15, 25], [[15, 7, 'el altar'], [15, 27, 'la salida']]);
+comprobarAlcance('bosque', bosque, [15, 21], [[15, 0, 'el camino a la aldea'], [26, 6, 'la boca de la cueva']]);
 
 // ---------------------------------------------------------------- zones (detailed style)
 const lienzoBosque = dibujarExterior(bosque);
