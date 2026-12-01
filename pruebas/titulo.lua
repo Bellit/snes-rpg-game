@@ -15,7 +15,7 @@ emu.addEventCallback(function()
   if frame == 120 then
     bit(0, contar(247, 206, 90) > 200)          -- gold of the logo (LG3)
     bit(1, contar(231, 57, 74) == 0)            -- no hearts: the game hasn't started
-    bit(2, emu.read(0x201B, W) == 0)            -- health still 0 (no game)
+    bit(2, emu.read(DIR.vida, W) == 0)            -- health still 0 (no game)
   end
   if frame >= 120 and frame <= 200 then
     local n = contar(255, 222, 115, 176, 199)   -- "PULSA START" (row 23)
@@ -24,9 +24,9 @@ emu.addEventCallback(function()
   end
   if frame == 201 then bit(3, maxTexto > 30); bit(4, minTexto < 5); pulsar = true end
   if frame == 203 then pulsar = false end
-  if frame > 203 and inicio == 0 and emu.readWord(0x2012, W) == 248 then inicio = frame end
+  if frame > 203 and inicio == 0 and emu.readWord(DIR.heroeX, W) == 248 then inicio = frame end
   if inicio > 0 and frame == inicio + 150 then
-    bit(5, emu.read(0x201B, W) == 6)            -- game started with full health
+    bit(5, emu.read(DIR.vida, W) == 6)            -- game started with full health
     bit(6, contar(231, 57, 74) > 50)            -- hearts on screen
     bit(7, contar(255, 222, 115, 176, 199) == 0) -- the title text is gone
     emu.stop(res + math.min(maxTexto, 255) * 256)

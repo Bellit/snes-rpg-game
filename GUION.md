@@ -70,14 +70,14 @@ Cada episodio deja una pequeña pista para que el giro sea sorprendente pero jus
 
 Cada episodio es un capítulo jugable de unos 20-40 minutos: una zona nueva o ampliada, un enemigo o mecánica nueva, un objeto o habilidad nueva, un jefe y un momento de historia. Se pueden ir haciendo uno a uno.
 
-### Episodio 1: El despertar en el musgo
+### Episodio 1: El despertar en el musgo ✅ *(hecho)*
 - **Historia:** Aren despierta en el bosque sin recuerdos y llega a Brezal. Tobías lo acoge y le cuenta la leyenda de las Luces. Marta busca a Pip, que se ha escapado a la cueva de cristal. Aren lo encuentra al fondo, atrapado junto al altar de la Luz de Ámbar, protegido por un guardián. La luz no le quema. Al volver, Tobías sonríe: «Así que la luz te acepta…».
 - **Zonas:** bosque de musgo (tutorial), Brezal y la cueva de cristal, convertida en una mazmorra con varias salas.
 - **Nuevo en el juego:** **cofres**, **llaves y puertas cerradas**, corazones que sueltan los enemigos y un contenedor de corazón (vida máxima +1).
 - **Enemigos nuevos:** murciélagos de cristal (vuelo en picado).
 - **Jefe:** **el Guardián de Cuarzo**, un gólem de cristal que lanza esquirlas. Solo es vulnerable con el ataque cargado cuando abre el pecho.
 - **Música nueva:** tema del jefe.
-- **Ya hecho:** el bosque, Brezal, la cueva (sin mazmorra), los aldeanos, el combate, el sonido.
+- **Estado:** jugable entero. Incluye la pista de Tobías al «elegir» el nombre de Aren y la sospecha de Pip («¿no te parece raro que el abuelo supiera dónde estaba la Luz?»).
 
 ### Episodio 2: El lago de los susurros
 - **Historia:** el siguiente santuario está bajo el Lago Sereno. Un barquero lleva a Aren a la isla del templo. Allí aparece por primera vez la Dama del Ocaso, con sus lechuzas de sombra; ve la cinta de Aren y huye. Aren consigue la Luz de Rocío.

@@ -1,15 +1,51 @@
 # Runs the automated tests of the ROM in Mesen (without a window) and shows the result.
 # Uso:  powershell -ExecutionPolicy Bypass -File pruebas\ejecutar_pruebas.ps1
 # Each .lua script plays automatically and returns its result as the exit code.
+#
+# Before each script it adds a header with:
+#  - DIR: memory addresses of the game variables, read from juego.sym (so they
+#    don't have to be updated by hand when the code changes)
+#  - USAR_PRELUDIO(delay): presses Start on the title, waits for the game and closes the
+#    intro; then sets PARTIDA_LISTA = true
 
 $carpeta = $PSScriptRoot
-$rom = Join-Path (Split-Path $carpeta -Parent) "juego.sfc"
+$raiz = Split-Path $carpeta -Parent
+$rom = Join-Path $raiz "juego.sfc"
 $mesen = "D:\snesdev\mesen\Mesen.exe"
 
+# ---- header: addresses + preamble
+$lineas = @("DIR = {}")
+foreach ($l in Get-Content (Join-Path $raiz "juego.sym")) {
+    if ($l -match '^007e([0-9a-f]{4}) ([A-Za-z_][A-Za-z0-9_]*)$') { $lineas += "DIR.$($Matches[2]) = 0x$($Matches[1])" }
+}
+$lineas += @'
+PARTIDA_LISTA = false
+function USAR_PRELUDIO(retraso)
+  local fase, t, W = 0, 0, emu.memType.snesWorkRam
+  retraso = retraso or 0
+  emu.addEventCallback(function()
+    if PARTIDA_LISTA then return end
+    if fase == 0 and t >= retraso then emu.setInput({start = true}, 0)
+    elseif fase == 2 and (t % 16) < 2 then emu.setInput({a = true}, 0) end
+  end, emu.eventType.inputPolled)
+  emu.addEventCallback(function()
+    if PARTIDA_LISTA then return end
+    t = t + 1
+    if fase == 0 and t > retraso and emu.readWord(DIR.heroeX, W) == 248 and emu.read(DIR.zona, W) == 0 then fase = 1; t = 0
+    elseif fase == 1 and t > 150 then fase = 2; t = 0
+    elseif fase == 2 and emu.read(DIR.dialogoActivo, W) == 0 then fase = 3; t = 0
+    elseif fase == 3 and t > 5 then PARTIDA_LISTA = true end
+  end, emu.eventType.endFrame)
+end
+'@
+$cabecera = ($lineas -join "`n") + "`n"
+
 function Ejecutar($lua) {
-    $p = Start-Process $mesen -ArgumentList "--testrunner", "`"$rom`"", "`"$(Join-Path $carpeta $lua)`"" -PassThru -NoNewWindow
+    $temporal = Join-Path $env:TEMP "prueba_$lua"
+    [IO.File]::WriteAllText($temporal, $cabecera + [IO.File]::ReadAllText((Join-Path $carpeta $lua)))
+    $p = Start-Process $mesen -ArgumentList "--testrunner", "`"$rom`"", "`"$temporal`"" -PassThru -NoNewWindow
     $null = $p.Handle
-    if (-not $p.WaitForExit(180000)) { $p.Kill(); return -1 }
+    if (-not $p.WaitForExit(240000)) { $p.Kill(); return -1 }
     return $p.ExitCode
 }
 function Mostrar($c, $nombres) {
@@ -22,25 +58,45 @@ function Mostrar($c, $nombres) {
     return $fallos
 }
 
+# Lets you run just one test:  ejecutar_pruebas.ps1 episodio1
+$solo = $args[0]
 $total = 0
-"Pantalla de titulo"
-$total += Mostrar (Ejecutar "titulo.lua") @("logo dorado en pantalla", "sin corazones antes de empezar", "vida a 0 antes de empezar", "PULSA START se ve", "PULSA START parpadea", "Start empieza la partida", "corazones en la partida", "el texto del titulo desaparece")
-"Zonas y camara"
-$total += Mostrar (Ejecutar "zonas.lua") @("inicio en el bosque con la camara bien", "pantalla encendida", "la camara hace scroll", "llega a la aldea", "aldea con plaza en pantalla", "vuelve al bosque", "entra en la cueva", "cueva con suelo en pantalla", "heroe en la entrada de la cueva")
-"Dialogos"
-$total += Mostrar (Ejecutar "dialogo.lua") @("llega a la aldea", "A junto al anciano abre el dialogo", "marco dorado", "letras blancas", "el heroe no se mueve al hablar", "A pasa paginas y cierra", "la caja desaparece", "el anciano se ve")
-"Combate y movimiento"
-$total += Mostrar (Ejecutar "combate.lua") @("enemigo en el borde izquierdo bien dibujado", "doble toque activa correr", "corriendo avanza el doble", "ataque normal: un solo golpe", "la espada barre al menos 3 angulos", "mantener B carga el ataque", "al soltar B hace el giro", "el giro golpea a ambos lados con 2 de dano", "la estela se ve en pantalla")
-"Sonido"
-$total += Mostrar (Ejecutar "sonido.lua") @("musica del titulo", "en el titulo suenan 3+ voces", "musica del bosque al empezar", "en el bosque suenan 2+ voces", "al atacar suena el efecto (voz 7)", "musica de la aldea al llegar", "en la aldea suena la musica")
-"Sprites en pantalla"
-$c = Ejecutar "sprites.lua"
-$valores = @(($c -band 255), (($c -shr 8) -band 255), (($c -shr 16) -band 255), (($c -shr 24) -band 127))
-$nombres = @("piel del heroe", "caparazon del escarabajo", "corazones", "hoja de la espada al atacar")
-for ($k = 0; $k -lt 4; $k++) {
-    $ok = $valores[$k] -gt 0
-    if (-not $ok) { $total++ }
-    "  {0} {1} ({2} pixeles)" -f $(if ($ok) { "OK   " } else { "FALLA" }), $nombres[$k], $valores[$k]
+function Toca($nombre) { return (-not $solo) -or ($solo -eq $nombre) }
+
+if (Toca "titulo") {
+    "Pantalla de titulo"
+    $total += Mostrar (Ejecutar "titulo.lua") @("logo dorado en pantalla", "sin corazones antes de empezar", "vida a 0 antes de empezar", "PULSA START se ve", "PULSA START parpadea", "Start empieza la partida", "corazones en la partida", "el texto del titulo desaparece")
+}
+if (Toca "zonas") {
+    "Zonas y camara"
+    $total += Mostrar (Ejecutar "zonas.lua") @("inicio en el bosque con la camara bien", "pantalla encendida", "la camara hace scroll", "llega a la aldea", "aldea con plaza en pantalla", "vuelve al bosque", "entra en la cueva", "cueva con suelo en pantalla", "heroe en la entrada de la cueva")
+}
+if (Toca "dialogo") {
+    "Dialogos"
+    $total += Mostrar (Ejecutar "dialogo.lua") @("llega a la aldea", "A junto al anciano abre el dialogo", "marco dorado", "letras blancas", "el heroe no se mueve al hablar", "A pasa paginas y cierra", "la caja desaparece", "el anciano se ve")
+}
+if (Toca "combate") {
+    "Combate y movimiento"
+    $total += Mostrar (Ejecutar "combate.lua") @("enemigo en el borde izquierdo bien dibujado", "doble toque activa correr", "corriendo avanza el doble", "ataque normal: un solo golpe", "la espada barre al menos 3 angulos", "mantener B carga el ataque", "al soltar B hace el giro", "el giro golpea a ambos lados con 2 de dano", "la estela se ve en pantalla")
+}
+if (Toca "sonido") {
+    "Sonido"
+    $total += Mostrar (Ejecutar "sonido.lua") @("musica del titulo", "en el titulo suenan 3+ voces", "musica del bosque al empezar", "en el bosque suenan 2+ voces", "al atacar suena el efecto (voz 7)", "musica de la aldea al llegar", "en la aldea suena la musica")
+}
+if (Toca "episodio1") {
+    "Episodio 1 completo"
+    $total += Mostrar (Ejecutar "episodio1.lua") @("cofre: llave conseguida", "la puerta se abre con la llave", "contenedor de corazon: vida maxima 8", "santuario: Pip pide ayuda y empieza el jefe (musica)", "el jefe lanza esquirlas", "el Guardian se ve en pantalla", "con el pecho cerrado la espada rebota", "el Guardian cae con el pecho abierto", "Pip rescatado", "Luz de Ambar conseguida", "pantalla de FIN DEL EPISODIO", "vuelve al titulo")
+}
+if (Toca "sprites") {
+    "Sprites en pantalla"
+    $c = Ejecutar "sprites.lua"
+    $valores = @(($c -band 255), (($c -shr 8) -band 255), (($c -shr 16) -band 255), (($c -shr 24) -band 127))
+    $nombres = @("piel del heroe", "caparazon del escarabajo", "corazones", "hoja de la espada al atacar")
+    for ($k = 0; $k -lt 4; $k++) {
+        $ok = $valores[$k] -gt 0
+        if (-not $ok) { $total++ }
+        Write-Host ("  {0} {1} ({2} pixeles)" -f $(if ($ok) { "OK   " } else { "FALLA" }), $nombres[$k], $valores[$k])
+    }
 }
 
 ""

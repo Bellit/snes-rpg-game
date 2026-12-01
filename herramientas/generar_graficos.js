@@ -73,10 +73,22 @@ rect(cueva, 3, 12, 9, 24, ':');
 rect(cueva, 10, 15, 11, 16, ':');
 rect(cueva, 22, 12, 28, 20, ':');
 rect(cueva, 20, 14, 21, 15, ':');
-varios(cueva, [[6, 4], [25, 4], [4, 13], [27, 19], [16, 5], [8, 23], [23, 13]], 'k');
+varios(cueva, [[6, 4], [25, 4], [4, 13], [27, 19], [20, 5], [8, 23], [23, 13]], 'k');
+rect(cueva, 14, 12, 14, 13, '#'); // the corridor narrows where the locked door is
+rect(cueva, 17, 12, 17, 13, '#');
+rect(cueva, 15, 1, 16, 2, 'N'); // dark passage to the sanctuary
+
+// ZONE 3: sanctuary of the Amber Light (boss room). Exit to the south.
+const santuario = plano('#');
+rect(santuario, 6, 5, 25, 23, ':');
+for (const [x1, y1, x2, y2] of [[6, 5, 8, 6], [23, 5, 25, 6], [6, 22, 8, 23], [23, 22, 25, 23], [6, 7, 6, 8], [25, 7, 25, 8], [6, 20, 6, 21], [25, 20, 25, 21]]) rect(santuario, x1, y1, x2, y2, '#');
+rect(santuario, 15, 24, 16, 26, ':');
+rect(santuario, 15, 27, 16, 27, 'C');
+rect(santuario, 14, 5, 17, 6, 'a');
+varios(santuario, [[8, 8], [23, 8], [8, 20], [23, 20]], 'k');
 
 // Blocks you can walk on (the rest are solid)
-const PASABLE = new Set(['.', '*', '=', 'c', 'p', ':', 'C']);
+const PASABLE = new Set(['.', '*', '=', 'c', 'p', ':', 'C', 'N']);
 
 function colisiones(z) {
   const solidos = [];
@@ -103,6 +115,8 @@ const lienzoAldea = dibujarExterior(aldea);
 const rAldea = escribirZona('zona1', aldea, SNES.convertirFondo(lienzoAldea, ARTE.COLORES, ARTE.PALETAS_BG, 'G0', 1));
 const cuevaDibujada = dibujarCueva(cueva);
 const rCueva = escribirZona('zona2', cueva, SNES.convertirFondo(cuevaDibujada.escena, ARTE.COLORES, cuevaDibujada.paletas, 'K', 1));
+const santuarioDibujado = dibujarCueva(santuario);
+const rSantuario = escribirZona('zona3', santuario, SNES.convertirFondo(santuarioDibujado.escena, ARTE.COLORES, santuarioDibujado.paletas, 'K', 1));
 // title screen: one static illustration (256x224) on BG1
 const titulo = dibujarTitulo();
 const rTitulo = SNES.convertirFondo(titulo.lienzo, ARTE.COLORES, titulo.paletas, 'SK0', 1);
@@ -110,65 +124,108 @@ guardar('titulo.pic', rTitulo.pic);
 guardar('titulo.map', rTitulo.map);
 guardar('titulo.pal', rTitulo.pal);
 console.log(`  titulo: ${rTitulo.numTiles} tiles, ${rTitulo.pal.length / 32} paletas`);
-for (const [nombre, r] of [['bosque', rBosque], ['aldea', rAldea], ['cueva', rCueva], ['titulo', rTitulo]]) {
+for (const [nombre, r] of [['bosque', rBosque], ['aldea', rAldea], ['cueva', rCueva], ['santuario', rSantuario], ['titulo', rTitulo]]) {
   if (r.numTiles > 1000) throw new Error(`La zona ${nombre} no cabe en la memoria de vídeo (${r.numTiles} tiles)`);
 }
 
 // ---------------------------------------------------------------- sprites
-// Sheet 128 px wide (16 tiles), same layout as in VRAM:
-//  - 32x32 frames: hero 0-11 and beetle 12-13. Frame k at ((k%4)*32, (k/4)*32)
-//      0-2 down, 3-5 up, 6-8 side (stand, step, step), 9-11 attack down/up/side
-//  - 16x16 sprites in the bottom right quarter of the first 128 rows: sword (3 directions), sparkle and hearts
-//  - villagers (32x32, 2 frames each) from row 128: elder 16-17, Marta 18-19, Pip 20-21
-//  - from row 160: sword at 8 angles (16x16) in frames 22-23; row 192: wind-up poses
-//    24-26 (down, up, side) and dust/glints in 27; row 224: swing trail 28-30 (down, up, side)
-const hoja = ARTE.lienzo(128, 256);
-const pegar = (spr, x0, y0) => { for (let y = 0; y < spr.alto; y++) for (let x = 0; x < spr.ancho; x++) { const c = spr.px[y * spr.ancho + x]; if (c) ARTE.pon(hoja, x0 + x, y0 + y, c); } };
+// The SNES only gives 512 sprite tiles at a time (VRAM 0x6000-0x7FFF). They're split in two:
+//  - COMMON (tiles 0-383, always loaded): sheet 128x192 with the hero, sword, effects and HUD.
+//  - PER ZONE (tiles 384-511, loaded when entering each zone): sheet 128x64 with enemies,
+//    villagers, objects or the boss.
+// 32x32 frame k is at ((k%4)*32, (k/4)*32) and starts at tile (k/4)*64 + (k%4)*4.
+// The 16x16 ones ("small") take up a quarter of a 32x32 cell.
+//
+// COMMON:  0-2 hero down, 3-5 up, 6-8 side, 9-11 attack (down, up, side)
+//          12-14 wind-up, 16-18 trail of the swing (down, up, side)
+//          15 small: puf 204, full heart 206, half 236, empty 238
+//          19 small: big dust 268, small 270, big glint 300, small 302
+//          20-21 small: sword at 8 angles 320 322 352 354 324 326 356 358
+//          22 small: firefly 328, key 330, small heart 360, Amber Light 362
+// PER ZONE (frames 24-31, tile 384 onwards):
+//   forest:     24-25 beetle (palette 1)
+//   village:    24-25 elder (3), 26-27 Marta (4), 28-29 Pip (5)
+//   cave:       24-25 bat (1), 26-27 chest closed/open (3), 28 door (3), 30-31 beetle (4)
+//   sanctuary:  Guardian 64x64: closed 24 25 / 28 29, open bottom half 30 31 (1);
+//               26 Pip (5); 27 small: shards 396 398 (3)
+// Sprite palettes: 0 hero, 2 UI and 5 Pip are common; 1, 3 and 4 change in each zone.
+const ALDEANOS = require('./aldeanos');
+const E1 = require('./arte_episodio1');
+function pegarEn(hoja) {
+  return (spr, x0, y0) => { for (let y = 0; y < spr.alto; y++) for (let x = 0; x < spr.ancho; x++) { const c = spr.px[y * spr.ancho + x]; if (c) ARTE.pon(hoja, x0 + x, y0 + y, c); } };
+}
+const celda = (k) => [(k % 4) * 32, Math.floor(k / 4) * 32];
+function coloresDe(hoja, x0, y0, ancho, alto) { const s = new Set(); for (let y = y0; y < y0 + alto; y++) for (let x = x0; x < x0 + ancho; x++) { const c = hoja.px[y * hoja.ancho + x]; if (c) s.add(c); } return [...s]; }
+
+// ---- common sheet
+const hoja = ARTE.lienzo(128, 192);
+const pegar = pegarEn(hoja);
 const marcos = [];
 for (const dir of ['abajo', 'arriba', 'lado']) for (const paso of [0, 1, -1]) marcos.push(ARTE.heroe(dir, paso));
 for (const dir of ['abajo', 'arriba', 'lado']) marcos.push(ARTE.heroe(dir, 0, true));
-marcos.forEach((m, k) => pegar(m, (k % 4) * 32, Math.floor(k / 4) * 32));
-pegar(ARTE.escarabajo(0), 0, 96 + 6);
-pegar(ARTE.escarabajo(1), 32, 96 + 6);
-pegar(ARTE.espada('abajo'), 64, 96);
-pegar(ARTE.espada('arriba'), 80, 96);
-pegar(ARTE.espada('lado'), 96, 96);
-pegar(ARTE.destello(), 112, 96);
-pegar(ARTE.corazon(2), 64, 112);
-pegar(ARTE.corazon(1), 80, 112);
-pegar(ARTE.corazon(0), 96, 112);
-// firefly for the title screen (16x16, tile 238)
-[[7, 7, 'W'], [8, 7, 'AM2'], [7, 8, 'AM2'], [8, 8, 'AM'], [6, 7, 'AM'], [9, 8, 'AM'], [7, 6, 'AM'], [8, 9, 'AM']].forEach(([x, y, c]) => ARTE.pon(hoja, 112 + x, 112 + y, c));
-// sword at 8 angles: tiles 328, 330, 360, 362, 332, 334, 364, 366
-[[64, 160], [80, 160], [64, 176], [80, 176], [96, 160], [112, 160], [96, 176], [112, 176]].forEach(([x, y], a) => pegar(ARTE.espadaAngulo(a), x, y));
-['abajo', 'arriba', 'lado'].forEach((dir, n) => pegar(ARTE.heroe(dir, 0, 'preparar'), n * 32, 192));
-pegar(ARTE.polvo(true), 96, 192); pegar(ARTE.polvo(false), 112, 192);
-pegar(ARTE.brillo(true), 96, 208); pegar(ARTE.brillo(false), 112, 208);
-['abajo', 'arriba', 'lado'].forEach((dir, n) => pegar(ARTE.tajo(dir), n * 32, 224));
-const ALDEANOS = require('./aldeanos');
-[ALDEANOS.anciano, ALDEANOS.marta, ALDEANOS.pip].forEach((fn, n) => [0, 1].forEach((f) => { const k = 16 + n * 2 + f; pegar(fn(f), (k % 4) * 32, Math.floor(k / 4) * 32); }));
+marcos.forEach((m, k) => pegar(m, ...celda(k)));
+['abajo', 'arriba', 'lado'].forEach((dir, n) => pegar(ARTE.heroe(dir, 0, 'preparar'), ...celda(12 + n)));
+['abajo', 'arriba', 'lado'].forEach((dir, n) => pegar(ARTE.tajo(dir), ...celda(16 + n)));
+pegar(ARTE.destello(), 96, 96); pegar(ARTE.corazon(2), 112, 96); pegar(ARTE.corazon(1), 96, 112); pegar(ARTE.corazon(0), 112, 112);
+pegar(ARTE.polvo(true), 96, 128); pegar(ARTE.polvo(false), 112, 128); pegar(ARTE.brillo(true), 96, 144); pegar(ARTE.brillo(false), 112, 144);
+[[0, 160], [16, 160], [0, 176], [16, 176], [32, 160], [48, 160], [32, 176], [48, 176]].forEach(([x, y], a) => pegar(ARTE.espadaAngulo(a), x, y));
+[[7, 7, 'W'], [8, 7, 'AM2'], [7, 8, 'AM2'], [8, 8, 'AM'], [6, 7, 'AM'], [9, 8, 'AM'], [7, 6, 'AM'], [8, 9, 'AM']].forEach(([x, y, c]) => ARTE.pon(hoja, 64 + x, 160 + y, c)); // firefly
+pegar(E1.llaveIcono(), 80, 160); pegar(E1.corazonPequeno(), 64, 176); pegar(E1.cristalAmbar(), 80, 176);
 
-const coloresDe = (x0, y0, ancho, alto) => { const s = new Set(); for (let y = y0; y < y0 + alto; y++) for (let x = x0; x < x0 + ancho; x++) { const c = hoja.px[y * 128 + x]; if (c) s.add(c); } return [...s]; };
-const palHeroe = [...new Set([...coloresDe(0, 0, 128, 96), ...coloresDe(64, 96, 48, 16), ...coloresDe(64, 160, 64, 32), ...coloresDe(0, 192, 96, 32)])];
-const palEscarabajo = coloresDe(0, 96, 64, 32);
-const paletasSprites = [palHeroe, palEscarabajo, ARTE.UI_PAL, coloresDe(0, 128, 64, 32), coloresDe(64, 128, 64, 32), coloresDe(0, 160, 64, 32)];
-const rSprites = SNES.convertirSprites(hoja, ARTE.COLORES, paletasSprites, [
+const lienzoPip = ARTE.lienzo(64, 32);
+pegarEn(lienzoPip)(ALDEANOS.pip(0), 0, 0);
+pegarEn(lienzoPip)(ALDEANOS.pip(1), 32, 0);
+const palPip = coloresDe(lienzoPip, 0, 0, 64, 32);
+const palHeroe = [...new Set([...coloresDe(hoja, 0, 0, 128, 96), ...coloresDe(hoja, 0, 96, 96, 32), ...coloresDe(hoja, 0, 160, 64, 32)])];
+const paletasComunes = [palHeroe, [], ARTE.UI_PAL, [], [], palPip, [], []];
+const rComun = SNES.convertirSprites(hoja, ARTE.COLORES, paletasComunes, [
   { x: 0, y: 0, ancho: 128, alto: 96, paleta: 0 },
-  { x: 0, y: 96, ancho: 64, alto: 32, paleta: 1 },
-  { x: 64, y: 96, ancho: 48, alto: 16, paleta: 0 },
-  { x: 112, y: 96, ancho: 16, alto: 16, paleta: 2 },
-  { x: 64, y: 112, ancho: 64, alto: 16, paleta: 2 },
-  { x: 0, y: 128, ancho: 64, alto: 32, paleta: 3 },
-  { x: 64, y: 128, ancho: 64, alto: 32, paleta: 4 },
-  { x: 0, y: 160, ancho: 64, alto: 32, paleta: 5 },
-  { x: 64, y: 160, ancho: 64, alto: 32, paleta: 0 },
-  { x: 0, y: 192, ancho: 96, alto: 32, paleta: 0 },
-  { x: 96, y: 192, ancho: 32, alto: 32, paleta: 2 },
-  { x: 0, y: 224, ancho: 128, alto: 32, paleta: 2 },
+  { x: 0, y: 96, ancho: 96, alto: 32, paleta: 0 },
+  { x: 96, y: 96, ancho: 32, alto: 32, paleta: 2 },
+  { x: 0, y: 128, ancho: 96, alto: 32, paleta: 2 },
+  { x: 96, y: 128, ancho: 32, alto: 32, paleta: 2 },
+  { x: 0, y: 160, ancho: 64, alto: 32, paleta: 0 },
+  { x: 64, y: 160, ancho: 64, alto: 32, paleta: 2 },
 ]);
-guardar('sprites.pic', rSprites.pic);
-guardar('sprites.pal', rSprites.pal);
-console.log(`  sprites: ${rSprites.numTiles} tiles, paletas de ${paletasSprites.map((p) => p.length).join(' / ')} colores`);
+if (rComun.numTiles !== 384) throw new Error(`La hoja común debe tener 384 tiles (tiene ${rComun.numTiles})`);
+guardar('sprites_comun.pic', rComun.pic);
+guardar('sprites_comun.pal', rComun.pal);
+console.log(`  sprites comunes: ${rComun.numTiles} tiles, paletas héroe ${palHeroe.length} / UI ${ARTE.UI_PAL.length} / Pip ${palPip.length} colores`);
+
+// ---- per-zone sheets (128x64): frames 24-31 -> cells 0-7 of the sheet
+const hojasZona = [];
+function hojaZona(nombre, colocar, regiones) {
+  const h = ARTE.lienzo(128, 64), p = pegarEn(h);
+  const enCelda = (k, spr, dy = 0) => { const [x, y] = celda(k - 24); p(spr, x, y + dy); };
+  colocar(enCelda, p);
+  // palettes 1, 3 and 4 with the colors of their regions (palette 5 = common Pip)
+  const paletas = [[], [], ARTE.UI_PAL, [], [], palPip, [], []];
+  for (const r of regiones) if (r.paleta !== 5) paletas[r.paleta] = [...new Set([...paletas[r.paleta], ...coloresDe(h, r.x, r.y, r.ancho, r.alto)])];
+  const res = SNES.convertirSprites(h, ARTE.COLORES, paletas, regiones);
+  const pal = Buffer.concat([res.pal.slice(32, 64), res.pal.slice(96, 128), res.pal.slice(128, 160)]);
+  guardar(`sprites_${nombre}.pic`, res.pic);
+  guardar(`sprites_${nombre}.pal`, pal);
+  console.log(`  sprites ${nombre}: ${res.numTiles} tiles, paletas 1/3/4 de ${[1, 3, 4].map((n) => paletas[n].length).join(' / ')} colores`);
+  hojasZona.push([nombre, h]);
+}
+const R = (k, paleta, ancho = 32, alto = 32) => { const [x, y] = celda(k - 24); return { x, y, ancho, alto, paleta }; };
+hojaZona('zona0', (c) => { c(24, ARTE.escarabajo(0), 6); c(25, ARTE.escarabajo(1), 6); }, [R(24, 1, 64)]);
+hojaZona('zona1', (c) => {
+  c(24, ALDEANOS.anciano(0)); c(25, ALDEANOS.anciano(1)); c(26, ALDEANOS.marta(0)); c(27, ALDEANOS.marta(1)); c(28, ALDEANOS.pip(0)); c(29, ALDEANOS.pip(1));
+}, [R(24, 3, 64), R(26, 4, 64), R(28, 5, 64)]);
+hojaZona('zona2', (c) => {
+  c(24, E1.murcielago(0)); c(25, E1.murcielago(1)); c(26, E1.cofre(false)); c(27, E1.cofre(true)); c(28, E1.puerta());
+  c(30, ARTE.escarabajo(0), 6); c(31, ARTE.escarabajo(1), 6);
+}, [R(24, 1, 64), R(26, 3, 64), R(28, 3), R(30, 4, 64)]);
+hojaZona('zona3', (c, p) => {
+  const cerrado = E1.guardian(false), abierto = E1.guardian(true);
+  p(cerrado, 0, 0); // frames 24 25 / 28 29
+  const mitadAbajo = ARTE.lienzo(64, 32);
+  for (let y = 0; y < 32; y++) for (let x = 0; x < 64; x++) mitadAbajo.px[y * 64 + x] = abierto.px[(y + 32) * 64 + x];
+  p(mitadAbajo, 64, 32); // frames 30 31
+  c(26, ALDEANOS.pip(0));
+  p(E1.esquirla(0), 96, 0); p(E1.esquirla(1), 112, 0);
+}, [{ x: 0, y: 0, ancho: 64, alto: 64, paleta: 1 }, { x: 64, y: 32, ancho: 64, alto: 32, paleta: 1 }, R(26, 5), { x: 96, y: 0, ancho: 32, alto: 32, paleta: 3 }]);
 
 // ---------------------------------------------------------------- text: font, frame and dialogues
 const FUENTE = require('./fuente');
@@ -206,7 +263,9 @@ console.log(`  texto: ${fuente.numTiles} tiles de fuente y marco, ${dialogos.len
 SNES.guardarPNG(path.join(SALIDA, 'vista_zona0.png'), lienzoBosque, ARTE.COLORES, 0, 0, 512, 448, 1);
 SNES.guardarPNG(path.join(SALIDA, 'vista_zona1.png'), lienzoAldea, ARTE.COLORES, 0, 0, 512, 448, 1);
 SNES.guardarPNG(path.join(SALIDA, 'vista_zona2.png'), cuevaDibujada.escena, ARTE.COLORES, 0, 0, 512, 448, 1);
+SNES.guardarPNG(path.join(SALIDA, 'vista_zona3.png'), santuarioDibujado.escena, ARTE.COLORES, 0, 0, 512, 448, 1);
 SNES.guardarPNG(path.join(SALIDA, 'vista_titulo.png'), titulo.lienzo, ARTE.COLORES, 0, 0, 256, 224, 3);
-SNES.guardarPNG(path.join(SALIDA, 'vista_sprites.png'), hoja, ARTE.COLORES, 0, 0, 128, 256, 3, 'G2');
+SNES.guardarPNG(path.join(SALIDA, 'vista_sprites.png'), hoja, ARTE.COLORES, 0, 0, 128, 192, 3, 'G2');
+for (const [nombre, h] of hojasZona) SNES.guardarPNG(path.join(SALIDA, `vista_sprites_${nombre}.png`), h, ARTE.COLORES, 0, 0, 128, 64, 3, 'G2');
 
 console.log('Gráficos generados en graficos/');

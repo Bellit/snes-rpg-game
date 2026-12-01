@@ -1,27 +1,97 @@
 # Diálogos del juego
 #
 # Cada diálogo empieza con su nombre entre corchetes, que el código usa para
-# saber quién lo dice (ANCIANO, MARTA, PIP...).
+# saber cuál mostrar (DIALOGO_TOBIAS_1, DIALOGO_MARTA_1...).
 # - El texto se reparte solo en líneas de 28 letras y páginas de 3 líneas.
 # - Una línea en blanco empieza una página nueva.
 # - Las mayúsculas con tilde se escriben sin ella en pantalla (no caben).
 # - Las líneas que empiezan por # son comentarios y no salen en el juego.
 #
 # Tras cambiar algo, vuelve a ejecutar compilar_y_jugar.bat.
+# La historia completa está en GUION.md.
 
-[ANCIANO]
+# ======================================================== EPISODIO 1
+# Al empezar la partida, en el bosque.
+[INTRO]
+...
+
+Despiertas entre el musgo. La luz de la tarde se cuela entre los árboles.
+
+No recuerdas cómo has llegado aquí. Ni siquiera recuerdas tu nombre.
+
+Solo llevas una espada y una cinta verde con un sol bordado.
+
+Al norte, siguiendo el camino, se oyen campanas. Quizá haya alguien.
+
+# Tobías, la primera vez (y mientras no traigas la Luz).
+[TOBIAS_1]
 Abuelo Tobías: ¡Vaya, un viajero! Hacía lunas que nadie cruzaba el bosque.
 
-Dicen que en la cueva del acantilado brillan cristales que guardan la luz del sol.
+¿No recuerdas nada? ¿Ni tu nombre? Hmm... Tienes cara de llamarte Aren. Sí, Aren te queda bien.
 
-Ten cuidado con los escarabajos de musgo. Con tres buenos golpes se van a dormir.
+Escucha, Aren. Cada año los días son más cortos. Aquí lo llamamos el Gran Ocaso.
 
-[MARTA]
-Marta: Bienvenido a Brezal. Si ves a mi hijo Pip, dile que la sopa ya está en la mesa.
+Cuenta la leyenda que cuatro Luces del Alba atan el sol a nuestro valle.
 
-...y que no se acerque a la cueva, ¡por favor!
+Una de ellas duerme en la cueva de cristal, en el acantilado al este del bosque.
 
-[PIP]
-Pip: ¡Chsss! Estoy espiando a los escarabajos.
+Pero ten cuidado: dicen que esa luz quema cualquier mano que intente tocarla.
 
-Si les das con la espada salen rodando. ¿A que es lo más divertido del mundo?
+# Tobías, cuando vuelves con la Luz de Ámbar (termina el episodio).
+[TOBIAS_FIN]
+Abuelo Tobías: ¡Aren! ¡Has traído a Pip sano y salvo!
+
+¿Y eso que brilla en tu mano...? La Luz de Ámbar.
+
+...Así que la luz no te quema. La luz te acepta.
+
+Descansa esta noche, muchacho. Mañana hablaremos de las otras tres Luces.
+
+[MARTA_1]
+Marta: ¿Has visto a mi hijo Pip? Esta mañana ha desaparecido.
+
+Siempre está hablando de la cueva de cristal... ¡Por favor, búscalo! Está en el acantilado, al este del bosque.
+
+[MARTA_2]
+Marta: ¡Pip ha vuelto! ¡Gracias, Aren, de corazón!
+
+Si alguna vez necesitas un plato de sopa caliente, esta es tu casa.
+
+# Pip, en la aldea, después del rescate.
+[PIP_ALDEA]
+Pip: ¡Ese gigante de cristal casi me aplasta! Pero tú... ¡zas, zas! ¡Le diste de lo lindo!
+
+Oye, Aren... ¿no te parece raro que el abuelo Tobías supiera dónde estaba la Luz?
+
+# En el santuario, al entrar (empieza el combate).
+[PIP_SOCORRO]
+Pip: ¡Socorro! ¡Esa cosa de cristal se ha despertado y no me deja salir!
+
+¡Cuidado! Solo se le puede hacer daño cuando abre el pecho.
+
+# Al derrotar al Guardián de Cuarzo.
+[PIP_RESCATE]
+Pip: ¡Lo has conseguido! ¡Eres increíble!
+
+Yo solo quería ver la Luz de Ámbar... Mamá me va a matar.
+
+Vuelvo corriendo a Brezal. ¡Coge la Luz, está en el altar!
+
+[CRISTAL]
+La Luz de Ámbar late sobre el altar como un pequeño sol.
+
+Al tocarla esperas sentir el fuego... pero la luz se posa en tu mano, tibia, como si te conociera.
+
+¡Has conseguido la Luz de Ámbar!
+
+[LLAVE]
+¡Has encontrado una llave! Abre una puerta de esta cueva.
+
+[CORAZON]
+¡Has encontrado un contenedor de corazón! Tu vida máxima aumenta.
+
+[PUERTA_CERRADA]
+La puerta está cerrada con llave.
+
+[PUERTA_ABIERTA]
+La llave encaja. La puerta se abre con un crujido.

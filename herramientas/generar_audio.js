@@ -1,6 +1,6 @@
 // Generates the music and sound effects of the game as Impulse Tracker (.it) modules.
 // Uso: node herramientas/generar_audio.js   (desde la carpeta del proyecto)
-// Salida: sonido/efectos.it (first: the effects), sonido/titulo.it, bosque.it, aldea.it, cueva.it
+// Salida: sonido/efectos.it (first: the effects), sonido/titulo.it, bosque.it, aldea.it, cueva.it, jefe.it
 //         src/efectos.h (numbers of the effects for the code)
 // Then smconv (in the Makefile) puts it all into the soundbank for the SNES.
 
@@ -231,10 +231,27 @@ const cueva = cancion({
   ],
 });
 
+// Boss: E minor, fast and tense. Pulse lead, driving bass, organ, harp and drums.
+const acJefe = ['Em', 'Em', 'C', 'D', 'Em', 'Em', 'Am', 'B'];
+const jefe = cancion({
+  nombre: 'El Guardian de Cuarzo', tempo: 140, filasCompas: 16, compases: 8, filasPatron: 64,
+  pistas: [
+    { instr: 'pulso', vol: 36, soltar: true, eventos: leerPista(`
+      E5:2 E5:2 G5:2 E5:2 B5:4 A5:2 G5:2 | F#5:4 G5:2 F#5:2 E5:8 | E5:2 E5:2 G5:2 E5:2 C6:4 B5:2 A5:2 | B5:4 A5:4 F#5:8 |
+      E6:4 D6:2 B5:2 G5:4 B5:4 | E6:4 D6:2 B5:2 E5:8 | A5:2 B5:2 C6:4 E6:4 C6:4 | B5:4 D#6:4 F#6:4 B5:4`, 16, -12) },
+    { instr: 'bajo', vol: 46, soltar: true, eventos: acJefe.flatMap((a, c) => [0, 0, 12, 0, 0, 12, 7, 12].map((d, i) => ({ fila: c * 16 + i * 2, nota: acorde(a)[0] + 36 + d, dur: 2 }))) },
+    { instr: 'organo', vol: 16, soltar: true, eventos: sostenido(acJefe, 16, 2, 3) },
+    { instr: 'arpa', vol: 22, eventos: arpegio(acJefe, 16, [[0, 1], [1, 1], [2, 1], [1, 1]], 2, 4) },
+    { vol: 40, volGolpe: { K: 50, S: 38, H: 16 }, eventos: bateria(acJefe.map((_, c) => (c === 7 ? 'K.S.S.SSK.S.SSSS' : 'K.HKS.H.K.HKS.HS'))) },
+  ],
+});
+
 // ---------------------------------------------------------------- sound effects
 // Each effect is a sample of the module efectos.it (the first in the soundbank).
-// The code plays them with spcEffect(4, number, volume*16+pan): pitch 4 = 16 kHz.
-function efecto(dur, fn, amplitud = 0.9) { const v = []; for (let n = 0; n < FREC * dur; n++) v.push(fn(n / FREC, n)); return sonido(v, DO_CENTRAL, amplitud); }
+// They're generated at 12 kHz (they take up less space in the sound chip) and the code plays them
+// with spcEffect(3, number, volume*16+pan): pitch 3 = 12 kHz.
+const FREC_EF = 12000;
+function efecto(dur, fn, amplitud = 0.9) { const v = []; for (let n = 0; n < FREC_EF * dur; n++) v.push(fn(n / FREC_EF, n)); return sonido(v, DO_CENTRAL, amplitud); }
 const rEf = ruidoBlanco(11);
 let filtro = 0;
 const pasaBajos = (x, c) => (filtro += (x - filtro) * c);
@@ -249,6 +266,12 @@ const EFECTOS = {
   TEXTO: efecto(0.03, (t) => cuadrada(1250, t) * (1 - t / 0.03), 0.35),
   PAGINA: efecto(0.09, (t) => cuadrada(t < 0.045 ? 880 : 1320, t) * (1 - (t % 0.045) / 0.06), 0.45),
   INICIO: efecto(0.7, (t) => { const k = Math.min(3, Math.floor(t / 0.1)), f = [1046.5, 1318.5, 1568, 2093][k], u = t - k * 0.1; return Math.sin(TAU * f * t) * Math.exp(-u * (k === 3 ? 4 : 18)); }, 0.75),
+  COFRE: efecto(0.55, (t) => { const k = Math.min(4, Math.floor(t / 0.06)), f = [784, 1046.5, 1318.5, 1568, 2093][k], u = t - k * 0.06; return (Math.sin(TAU * f * t) + 0.3 * Math.sin(TAU * f * 2 * t)) * Math.exp(-u * (k === 4 ? 5 : 20)); }, 0.75),
+  CURAR: efecto(0.18, (t) => Math.sin(TAU * (t < 0.07 ? 1318.5 : 1975.5) * t) * Math.exp(-(t % 0.07) * 18), 0.7),
+  PUERTA: efecto(0.42, (t) => Math.sin(TAU * 70 * t) * Math.exp(-t * 20) + pasaBajos(rEf(), 0.05 + 0.1 * Math.sin(TAU * 6 * t) ** 2) * 1.5 * Math.min(1, t * 10) * Math.exp(-t * 4), 0.8),
+  TINTINEO: efecto(0.14, (t) => (Math.sin(TAU * 2480 * t) + 0.7 * Math.sin(TAU * 3710 * t)) * Math.exp(-t * 30), 0.6),
+  ESQUIRLA: efecto(0.16, (t) => { const x = rEf(); const v = x - filtro; filtro = x; return v * Math.sin(Math.PI * t / 0.16) * 0.8 + Math.sin(TAU * (1800 - 4000 * t) * t) * 0.3 * Math.exp(-t * 15); }, 0.6),
+  JEFE_MUERE: efecto(0.8, (t) => rEf() * Math.exp(-t * 3.5) * 0.8 + Math.sin(TAU * (90 * Math.exp(-t * 1.5)) * t) * Math.exp(-t * 2) * 0.6 + (t < 0.5 ? Math.sin(TAU * 2480 * t) * Math.exp(-(t % 0.12) * 25) * 0.3 : 0), 0.9),
 };
 const nombresEf = Object.keys(EFECTOS);
 const efectos = escribirIT({
@@ -258,7 +281,7 @@ const efectos = escribirIT({
 });
 
 // ---------------------------------------------------------------- output
-for (const [nombre, datos] of [['efectos', efectos], ['titulo', titulo], ['bosque', bosque], ['aldea', aldea], ['cueva', cueva]]) {
+for (const [nombre, datos] of [['efectos', efectos], ['titulo', titulo], ['bosque', bosque], ['aldea', aldea], ['cueva', cueva], ['jefe', jefe]]) {
   fs.writeFileSync(path.join(SALIDA, `${nombre}.it`), datos);
   console.log(`  ${nombre}.it: ${(datos.length / 1024).toFixed(1)} KB`);
 }

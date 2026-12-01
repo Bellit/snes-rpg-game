@@ -1,19 +1,43 @@
 .include "hdr.asm"
 
 ;--------------------------------------------------------------- sprites
+; Common (tiles 0-383) and one set per zone (tiles 384-511, palettes 1, 3 and 4)
 .section ".rodata_sprites" superfree
-
-gfx_sprites:
-.incbin "graficos/sprites.pic"
-gfx_sprites_end:
-
-pal_sprites:
-.incbin "graficos/sprites.pal"
-pal_sprites_end:
-
+gfx_spr_comun:
+.incbin "graficos/sprites_comun.pic"
+gfx_spr_comun_end:
+pal_spr_comun:
+.incbin "graficos/sprites_comun.pal"
+pal_spr_comun_end:
 .ends
 
-;--------------------------------------------------------------- zone 0: forest
+.section ".rodata_sprites_zonas" superfree
+gfx_spr_zona0:
+.incbin "graficos/sprites_zona0.pic"
+gfx_spr_zona0_end:
+pal_spr_zona0:
+.incbin "graficos/sprites_zona0.pal"
+gfx_spr_zona1:
+.incbin "graficos/sprites_zona1.pic"
+gfx_spr_zona1_end:
+pal_spr_zona1:
+.incbin "graficos/sprites_zona1.pal"
+gfx_spr_zona2:
+.incbin "graficos/sprites_zona2.pic"
+gfx_spr_zona2_end:
+pal_spr_zona2:
+.incbin "graficos/sprites_zona2.pal"
+.ends
+
+.section ".rodata_sprites_zona3" superfree
+gfx_spr_zona3:
+.incbin "graficos/sprites_zona3.pic"
+gfx_spr_zona3_end:
+pal_spr_zona3:
+.incbin "graficos/sprites_zona3.pal"
+.ends
+
+;--------------------------------------------------------------- zone 0
 .section ".rodata_z0_gfx" superfree
 gfx_zona0:
 .incbin "graficos/zona0.pic"
@@ -31,7 +55,7 @@ col_zona0:
 .incbin "graficos/zona0.col"
 .ends
 
-;--------------------------------------------------------------- zone 1: village
+;--------------------------------------------------------------- zone 1
 .section ".rodata_z1_gfx" superfree
 gfx_zona1:
 .incbin "graficos/zona1.pic"
@@ -49,7 +73,7 @@ col_zona1:
 .incbin "graficos/zona1.col"
 .ends
 
-;--------------------------------------------------------------- zone 2: cave
+;--------------------------------------------------------------- zone 2
 .section ".rodata_z2_gfx" superfree
 gfx_zona2:
 .incbin "graficos/zona2.pic"
@@ -65,6 +89,24 @@ pal_zona2:
 pal_zona2_end:
 col_zona2:
 .incbin "graficos/zona2.col"
+.ends
+
+;--------------------------------------------------------------- zone 3
+.section ".rodata_z3_gfx" superfree
+gfx_zona3:
+.incbin "graficos/zona3.pic"
+gfx_zona3_end:
+.ends
+
+.section ".rodata_z3_map" superfree
+map_zona3:
+.incbin "graficos/zona3.map"
+map_zona3_end:
+pal_zona3:
+.incbin "graficos/zona3.pal"
+pal_zona3_end:
+col_zona3:
+.incbin "graficos/zona3.col"
 .ends
 
 ;--------------------------------------------------------------- text: font, frame and dialogues

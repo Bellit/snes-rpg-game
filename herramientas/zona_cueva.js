@@ -2,7 +2,8 @@
 // Rock walls with a vertical front (3/4 depth), dirt floor with pebbles,
 // crystals that light up the floor around them, and light coming in from the exit.
 //
-// Plan letters: '#' wall, ':' floor, 'k' crystal (solid), 'C' exit
+// Plan letters: '#' wall, ':' floor, 'k' crystal (solid), 'C' exit (light),
+//                'N' dark passage further inside, 'a' altar (solid)
 
 const A = require('./arte_bosque');
 
@@ -95,6 +96,38 @@ function dibujarCueva(plano) {
       else if (d < 1 && (x * 3 + y) % 4 === 0 && c !== 'CF0') escena.px[y * ANCHO + x] = 'CF3';
     }
     A.estampar(escena, cristales(), bx * 16, by * 16 - 4);
+  }
+  // dark passage towards the inside of the cave: the floor fades into darkness going up
+  for (let by = 0; by < 28; by++) for (let bx = 0; bx < 32; bx++) {
+    if (plano[by][bx] !== 'N') continue;
+    for (let y = by * 16; y < by * 16 + 48; y++) for (let x = bx * 16; x < bx * 16 + 16; x++) {
+      if (!A.dentro(escena, x, y) || pared(x, y)) continue;
+      const oscuro = 1 - (y - by * 16) / 48, umbral = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5][(y & 3) * 4 + (x & 3)] / 16;
+      if (oscuro > 0.55 + umbral * 0.3) A.pon(escena, x, y, 'K');
+      else if (oscuro > 0.2 + umbral * 0.3) A.pon(escena, x, y, 'CF0');
+    }
+  }
+
+  // altar of the Amber Light: stone pedestal with a glowing top and golden light on the floor
+  const altar = [];
+  for (let by = 0; by < 28; by++) for (let bx = 0; bx < 32; bx++) if (plano[by][bx] === 'a') altar.push([bx, by]);
+  if (altar.length) {
+    const x1 = Math.min(...altar.map((a) => a[0])) * 16, x2 = (Math.max(...altar.map((a) => a[0])) + 1) * 16;
+    const y1 = Math.min(...altar.map((a) => a[1])) * 16, y2 = (Math.max(...altar.map((a) => a[1])) + 1) * 16;
+    const cx = (x1 + x2) / 2;
+    for (let y = y2; y < y2 + 40; y++) for (let x = x1 - 24; x < x2 + 24; x++) { // glow on the floor
+      if (!A.dentro(escena, x, y) || pared(x, y)) continue;
+      const d = Math.hypot((x - cx) / ((x2 - x1) / 2 + 24), (y - y2) / 40);
+      if (d < 0.5 && (x + y) % 2 === 0) A.pon(escena, x, y, 'LZ0');
+      else if (d < 1 && (x * 3 + y) % 4 === 0) A.pon(escena, x, y, 'CF3');
+    }
+    for (let y = y1; y < y2; y++) for (let x = x1; x < x2; x++) {
+      const borde = x === x1 || x === x2 - 1 || y === y2 - 1;
+      let c = borde ? 'K' : y < y1 + 7 ? (y === y1 + 1 ? 'LZ1' : 'LZ0') : y < y1 + 9 ? 'CW4' : (x - x1) % 8 === 7 ? 'CW1' : x < cx ? 'CW3' : 'CW2';
+      if (y === y1 && !borde) c = 'K';
+      A.pon(escena, x, y, c);
+    }
+    for (let y = y2; y < y2 + 3; y++) for (let x = x1 + 4; x < x2 - 4; x++) A.pon(escena, x, y, y === y2 + 2 ? 'K' : 'CW2'); // step
   }
   return { escena, paletas: PALETAS_CUEVA };
 }

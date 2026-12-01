@@ -152,7 +152,7 @@ const CARACTERES = Object.keys(G);
 function generarFuente() {
   const marco = tilesMarco();
   // uppercase letters with no background (transparent), for text on top of illustrations
-  const MAYUSCULAS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+  const MAYUSCULAS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'.split(''); // + digits
   const tiles = [tile2bpp(new Array(64).fill(0)), ...ORDEN_MARCO.map((k) => marco[k]), ...CARACTERES.map((c) => tileLetra(G[c])), ...MAYUSCULAS.map((c) => tileLetra(G[c], 0))];
   const indiceMarco = Object.fromEntries(ORDEN_MARCO.map((k, i) => [k, i + 1]));
   const indiceLetra = Object.fromEntries(CARACTERES.map((c, i) => [c, i + 1 + ORDEN_MARCO.length]));
