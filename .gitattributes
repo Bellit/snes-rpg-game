@@ -1,0 +1,5 @@
+# Unix line endings (Makefile, C, assembly, Lua...); Windows ones only for the Windows scripts
+* text=auto eol=lf
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+*.png binary

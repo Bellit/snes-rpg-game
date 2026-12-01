@@ -1,0 +1,27 @@
+# Diálogos del juego
+#
+# Cada diálogo empieza con su nombre entre corchetes, que el código usa para
+# saber quién lo dice (ANCIANO, MARTA, PIP...).
+# - El texto se reparte solo en líneas de 28 letras y páginas de 3 líneas.
+# - Una línea en blanco empieza una página nueva.
+# - Las mayúsculas con tilde se escriben sin ella en pantalla (no caben).
+# - Las líneas que empiezan por # son comentarios y no salen en el juego.
+#
+# Tras cambiar algo, vuelve a ejecutar compilar_y_jugar.bat.
+
+[ANCIANO]
+Abuelo Tobías: ¡Vaya, un viajero! Hacía lunas que nadie cruzaba el bosque.
+
+Dicen que en la cueva del acantilado brillan cristales que guardan la luz del sol.
+
+Ten cuidado con los escarabajos de musgo. Con tres buenos golpes se van a dormir.
+
+[MARTA]
+Marta: Bienvenido a Brezal. Si ves a mi hijo Pip, dile que la sopa ya está en la mesa.
+
+...y que no se acerque a la cueva, ¡por favor!
+
+[PIP]
+Pip: ¡Chsss! Estoy espiando a los escarabajos.
+
+Si les das con la espada salen rodando. ¿A que es lo más divertido del mundo?
