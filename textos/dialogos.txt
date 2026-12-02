@@ -315,6 +315,8 @@ Al fondo de la sala, la estatua gigante gira despacio, como la sombra de un relo
 
 Un ojo de fuego se clava en ti. Mejor no estar delante cuando mire.
 
+Aunque... un buen golpe en ese ojo quizá lo dejara ciego el tiempo justo para rodearlo.
+
 [NYRA_2]
 Nyra: Aren. Para. Por favor.
 

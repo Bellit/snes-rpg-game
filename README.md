@@ -34,7 +34,7 @@ La historia y el plan por episodios están en [GUION.md](GUION.md).
 - La **ladera** de la montaña, al este de Brezal, con estatuas de arenisca.
 - Las **Ruinas del Reloj de Sol**: un gran **reloj de sol** con tres piedras solares. Golpeadas en el orden del sol (alba, mediodía y ocaso), la sombra del gnomon abre la **puerta del sol**.
 - La **linterna del Alba**: sin ella, la **galería oscura** casi no se ve. Con ella se leen los **murales** (los Guardianes con el bastón de Tobías y el camino del sol) y desaparece un **muro falso** que esconde un cofre.
-- **El Centinela del Gnomon**: una estatua gigante que gira hacia ti y lanza piedras. Solo se le hace daño **por la espalda**.
+- **El Centinela del Gnomon**: una estatua gigante que gira hacia ti y lanza piedras. Solo se le hace daño **por la espalda**; un golpe en el ojo lo deja **ciego** unos segundos para poder rodearlo.
 - **Primer duelo con Nyra**: aparece y desaparece lanzando orbes de sombra. Al rendirse, suplica a Aren que pregunte a Tobías de dónde viene. La Luz de Piedra.
 
 **En general:**

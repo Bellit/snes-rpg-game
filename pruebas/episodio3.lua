@@ -98,11 +98,11 @@ emu.addEventCallback(function()
     ponerHeroe(380, 330, 0, 0)
     for n = 0, 5 do if emu.read(DIR.esqVida + n, W) > 0 then vioPiedra = true end end
     if dt > 260 then bit(9, vioPiedra); siguiente() end
-  elseif fase == 15 then -- from the front (it looks down, the hero below) the sword bounces off
+  elseif fase == 15 then -- from the front (it looks down, the hero below): no damage, but a blow in the eye blinds it
     emu.write(DIR.jefeDir, 0, W); emu.writeWord(DIR.jefeTiempo, 1, W); emu.write(DIR.jefeInv, 0, W)
     ponerHeroe(r16('jefeX') + 8, r16('jefeY') + 40, 1, 0)
     if dt == 2 then entrada = {b = true} end
-    if dt == 25 then bit(10, r8('jefeVida') == 10); siguiente() end
+    if dt == 25 then bit(10, r8('jefeVida') == 10); bit(15, r8('jefeCiego') > 0); siguiente() end
   elseif fase == 16 then -- from behind (above it), one blow with one point of health left
     if dt == 1 then emu.write(DIR.jefeVida, 1, W) end
     if dt < 6 then emu.write(DIR.jefeDir, 0, W); emu.writeWord(DIR.jefeTiempo, 1, W); emu.write(DIR.jefeInv, 0, W); ponerHeroe(r16('jefeX') + 8, r16('jefeY') - 30, 0, 0) end

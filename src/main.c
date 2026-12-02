@@ -340,6 +340,8 @@ const char *const nombreArmadura[3] = {"TUNICA", "COTA DE CUERO", "COTA CAPARAZO
 #define JEFE_CENTINELA 2 // the Sentinel of the Gnomon: turns towards you; hurt only from behind
 #define JEFE_NYRA 3 // duel: she appears, throws shadow orbs and vanishes
 #define CENTINELA_VIDA 10
+#define CENTINELA_CIEGO 180 // a blow in the eye blinds it for 3 seconds
+#define CENTINELA_GIRO 72 // frames between quarter turns
 #define NYRA_VIDA 3
 #define NY_OCULTA 12
 #define NY_VISIBLE 13
@@ -512,6 +514,7 @@ u8 palProyectil, pasoProyectil;
 u8 palEstatua;
 u8 relojPaso, sombraDir; // sundial: next stone to light; where the shadow points (255: none)
 u8 jefeDir; // where the Sentinel looks
+u8 jefeCiego; // frames the Sentinel stays blind after a blow in the eye
 
 // ---------------------------------------------------------------- helpers
 
@@ -1468,6 +1471,7 @@ void prepararZona(void)
         jefeX = 224;
         jefeY = 200;
         jefeDir = 0;
+        jefeCiego = 0;
         jefeVida = CENTINELA_VIDA;
     }
     else if (zona == ZONA_GNOMON && !(eventos2 & EV2_NYRA2))
@@ -2287,7 +2291,16 @@ void golpearJefe(u8 danio)
     if (jefeInv)
         return;
     if (jefeTipo == JEFE_CENTINELA)
+    {
         vulnerable = ladoDelHeroe() == ((jefeDir + 2) & 3); // only from behind
+        if (!vulnerable && ladoDelHeroe() == jefeDir && !jefeCiego) // a blow in the eye: blind for a while
+        {
+            jefeCiego = CENTINELA_CIEGO;
+            jefeInv = 12;
+            sfx(SFX_GOLPE);
+            return;
+        }
+    }
     else if (jefeTipo == JEFE_NYRA)
         vulnerable = jefeEstado == NY_VISIBLE;
     else
@@ -2904,7 +2917,12 @@ void actualizarCentinela(void)
     }
     else if (jefeEstado == JEFE_ANDAR)
     {
-        if (jefeTiempo % 56 == 0) // a quarter turn towards the hero
+        if (jefeCiego) // blind: it neither turns nor throws stones
+        {
+            jefeCiego--;
+            return;
+        }
+        if (jefeTiempo % CENTINELA_GIRO == 0) // a quarter turn towards the hero
         {
             lado = ladoDelHeroe();
             vuelta = (lado - jefeDir) & 3;
@@ -3141,7 +3159,9 @@ void dibujarJefe(void)
     s16 x, y;
     if (zona == ZONA_GNOMON) // the Sentinel's eye uses the last object slot (that hall only has the Light)
     {
-        if (jefeTipo == JEFE_CENTINELA && jefeEstado != JEFE_INACTIVO && jefeEstado != JEFE_MUERE && !(jefeInv & 2))
+        // the eye goes out while it's blind (and flickers when it's about to see again)
+        if (jefeTipo == JEFE_CENTINELA && jefeEstado != JEFE_INACTIVO && jefeEstado != JEFE_MUERE && !(jefeInv & 2) &&
+            (!jefeCiego || (jefeCiego < 40 && (reloj & 4))))
             ponerSprite(SPR_OBJETO + 20, jefeX + ojoDX[jefeDir], jefeY + ojoDY[jefeDir], 0, TILE_OJO, PAL_ZONA3, OBJ_SMALL);
         else
             ocultar(SPR_OBJETO + 20);

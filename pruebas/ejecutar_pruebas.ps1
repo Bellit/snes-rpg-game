@@ -93,7 +93,7 @@ if (Toca "episodio2") {
 }
 if (Toca "episodio3") {
     "Episodio 3 completo"
-    $total += Mostrar (Ejecutar "episodio3.lua") @("se elige el episodio 3 en el titulo y empieza en Brezal", "llega a las ruinas por la ladera", "sin linterna la galeria esta a oscuras", "linterna del Alba conseguida", "reloj de sol: en mal orden las piedras se apagan", "reloj de sol: alba, mediodia y ocaso abren la puerta del sol", "con la linterna la galeria se ve", "muro falso: pasadizo y cofre con 50 monedas", "Centinela: empieza el jefe (musica)", "el Centinela lanza piedras", "de frente la espada rebota", "por la espalda cae; aparece Nyra", "duelo con Nyra: se rinde", "Luz de Piedra conseguida", "pantalla de FIN DEL EPISODIO 3")
+    $total += Mostrar (Ejecutar "episodio3.lua") @("se elige el episodio 3 en el titulo y empieza en Brezal", "llega a las ruinas por la ladera", "sin linterna la galeria esta a oscuras", "linterna del Alba conseguida", "reloj de sol: en mal orden las piedras se apagan", "reloj de sol: alba, mediodia y ocaso abren la puerta del sol", "con la linterna la galeria se ve", "muro falso: pasadizo y cofre con 50 monedas", "Centinela: empieza el jefe (musica)", "el Centinela lanza piedras", "de frente la espada rebota", "por la espalda cae; aparece Nyra", "duelo con Nyra: se rinde", "Luz de Piedra conseguida", "pantalla de FIN DEL EPISODIO 3", "un golpe en el ojo deja ciego al Centinela")
 }
 if (Toca "tienda") {
     "Tienda, equipo y hostal"
