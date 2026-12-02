@@ -89,11 +89,11 @@ if (Toca "episodio1") {
 }
 if (Toca "episodio2") {
     "Episodio 2 completo"
-    $total += Mostrar (Ejecutar "episodio2.lua") @("se elige el episodio 2 en el titulo y empieza en Brezal", "llega al lago cruzando el Juncal", "Bruno lleva al templo en barca", "brazalete de raiz conseguido", "el bloque se empuja a la derecha", "bloque sobre la placa: la reja se abre", "aparece Nyra, se va y salen las lechuzas", "estanque: empieza la Anguila (musica)", "la Anguila escupe gotas", "la Anguila se ve en pantalla", "la Anguila cae con la cabeza fuera", "Luz de Rocio conseguida", "pantalla de FIN DEL EPISODIO 2", "Juncal: la zarza cierra el paso y la espada la corta", "Juncal: el hongo escupe esporas", "Odo: mision de las ranas y premio")
+    $total += Mostrar (Ejecutar "episodio2.lua") @("se elige el episodio 2 en el titulo y empieza en Brezal", "llega al lago cruzando el Juncal", "Bruno lleva al templo en barca", "brazalete de raiz conseguido", "el primer bloque se empuja", "tres bloques sobre las tres placas: la reja se abre", "aparece Nyra, se va y salen las lechuzas", "estanque: empieza la Anguila (musica)", "la Anguila escupe gotas", "la Anguila se ve en pantalla", "la Anguila cae con la cabeza fuera", "Luz de Rocio conseguida", "pantalla de FIN DEL EPISODIO 2", "Juncal: la zarza cierra el paso y la espada la corta", "Juncal: el hongo escupe esporas", "Odo: mision de las ranas y premio", "templo: la estatua se queda quieta si la miras y avanza si no")
 }
 if (Toca "tienda") {
     "Tienda, equipo y hostal"
-    $total += Mostrar (Ejecutar "tienda.lua") @("Bram abre la tienda", "comprar la espada de hierro", "forjar la espada de cuarzo (con 5 cristales)", "la hoja de la espada cambia de color", "menu de equipo: cambiar de arma", "recoger una moneda", "hostal: descansar y guardar (SRAM)", "CONTINUAR en el titulo vuelve al hostal")
+    $total += Mostrar (Ejecutar "tienda.lua") @("la estanteria de la herreria ofrece su arma", "comprar la espada de hierro en la estanteria", "Bram forja la espada de cuarzo (con 5 cristales)", "la hoja de la espada cambia de color", "menu de equipo: cambiar de arma", "recoger una moneda", "dentro del hostal: descansar y guardar (SRAM)", "CONTINUAR en el titulo vuelve al hostal")
 }
 if (Toca "sprites") {
     "Sprites en pantalla"

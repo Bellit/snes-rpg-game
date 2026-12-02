@@ -171,8 +171,13 @@ Por las noches se oyen voces en el agua... Pero si Tobías te manda, sube. Yo te
 [BLOQUE_PESADO]
 Es un bloque de piedra muy pesado. Con tus manos no puedes moverlo.
 
+[REJA_CERRADA]
+Una reja de hierro cierra el puente. No hay cerradura ni palanca.
+
+En la sala del oeste hay tres placas en el suelo y tres piedras. Si te atascas, sal de la sala: las piedras vuelven a su sitio.
+
 [REJA_ABIERTA]
-El bloque se hunde en la placa con un clic. Al fondo, algo pesado se mueve: ¡la reja del puente se ha abierto!
+Las tres piedras se hunden en sus placas con un clic. Al fondo, algo pesado se mueve: ¡la reja del puente se ha abierto!
 
 # Nyra aparece en la sala norte del templo.
 [NYRA_1]
@@ -197,11 +202,21 @@ Al tocarla, por un instante, te parece oír una voz muy lejana: «...hermano...�
 ¡Has conseguido la Luz de Rocío!
 
 # ======================================================== EQUIPO, TIENDA Y HOSTAL
-# Bram, en la puerta de la herrería (después se abre la tienda).
+# Bram, detrás del mostrador de la herrería (después se abre la forja).
 [BRAM]
-Bram: ¡Bienvenido a la herrería! Vendo lo que hay en el mostrador.
+Bram: ¡Bienvenido a la herrería! Lo que hay en las estanterías está a la venta: coge lo que quieras.
 
-Y si me traes materiales de los bichos del valle, te forjo algo especial.
+Y si me traes materiales de los bichos del valle, te forjo algo especial. Mira lo que puedo hacerte.
+
+[COMPRA_ESPADA]
+Bram: Buena elección. Esa hoja de hierro no se mella ni con piedra.
+
+¡Ya llevas puesta la espada de hierro!
+
+[COMPRA_COTA]
+Bram: Cuero curtido de Brezal. Aguanta golpes que te tumbarían.
+
+¡Ya llevas puesta la cota de cuero!
 
 # Marta ofrece el hostal (después de su diálogo de siempre).
 [HOSTAL_GUARDADO]

@@ -31,7 +31,7 @@ include ${PVSNESLIB_HOME}/devkitsnes/snes_rules
 # (compilar_y_jugar.bat does it automatically before compiling)
 GRAFICOS := graficos/sprites_comun.pic graficos/sprites_comun.pal graficos/texto.pic graficos/texto.pal graficos/dialogos.bin \
 	graficos/titulo.pic graficos/titulo.map graficos/titulo.pal \
-	$(foreach z,0 1 2 3 4 5 6 7 8,graficos/sprites_zona$(z).pic graficos/sprites_zona$(z).pal graficos/zona$(z).pic graficos/zona$(z).map graficos/zona$(z).pal graficos/zona$(z).col)
+	$(foreach z,0 1 2 3 4 5 6 7 8 9 10,graficos/sprites_zona$(z).pic graficos/sprites_zona$(z).pal graficos/zona$(z).pic graficos/zona$(z).map graficos/zona$(z).pal graficos/zona$(z).col)
 
 # soundbank: smconv converts the .it files for the SPC700 (bank 5 of the ROM onwards)
 SMCONVFLAGS := -s -o $(SOUNDBANK) -V -b 5 -f
@@ -43,7 +43,7 @@ src/bancos_sonido.h: $(SOUNDBANK).asm herramientas/bancos_sonido.sh
 	sh herramientas/bancos_sonido.sh $(SOUNDBANK).asm src/bancos_sonido.h
 
 # main.c has to be recompiled if the generated headers change (dialogues, effects, banks)
-src/main.ps: src/bancos_sonido.h src/dialogos.h src/efectos.h src/equipo.h
+src/main.ps: src/bancos_sonido.h src/dialogos.h src/efectos.h src/equipo.h src/puzle.h
 
 #---------------------------------------------------------------------------------
 all: musicas $(ROMNAME).sfc

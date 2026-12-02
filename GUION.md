@@ -90,6 +90,7 @@ Cada episodio es un capítulo jugable de unos 20-40 minutos: una zona nueva o am
 - **Nuevo:** el **brazalete de raíz** para empujar y arrastrar bloques. Puzles de corrientes y niveles de agua.
 - **Enemigos:** ranas saltarinas y lechuzas de sombra.
 - **Jefe:** **la Anguila de Nenúfar**, que surge del agua en distintos puntos.
+- **Templo:** la reja del puente se abre con **tres piedras sobre tres placas** (un puzle de empujar que se reinicia al salir de la sala). Lo vigilan **estatuas de piedra** que avanzan cuando les das la espalda.
 - **Ampliación:** entre Brezal y el lago está **el Juncal**, un pantano partido por un río con un solo puente. Los muros de árboles obligan a zigzaguear, las **zarzas** cierran los pasos estrechos (se cortan con la espada) y los **hongos escupidores** disparan esporas. Misión secundaria de **Odo**: espantar a seis ranas a cambio de un contenedor de corazón y 30 monedas.
 - **Estado:** jugable entero. Añade dos pistas más: Nyra reconoce la cinta y, al tocar la Luz, Aren oye «...hermano...». Pip también se pregunta por qué la «bruja» no le atacó.
 
@@ -151,7 +152,7 @@ Cada objeto nuevo sirve también en las zonas anteriores, para volver y encontra
 
 ## Equipo, monedas y forja
 
-Los enemigos sueltan **corazones**, **monedas** y **saquitos de materiales** (caparazón de escarabajo, cristal de murciélago, piel de rana y espora de hongo). En la herrería de Bram se compra y se forja; con Start se cambia lo que llevas puesto.
+Los enemigos sueltan **corazones**, **monedas** y **saquitos de materiales** (caparazón de escarabajo, cristal de murciélago, piel de rana y espora de hongo). Se puede entrar en la herrería y en el hostal. En la herrería, lo que se vende está en las estanterías (se coge y se paga) y lo que se forja se le pide a Bram; con Start se cambia lo que llevas puesto.
 
 | Pieza | Cómo se consigue | Efecto |
 |---|---|---|

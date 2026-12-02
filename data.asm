@@ -266,3 +266,55 @@ pal_zona8_end:
 col_zona8:
 .incbin "graficos/zona8.col"
 .ends
+
+;--------------------------------------------------------------- zone 9 (inside a building)
+.section ".rodata_sprites_zona9" superfree
+gfx_spr_zona9:
+.incbin "graficos/sprites_zona9.pic"
+gfx_spr_zona9_end:
+pal_spr_zona9:
+.incbin "graficos/sprites_zona9.pal"
+.ends
+
+.section ".rodata_z9_gfx" superfree
+gfx_zona9:
+.incbin "graficos/zona9.pic"
+gfx_zona9_end:
+.ends
+
+.section ".rodata_z9_map" superfree
+map_zona9:
+.incbin "graficos/zona9.map"
+map_zona9_end:
+pal_zona9:
+.incbin "graficos/zona9.pal"
+pal_zona9_end:
+col_zona9:
+.incbin "graficos/zona9.col"
+.ends
+
+;--------------------------------------------------------------- zone 10 (inside a building)
+.section ".rodata_sprites_zona10" superfree
+gfx_spr_zona10:
+.incbin "graficos/sprites_zona10.pic"
+gfx_spr_zona10_end:
+pal_spr_zona10:
+.incbin "graficos/sprites_zona10.pal"
+.ends
+
+.section ".rodata_z10_gfx" superfree
+gfx_zona10:
+.incbin "graficos/zona10.pic"
+gfx_zona10_end:
+.ends
+
+.section ".rodata_z10_map" superfree
+map_zona10:
+.incbin "graficos/zona10.map"
+map_zona10_end:
+pal_zona10:
+.incbin "graficos/zona10.pal"
+pal_zona10_end:
+col_zona10:
+.incbin "graficos/zona10.col"
+.ends

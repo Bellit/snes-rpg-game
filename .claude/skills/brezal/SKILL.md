@@ -43,7 +43,10 @@ Outdoors: `.` grass, `*` flowers, `=` path, `w` water, `o` rock, `T` tree, `A` c
 Interiors: `#` wall, `:` floor, `k` crystal, `C` exit (light), `N` dark passage (north), `W`/`E` dark side passage (west/east), `a` altar, `w` water, `b` bridge, `P` plate.
 A plan can also be written as 28 strings of 32 letters with `deTexto([...])` (the gallery is).
 
-Zones: 0 forest, 1 village, 2 cave, 3 sanctuary, 4 lake, 5 temple, 6 pond, 7 crystal gallery (ep 1, west of the cave), 8 Juncal marsh (ep 2, between village and lake).
+Zones: 0 forest, 1 village, 2 cave, 3 sanctuary, 4 lake, 5 temple, 6 pond, 7 crystal gallery (ep 1, west of the cave), 8 Juncal marsh (ep 2, between village and lake), 9 inside the forge, 10 inside the inn.
+Interiors (`zona_interior.js`): '#' black, 'm' back wall, ':' planks, 'r' rug, 'C' exit, 'e' shelf, 'n' counter (collision 2: `interactuar` talks across it), 'f' forge, 'y' anvil, 'g' fireplace, 'h' bed, 'q' barrel, 't' table. Village doors are 'D' (passable) on the building's bottom row, with an exit in `sal*`.
+Villagers have a zone (`aldZona`): Marta lives in the inn and Bram in the forge, behind their counters. Shelves are `OBJ_ESTANTE` (objEvento = shop item) → `MENU_COMPRA`; Bram only forges (`MENU_TIENDA`, items 2-3).
+Temple puzzle: `PUZLE_TEMPLO` in the generator (Sokoban, checked with `herramientas/sokoban.js`, which also gives the shortest solution used by the test); it writes `src/puzle.h` (blocks 2-4 and plates). `reiniciarPuzle` puts the blocks back when the hero leaves the room. Statues (`TIPO_ESTATUA`) use `heroeMira`.
 Walkable ones are in `PASABLE` (generator). Collisions come out of the plan (`zonaN.col`).
 
 ## SNES limits (don't go past them)
@@ -53,7 +56,7 @@ Walkable ones are in `PASABLE` (generator). Collisions come out of the plan (`zo
 - **Sprites**: 512 tiles in total. Common 0-383 (hero, sword, effects, HUD; palettes 0 hero, 2 UI, 5 Pip) + per zone 384-511 = frames 24-31 (palettes 1, 3, 4), loaded in `cargarDatosZona`. Frame k starts at tile `(k/4)*64 + (k%4)*4`. The exact layout is commented at the top of the sprites section in the generator.
 - **OAM slots** (`SPR_*` in main.c): hearts 0-20 (6), key 24, bracelet 28, coin HUD 32, sword 36/44, hero 40, trail 48, enemies 52-64, villagers 68-80 (4), objects 84-104 (6), boss 108-120, shards/drops 124-144, dust 148-152, glints 156-160. The combat test reads the first enemy slot (52).
 - **Sprite palettes**: 0 hero (its tunic colors change with the armor), 2 UI, 5 Pip, 6 = hero's palette with the blade of the equipped sword (the sword is drawn with it); 1/3/4 per zone. The generator writes `src/equipo.h` (indices and colors).
-- **Common small tiles**: coin 364, pouch 366. Gallery: switch 448 (+2 lit), barrier frame 29, beetle 30. Marsh: frog 24, mushroom 26, Odo 28, bramble 456, spore 458/488.
+- **Common small tiles**: coin 364, pouch 366. Temple: Nyra 30 (1 frame), statue 31. Forge: shelf icons 384/386, Bram 30-31. Inn: Marta 26-27. Gallery: switch 448 (+2 lit), barrier frame 29, beetle 30. Marsh: frog 24, mushroom 26, Odo 28, bramble 456, spore 458/488.
 - **HUD**: hearts and coin icon are sprites; the coin digits are gold letters on BG3 row 1 (`hudMapa`, uploaded with `hudSubir`). Clear it with `hudBorrar` on title/end screens.
 - **SRAM**: 2 KB (`CARTRIDGETYPE 02`, `SRAMSIZE 01` in the Makefile). `guardarPartida`/`hayPartida`/`cargarPartida`: 20 bytes with "BR", version and checksum.
 - **Sound**: each song + effects ≤ ~58 KB of SPC (`smconv -V` shows it). Effects at 12 kHz (`spcEffect(3, …)`). Music voices 0-4, effects on voice 7.

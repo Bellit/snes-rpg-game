@@ -12,7 +12,7 @@ La historia y el plan por episodios están en [GUION.md](GUION.md).
 
 - Pantalla de título con ilustración, logotipo y música.
 - Introducción: Aren despierta sin memoria en el bosque de musgo.
-- La aldea de Brezal, con casas a la escala de los personajes, Tobías, Pip, el **hostal de Marta** y la **herrería de Bram**. Los diálogos cambian según lo que hayas hecho.
+- La aldea de Brezal, con casas a la escala de los personajes, Tobías y Pip. Se puede **entrar** en el **hostal de Marta** y en la **herrería de Bram**: dentro, las armas están en **estanterías** y se compran cogiéndolas; para forjar hay que hablar con Bram por encima del mostrador. Los diálogos cambian según lo que hayas hecho.
 - La **cueva de cristal** como mazmorra: una puerta cerrada, un contenedor de corazón, murciélagos de cristal y escarabajos.
 - La **galería de cristal**, un laberinto donde está la llave, tras una barrera que solo se abre si los **tres cristales interruptores** brillan a la vez (se encienden con la espada y se apagan con el tiempo).
 - El **santuario de la Luz de Ámbar**, con su jefe: el **Guardián de Cuarzo** (64×64). Lanza esquirlas y solo es vulnerable cuando abre el pecho.
@@ -23,7 +23,7 @@ La historia y el plan por episodios están en [GUION.md](GUION.md).
 - **El Juncal**, un pantano entre Brezal y el lago: un río con un solo puente, muros de árboles, **zarzas** que se cortan con la espada y **hongos** que escupen esporas.
 - **Odo, el pescador**, y su misión secundaria: espantar a seis ranas a cambio de un contenedor de corazón y 30 monedas.
 - El **Lago Sereno**, con su embarcadero. Bruno, el barquero, te lleva a la isla.
-- El **templo hundido**: brazalete de raíz, un **bloque que se empuja** hasta una placa para abrir la reja del puente, y canales de agua.
+- El **templo hundido**: brazalete de raíz y una **sala de puzle** con **tres piedras** que hay que empujar hasta **tres placas** (al menos 14 empujes; si te atascas, sales de la sala y vuelven a su sitio). Las **estatuas de piedra** solo se mueven cuando no las miras, y la espada rebota en ellas.
 - **Nyra**, la Dama del Ocaso, aparece por primera vez. Sus **lechuzas de sombra** te atacan en picado.
 - **Ranas** que saltan hacia ti en la orilla del lago.
 - La **Anguila de Nenúfar**: se esconde en el estanque, una onda delata por dónde saldrá, escupe gotas y solo es vulnerable con la cabeza fuera.

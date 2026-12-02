@@ -1,8 +1,10 @@
--- Shop, forge, equipment menu, coins and the inn: buy the iron sword, forge the quartz one,
--- change weapon with Start, pick up a coin, rest and save at Marta's inn and, after a reset,
+-- Forge, shelves, equipment menu, coins and the inn: go into the forge, buy the iron sword
+-- from its shelf, forge the quartz sword talking to Bram across the counter, change weapon with
+-- Start, pick up a coin, go into the inn, rest and save with Marta and, after a reset,
 -- CONTINUAR on the title takes you back to the inn with what you had.
 USAR_PRELUDIO()
 local W = emu.memType.snesWorkRam
+local ZONA_ALDEA, ZONA_HERRERIA, ZONA_HOSTAL = 1, 9, 10
 local frame, res, fase, t, entrada = 0, 0, 0, 0, nil
 local monedasAntes, guardadas = 0, 0
 local function bit(n, c) if c then res = res | (1 << n) end end
@@ -24,74 +26,88 @@ emu.addEventCallback(function()
   frame = frame + 1
   entrada = nil
   local dt = frame - t
-  if fase < 10 then emu.write(DIR.invulnerable, 59, W) end
+  if fase < 13 then emu.write(DIR.invulnerable, 59, W) end
 
   if fase == 0 then -- from the forest to the village
     if dt == 1 then ponerHeroe(248, 24, 1, 0) end; entrada = {up = true}
-    if r8('zona') == 1 then siguiente() end
-  elseif fase == 1 and dt > 150 then -- Bram, in front of the forge: greeting and then the shop
-    if dt == 151 then emu.writeWord(DIR.monedas, 100, W); ponerHeroe(128, 252, 1, 0) end
+    if r8('zona') == ZONA_ALDEA then siguiente() end
+  elseif fase == 1 and dt > 150 then -- into the forge through its door
+    if dt == 151 then ponerHeroe(64, 250, 1, 0) end; entrada = {up = true}
+    if r8('zona') == ZONA_HERRERIA then siguiente() end
+  elseif fase == 2 and dt > 150 then -- the iron sword on its shelf: A, "comprarlo"
+    if dt == 151 then emu.writeWord(DIR.monedas, 100, W); ponerHeroe(160, 164, 1, 0) end
     if dt == 153 then entrada = {a = true} end
-    if dt > 155 then
+    if dt == 160 then estanteria = r8('menuActivo') == 4 end
+    if dt == 163 then entrada = {a = true} end
+    if dt > 165 and cerrarDialogo(dt) and dt > 170 then
+      bit(0, estanteria)
+      bit(1, r8('arma') == 1 and r16('monedas') == 40)
+      siguiente()
+    end
+  elseif fase == 3 then -- Bram, across the counter: his words and then the forge
+    if dt == 1 then ponerHeroe(248, 212, 1, 0) end
+    if dt == 3 then entrada = {a = true} end
+    if dt > 5 then
       if r8('menuActivo') == 2 then siguiente() else cerrarDialogo(dt) end
     end
     if dt > 800 then siguiente() end
-  elseif fase == 2 then -- buy the iron sword (60)
-    if dt == 8 then bit(0, r8('menuActivo') == 2) end
-    if dt == 12 then entrada = {a = true} end
-    if dt == 20 then bit(1, r8('arma') == 1 and r16('monedas') == 40); siguiente() end
-  elseif fase == 3 then -- forge the quartz sword: without crystals it can't; with 5 it can
-    if dt == 2 or dt == 8 then entrada = {down = true} end
-    if dt == 14 then entrada = {a = true} end
-    if dt == 20 then sinMateriales = r8('arma') == 1; emu.write(DIR.material + 1, 5, W) end
-    if dt == 26 then entrada = {a = true} end
-    if dt == 34 then bit(2, sinMateriales and r8('arma') == 2 and emu.read(DIR.material + 1, W) == 0 and r16('monedas') == 20); siguiente() end
-  elseif fase == 4 then -- B closes the shop; the blade turns violet (palette 6)
+  elseif fase == 4 then -- forge the quartz sword: without crystals it can't; with 5 it can
+    if dt == 8 then entrada = {a = true} end
+    if dt == 14 then sinMateriales = r8('arma') == 1; emu.write(DIR.material + 1, 5, W) end
+    if dt == 20 then entrada = {a = true} end
+    if dt == 28 then bit(2, sinMateriales and r8('arma') == 2 and emu.read(DIR.material + 1, W) == 0 and r16('monedas') == 20); siguiente() end
+  elseif fase == 5 then -- B closes the forge; the blade turns violet (palette 6)
     if dt == 2 then entrada = {b = true} end
     if dt == 12 then
       local c = colorHoja()
       bit(3, r8('menuActivo') == 0 and r8('equipoSucio') == 0 and (c == nil or c == 0x7fdf))
       siguiente()
     end
-  elseif fase == 5 then -- Start: equipment menu; right changes the weapon (quartz -> short)
+  elseif fase == 6 then -- Start: equipment menu; right changes the weapon (quartz -> short)
     if dt == 2 then entrada = {start = true} end
     if dt == 8 then abierto = r8('menuActivo') == 1 end
     if dt == 10 then entrada = {right = true} end
     if dt == 18 then entrada = {start = true} end
     if dt == 26 then bit(4, abierto and r8('arma') == 0 and r8('menuActivo') == 0); siguiente() end
-  elseif fase == 6 then -- a coin left on the floor where the hero stands
+  elseif fase == 7 then -- a coin left on the floor where the hero stands
     if dt == 1 then
       monedasAntes = r16('monedas')
       emu.writeWord(DIR.enemX, r16('heroeX'), W); emu.writeWord(DIR.enemY, r16('heroeY'), W)
       emu.write(DIR.enemPremio, 1, W); emu.writeWord(DIR.enemTiempo, 0, W); emu.write(DIR.enemEstado, 4, W)
     end
     if dt == 6 then bit(5, r16('monedas') == monedasAntes + 5 and r8('enemEstado') == 0); siguiente() end
-  elseif fase == 7 then -- Marta, to her left: her words and then the inn
-    if dt == 1 then emu.write(DIR.vida, 1, W); ponerHeroe(268, 116, 2, 0) end
-    if dt == 3 then entrada = {a = true} end
-    if dt > 5 then
+  elseif fase == 8 then -- out of the forge...
+    if dt == 1 then ponerHeroe(248, 284, 0, 0) end; entrada = {down = true}
+    if r8('zona') == ZONA_ALDEA then siguiente() end
+  elseif fase == 9 and dt > 150 then -- ...and into the inn
+    if dt == 151 then ponerHeroe(248, 122, 1, 0) end; entrada = {up = true}
+    if r8('zona') == ZONA_HOSTAL then siguiente() end
+  elseif fase == 10 and dt > 150 then -- Marta, across her counter: her words and then the inn
+    if dt == 151 then emu.write(DIR.vida, 1, W); ponerHeroe(248, 212, 1, 0) end
+    if dt == 153 then entrada = {a = true} end
+    if dt > 155 then
       if r8('menuActivo') == 3 then siguiente() else cerrarDialogo(dt) end
     end
-    if dt > 800 then siguiente() end
-  elseif fase == 8 then -- "rest and save"
+    if dt > 900 then siguiente() end
+  elseif fase == 11 then -- "rest and save"
     if dt == 5 then entrada = {a = true} end
     if dt > 10 and cerrarDialogo(dt) and dt > 20 then
       guardadas = r16('monedas')
       bit(6, r8('vida') == r8('vidaMax') and emu.read(0, emu.memType.snesSaveRam) == 66 and emu.read(1, emu.memType.snesSaveRam) == 82)
       siguiente()
     end
-  elseif fase == 9 then -- the console is switched off and on again
+  elseif fase == 12 then -- the console is switched off and on again
     emu.write(DIR.monedas, 0, W)
     emu.reset()
     siguiente()
-  elseif fase == 10 then -- title: left = CONTINUAR, Start
+  elseif fase == 13 then -- title: left = CONTINUAR, Start: back inside the inn
     if dt >= 200 and dt < 203 then entrada = {left = true} end
     if dt >= 240 and dt < 244 then entrada = {start = true} end
-    if dt > 250 and r8('zona') == 1 and r16('heroeY') == 120 and r16('heroeX') == 248 then
+    if dt > 250 and r8('zona') == ZONA_HOSTAL and r16('heroeY') == 232 and r16('heroeX') == 248 then
       bit(7, r16('monedas') == guardadas and r8('arma') == 0 and r8('episodio') == 1)
       emu.stop(res)
     end
     if dt > 1200 then emu.stop(res) end
   end
-  if frame > 6000 then emu.stop(res + 65536 + fase * 131072) end
+  if frame > 7000 then emu.stop(res + 65536 + fase * 131072) end
 end, emu.eventType.endFrame)

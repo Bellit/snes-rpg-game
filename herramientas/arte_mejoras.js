@@ -146,9 +146,9 @@ function tienda() {
   for (let y = 0; y < 3; y++) for (let x = 71; x < 77; x++) if ((x + y) % 2) A.pon(l, x, y, 'WA0'); // smoke
   techo(l, 1, 95, 6, 38, n);
   pared(l, 4, 92, 40, 76, n, [4, 30, 64, 90]);
-  puerta(l, 40, 50, 16, 26);
+  puerta(l, 32, 50, 16, 26); // aligned with a block: you can go in
   // awning over the counter (left) and the window (right)
-  for (const [ax, aw] of [[6, 30], [60, 30]]) {
+  for (const [ax, aw] of [[4, 26], [60, 30]]) {
     for (let y = 42; y < 50; y++) for (let x = ax; x < ax + aw; x++) {
       const franja = Math.floor((x - ax) / 5) % 2;
       A.pon(l, x, y, y === 49 ? (franja ? 'RT0' : 'WA0') : franja ? (y < 45 ? 'RT3' : 'RT2') : (y < 45 ? 'WA2' : 'WA1'));
@@ -156,16 +156,16 @@ function tienda() {
     for (let x = ax; x < ax + aw; x += 5) A.pon(l, x + 2, 50, 'RT1'); // scalloped edge
   }
   // counter with goods (left) and window (right)
-  for (let y = 56; y < 72; y++) for (let x = 8; x < 34; x++) A.pon(l, x, y, y < 58 ? 'T2' : y === 58 ? 'T0' : (x - 8) % 6 === 5 ? 'T0' : 'T1');
-  for (const [bx, by] of [[11, 52], [19, 53], [26, 52]]) for (let y = by; y < 56; y++) for (let x = bx; x < bx + 5; x++) A.pon(l, x, y, x === bx ? 'WA2' : y === by ? 'WA2' : 'WA0'); // ingots
+  for (let y = 56; y < 72; y++) for (let x = 6; x < 29; x++) A.pon(l, x, y, y < 58 ? 'T2' : y === 58 ? 'T0' : (x - 6) % 6 === 5 ? 'T0' : 'T1');
+  for (const [bx, by] of [[8, 52], [14, 53], [20, 52]]) for (let y = by; y < 56; y++) for (let x = bx; x < bx + 5; x++) A.pon(l, x, y, x === bx ? 'WA2' : y === by ? 'WA2' : 'WA0'); // ingots
   ventana(l, 66, 56, 22, 12);
   // sign with a sword, above the door
-  for (let y = 26; y < 38; y++) for (let x = 38; x < 58; x++) A.pon(l, x, y, x === 38 || x === 57 || y === 26 || y === 37 ? 'T0' : 'T2');
-  for (let x = 41; x < 53; x++) A.pon(l, x, 31, 'WA2');
-  for (let x = 41; x < 53; x++) A.pon(l, x, 32, 'WA0');
-  for (let y = 29; y < 35; y++) A.pon(l, 51, y, 'T0');
-  for (let x = 52; x < 55; x++) { A.pon(l, x, 31, 'T0'); A.pon(l, x, 32, 'T0'); }
-  zocalo(l, 4, 92, 76, 80, [40, 56]);
+  for (let y = 26; y < 38; y++) for (let x = 30; x < 50; x++) A.pon(l, x, y, x === 30 || x === 49 || y === 26 || y === 37 ? 'T0' : 'T2');
+  for (let x = 33; x < 45; x++) A.pon(l, x, 31, 'WA2');
+  for (let x = 33; x < 45; x++) A.pon(l, x, 32, 'WA0');
+  for (let y = 29; y < 35; y++) A.pon(l, 43, y, 'T0');
+  for (let x = 44; x < 47; x++) { A.pon(l, x, 31, 'T0'); A.pon(l, x, 32, 'T0'); }
+  zocalo(l, 4, 92, 76, 80, [32, 48]);
   A.contornoExterior(l, 'K');
   return l;
 }
@@ -324,4 +324,45 @@ function saquito() {
   return l;
 }
 
-module.exports = { casa, hostal, tienda, bram, odo, hongo, espora, zarza, interruptor, barrera, moneda, saquito };
+// Icons of the things on the shelves (16x16): iron sword, leather armor
+Object.assign(A.COLORES, { AC0: '#3e4a5e', AC1: '#7888a0', AC2: '#b8c4d0', AC3: '#f0f4f8', CU0: '#5a361e', CU1: '#985e38', CU2: '#d09868' });
+function iconoEspada() {
+  const l = A.lienzo(16, 16);
+  for (let k = 0; k < 10; k++) { A.pon(l, 4 + k, 11 - k, 'AC3'); A.pon(l, 5 + k, 11 - k, 'AC1'); A.pon(l, 5 + k, 12 - k, 'AC2'); }
+  for (let k = -2; k <= 2; k++) A.pon(l, 4 + k, 11 + k, 'GD2'); // guard
+  A.pon(l, 2, 13, 'MD2'); A.pon(l, 3, 12, 'MD2'); A.pon(l, 1, 14, 'GD2');
+  A.contornoExterior(l, 'K');
+  return l;
+}
+function iconoCota() {
+  const l = A.lienzo(16, 16);
+  for (let y = 2; y < 15; y++) for (let x = 2; x < 14; x++) {
+    const manga = y < 7 && (x < 4 || x > 11);
+    const cuerpo = x >= 4 && x <= 11 && !(y < 4 && x > 5 && x < 10);
+    if (!manga && !cuerpo) continue;
+    A.pon(l, x, y, x < 6 ? 'CU2' : x > 9 ? 'CU0' : (y % 4 === 0 ? 'CU0' : 'CU1'));
+  }
+  for (let x = 4; x < 12; x++) A.pon(l, x, 10, 'GD2'); // belt
+  A.contornoExterior(l, 'K');
+  return l;
+}
+
+// Stone statue of the temple: a hooded guardian with glowing red eyes. It only moves when you
+// don't look at it.
+require('./zona_cueva'); // TP* (temple stone)
+function estatua() {
+  const T = ['TP1', 'TP2', 'TP3', 'TP4'];
+  const partes = [
+    { cx: 16, cy: 27, rx: 9, ry: 3, rampa: ['TP0', 'TP1', 'TP2'], forma: 'caja' }, // base
+    { cx: 16, cy: 18, rx: 7, ry: 8.5, rampa: T, forma: 'caja' }, // robe
+    { cx: 9, cy: 16, rx: 2.4, ry: 5, rampa: T }, // arms
+    { cx: 23, cy: 16, rx: 2.4, ry: 5, rampa: T },
+    { cx: 16, cy: 8, rx: 6, ry: 6.5, rampa: T }, // hood
+  ];
+  const detalles = [[13, 9, 'OJ'], [14, 9, 'OJ2'], [18, 9, 'OJ2'], [19, 9, 'OJ'], [14, 11, 'TP0'], [15, 11, 'TP0'], [16, 11, 'TP0'], [17, 11, 'TP0'], [18, 11, 'TP0']];
+  for (let y = 14; y < 25; y += 3) detalles.push([16, y, 'TP1'], [12, y + 1, 'TP1']); // cracks and folds
+  detalles.push([20, 6, 'TP1'], [21, 7, 'TP1'], [21, 8, 'TP0']);
+  return A.personaje(32, 32, partes, { detalles, sombra: [16, 30.5, 9, 1.2] });
+}
+
+module.exports = { estatua, casa, hostal, tienda, bram, odo, hongo, espora, zarza, interruptor, barrera, moneda, saquito, iconoEspada, iconoCota };
