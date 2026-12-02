@@ -350,7 +350,7 @@ function iconoCota() {
 // Stone statue of the temple: a hooded guardian with glowing red eyes. It only moves when you
 // don't look at it.
 require('./zona_cueva'); // TP* (temple stone)
-function estatua() {
+function estatua(arenisca = false) { // arenisca: sandstone of the ruins (episode 3)
   const T = ['TP1', 'TP2', 'TP3', 'TP4'];
   const partes = [
     { cx: 16, cy: 27, rx: 9, ry: 3, rampa: ['TP0', 'TP1', 'TP2'], forma: 'caja' }, // base
@@ -362,7 +362,9 @@ function estatua() {
   const detalles = [[13, 9, 'OJ'], [14, 9, 'OJ2'], [18, 9, 'OJ2'], [19, 9, 'OJ'], [14, 11, 'TP0'], [15, 11, 'TP0'], [16, 11, 'TP0'], [17, 11, 'TP0'], [18, 11, 'TP0']];
   for (let y = 14; y < 25; y += 3) detalles.push([16, y, 'TP1'], [12, y + 1, 'TP1']); // cracks and folds
   detalles.push([20, 6, 'TP1'], [21, 7, 'TP1'], [21, 8, 'TP0']);
-  return A.personaje(32, 32, partes, { detalles, sombra: [16, 30.5, 9, 1.2] });
+  const l = A.personaje(32, 32, partes, { detalles, sombra: [16, 30.5, 9, 1.2] });
+  if (arenisca) for (let i = 0; i < l.px.length; i++) if (l.px[i] && l.px[i].startsWith('TP')) l.px[i] = 'RU' + l.px[i][2];
+  return l;
 }
 
 module.exports = { estatua, casa, hostal, tienda, bram, odo, hongo, espora, zarza, interruptor, barrera, moneda, saquito, iconoEspada, iconoCota };

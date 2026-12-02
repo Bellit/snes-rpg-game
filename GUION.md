@@ -94,12 +94,13 @@ Cada episodio es un capítulo jugable de unos 20-40 minutos: una zona nueva o am
 - **Ampliación:** entre Brezal y el lago está **el Juncal**, un pantano partido por un río con un solo puente. Los muros de árboles obligan a zigzaguear, las **zarzas** cierran los pasos estrechos (se cortan con la espada) y los **hongos escupidores** disparan esporas. Misión secundaria de **Odo**: espantar a seis ranas a cambio de un contenedor de corazón y 30 monedas.
 - **Estado:** jugable entero. Añade dos pistas más: Nyra reconoce la cinta y, al tocar la Luz, Aren oye «...hermano...». Pip también se pregunta por qué la «bruja» no le atacó.
 
-### Episodio 3: Las ruinas del reloj de sol
+### Episodio 3: Las ruinas del reloj de sol ✅ *(hecho)*
 - **Historia:** unas ruinas antiguas al pie de la montaña. Los murales cuentan la historia de los Guardianes, aunque Aren no la entiende del todo. Primer duelo corto contra Nyra, que le suplica que no siga. Luz de Piedra.
 - **Zonas:** ruinas con salas oscuras.
 - **Nuevo:** la **linterna del Alba**, para iluminar salas oscuras y revelar murales y pasadizos. Puzles con las sombras de un reloj de sol.
 - **Enemigos:** estatuas que se mueven cuando no las miras.
 - **Jefe:** **el Centinela del Gnomon**, una estatua gigante que gira con el sol.
+- **Estado:** jugable entero. La ladera al este de Brezal; las ruinas con el reloj de sol (tres piedras solares que hay que golpear en el orden del sol: alba, mediodía y ocaso); la galería oscura, que solo se ve con la linterna del Alba, con dos murales (uno es la pista del bastón de Tobías y el otro da el orden del reloj) y un muro falso; el Centinela, que gira hacia Aren y solo es vulnerable por la espalda; y el duelo con Nyra, que se rinde y le pide que pregunte a Tobías de dónde viene. Al tocar la Luz de Piedra, Aren ve a una niña con una cinta igual a la suya. Pip nota que Tobías no tiene sombra (la pista del episodio 4, adelantada).
 
 ### Episodio 4: La cumbre de los vientos
 - **Historia:** Brezal celebra la Fiesta de la Cosecha y Pip ve algo raro en Tobías. Aren sube a la cumbre a por la última Luz. Arriba le espera Nyra, que le cuenta que viene de más allá de la Bruma, que el valle le está robando el sol al mundo y que él también viene de allí. Aren no la cree. Combaten, Nyra cae al vacío y Aren vuelve con la cuarta Luz.

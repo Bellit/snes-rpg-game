@@ -6,7 +6,7 @@ La historia y el plan por episodios están en [GUION.md](GUION.md).
 
 ## Estado actual
 
-**Episodios 1 y 2 jugables de principio a fin.** En el título se elige el episodio con izquierda y derecha; al terminar el 1 se sigue directamente con el 2.
+**Episodios 1, 2 y 3 jugables de principio a fin.** En el título se elige el episodio con izquierda y derecha; al terminar uno se sigue directamente con el siguiente.
 
 **Episodio 1, «El despertar en el musgo»:**
 
@@ -28,6 +28,14 @@ La historia y el plan por episodios están en [GUION.md](GUION.md).
 - **Ranas** que saltan hacia ti en la orilla del lago.
 - La **Anguila de Nenúfar**: se esconde en el estanque, una onda delata por dónde saldrá, escupe gotas y solo es vulnerable con la cabeza fuera.
 - La Luz de Rocío y una nueva pista del giro: «...hermano...».
+
+**Episodio 3, «Las ruinas del reloj de sol»:**
+
+- La **ladera** de la montaña, al este de Brezal, con estatuas de arenisca.
+- Las **Ruinas del Reloj de Sol**: un gran **reloj de sol** con tres piedras solares. Golpeadas en el orden del sol (alba, mediodía y ocaso), la sombra del gnomon abre la **puerta del sol**.
+- La **linterna del Alba**: sin ella, la **galería oscura** casi no se ve. Con ella se leen los **murales** (los Guardianes con el bastón de Tobías y el camino del sol) y desaparece un **muro falso** que esconde un cofre.
+- **El Centinela del Gnomon**: una estatua gigante que gira hacia ti y lanza piedras. Solo se le hace daño **por la espalda**.
+- **Primer duelo con Nyra**: aparece y desaparece lanzando orbes de sombra. Al rendirse, suplica a Aren que pregunte a Tobías de dónde viene. La Luz de Piedra.
 
 **En general:**
 
@@ -82,4 +90,4 @@ Los gráficos y el audio no se dibujan a mano: se generan con código, así que 
 powershell -ExecutionPolicy Bypass -File pruebas\ejecutar_pruebas.ps1
 ```
 
-Ejecuta la ROM en Mesen sin ventana y comprueba el título, las zonas, los diálogos, el combate, el sonido, los sprites, la tienda, el equipo y el hostal (con CONTINUAR) y **los episodios 1 y 2 completos**, de principio a fin. Las direcciones de memoria se leen solas de `juego.sym`. Para lanzar una sola prueba: `ejecutar_pruebas.ps1 episodio1`.
+Ejecuta la ROM en Mesen sin ventana y comprueba el título, las zonas, los diálogos, el combate, el sonido, los sprites, la tienda, el equipo y el hostal (con CONTINUAR) y **los episodios 1, 2 y 3 completos**, de principio a fin. Las direcciones de memoria se leen solas de `juego.sym`. Para lanzar una sola prueba: `ejecutar_pruebas.ps1 episodio1`.

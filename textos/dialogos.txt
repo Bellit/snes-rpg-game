@@ -236,3 +236,104 @@ Los cristales se apagan uno a uno. Tendrás que darte más prisa.
 
 [MONEDAS_COFRE]
 ¡Has encontrado 30 monedas!
+
+# ======================================================== EPISODIO 3
+[INTRO_EP3]
+Han pasado tres días. Las tardes ya no son tardes: el sol se esconde antes de la merienda.
+
+La Luz de Ámbar y la Luz de Rocío brillan juntas en tu bolsa. Esta noche has vuelto a soñar con una voz.
+
+Tobías te espera en la plaza.
+
+[TOBIAS_EP3]
+Abuelo Tobías: La tercera Luz, la de Piedra, duerme en las Ruinas del Reloj de Sol.
+
+Están al este de Brezal, al pie de la montaña. Sigue el camino de la ladera hasta el acantilado.
+
+Dicen que dentro hay salas tan oscuras que se tragan la luz. Busca la linterna del Alba: la dejaron allí los antiguos.
+
+[TOBIAS_FIN3]
+Abuelo Tobías: La Luz de Piedra... Tres de cuatro. Ya casi está, Aren.
+
+¿Murales, dices? ¿Con un bastón como el mío? Hmm... Muchos ancianos llevan bastón, muchacho.
+
+¿Y la mujer de las lechuzas te pidió que pararas? Las sombras siempre suplican cuando pierden.
+
+Descansa. Mañana es la Fiesta de la Cosecha, y la última Luz espera en la Cumbre de los Vientos.
+
+[MARTA_EP3]
+Marta: Aren, tienes ojeras. ¿Duermes algo? Pip dice que hablas en sueños.
+
+Dice que llamas a alguien... pero que no entiende el nombre.
+
+[PIP_EP3]
+Pip: ¡Las ruinas del reloj! Una vez subí hasta el acantilado y vi estatuas. Te juro que una se movió.
+
+Si las miras se quedan quietas. ¡Pero si les das la espalda...!
+
+[PIP_EP3_FIN]
+Pip: Oye, Aren... Hoy he visto al abuelo Tobías junto a la hoguera de la plaza.
+
+Y no sé... me ha parecido que no tenía sombra. Seguro que ha sido la luz, ¿verdad?
+
+[LINTERNA]
+¡Has encontrado la linterna del Alba! Su luz es tibia y dorada.
+
+Con ella podrás ver en las salas oscuras... y lo que esconden.
+
+[OSCURO]
+Está demasiado oscuro para ver nada. Necesitas algo de luz.
+
+[MURAL_1]
+El mural muestra a unos hombres con túnicas alrededor de cuatro cristales. Uno de ellos lleva un bastón retorcido.
+
+Es igual que el bastón del abuelo Tobías.
+
+Al fondo, más allá de las montañas, el mundo está pintado de negro.
+
+[MURAL_2]
+El mural muestra el camino del sol: nace al este, se alza al sur y muere al oeste.
+
+Debajo hay una inscripción: «Al alba, al mediodía y al ocaso, la sombra abre el camino».
+
+[GNOMON]
+Un gran reloj de sol. Alrededor hay tres piedras con un sol tallado: al este, al sur y al oeste.
+
+Al golpearlas, la sombra del gnomon se mueve. Quizá haya que seguir al sol...
+
+[RELOJ_ABIERTO]
+Las tres piedras brillan y la sombra del gnomon señala al norte. ¡La puerta del sol se abre!
+
+[PUERTA_SOL]
+Una losa enorme con un sol tallado. No hay manera de moverla.
+
+[COFRE_OSCURO]
+¡Detrás del muro falso había un cofre! ¡Has encontrado 50 monedas!
+
+[CENTINELA]
+Al fondo de la sala, la estatua gigante gira despacio, como la sombra de un reloj.
+
+Un ojo de fuego se clava en ti. Mejor no estar delante cuando mire.
+
+[NYRA_2]
+Nyra: Aren. Para. Por favor.
+
+Esas luces no salvan el valle. Lo encierran. Cada una que le llevas lo hace más fuerte.
+
+Si no me escuchas... tendré que detenerte yo.
+
+[NYRA_3]
+Nyra: Basta... No quiero hacerte daño. Nunca he querido.
+
+Antes no eras así. Antes me cogías de la mano cuando oscurecía.
+
+Pregúntale a tu abuelo por qué nadie en Brezal se hace viejo. Pregúntale de dónde vienes.
+
+Nyra se deshace en sombras. Sobre el altar, algo empieza a brillar.
+
+[CRISTAL_PIEDRA]
+La Luz de Piedra es pesada y cálida, como una piedra que ha pasado el día al sol.
+
+Al tocarla, una imagen te cruza la mente: una niña con una cinta verde igual a la tuya.
+
+¡Has conseguido la Luz de Piedra!

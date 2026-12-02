@@ -64,6 +64,7 @@ rect(aldea, 8, 13, 9, 14, '='); // from the shop to the plaza
 rect(aldea, 15, 6, 16, 6, 'D'); // doors: you can go into the inn and the forge
 aldea[14][4] = 'D';
 rect(aldea, 4, 15, 4, 16, '=');
+rect(aldea, 29, 7, 31, 8, '='); // to the east: the slope of the mountain (episode 3)
 objeto(aldea, 25, 10, 5, 5, 'H');
 rect(aldea, 22, 13, 24, 14, '=');
 objeto(aldea, 3, 18, 5, 5, 'H');
@@ -287,6 +288,64 @@ const hostalDentro = deTexto([
   '################################', '################################', '################################', '################################',
 ]);
 
+// ---------------------------------------------------------------- EPISODE 3
+// ZONE 11: the slope of the mountain, east of Brezal. A grove in the middle makes the path go
+// around it; the ruins open in the cliff to the north.
+const ladera = plano('.');
+marco(ladera, 'T');
+rect(ladera, 1, 1, 30, 6, 'A');
+ladera[6][20] = 'c'; // entrance of the ruins
+rect(ladera, 0, 7, 8, 8, '='); // from the village (west)
+rect(ladera, 7, 7, 8, 18, '=');
+rect(ladera, 7, 17, 24, 18, '=');
+rect(ladera, 23, 9, 24, 18, '=');
+rect(ladera, 19, 7, 24, 8, '=');
+rect(ladera, 10, 9, 21, 15, 'T'); // the grove
+rect(ladera, 26, 9, 30, 13, 'T');
+varios(ladera, [[3, 12], [4, 20], [12, 22], [18, 24], [27, 20], [29, 16], [2, 25], [14, 26], [24, 25]], 'T');
+varios(ladera, [[5, 10], [3, 16], [11, 20], [20, 21], [26, 23], [29, 8], [15, 8], [10, 7], [27, 15]], 'o');
+varios(ladera, [[2, 9], [5, 22], [16, 20], [22, 23], [28, 18], [13, 24]], '*');
+
+// ZONE 12: ruins of the sundial (ruins style). In the middle of the great hall, the gnomon and
+// three sun stones (east = dawn, south = midday, west = sunset): struck in the order of the
+// sun, its shadow opens the sun door (north). East: the room of the lantern. West: the dark gallery.
+const ruinas = plano('#');
+rect(ruinas, 15, 27, 16, 27, 'C');
+rect(ruinas, 14, 25, 17, 26, ':');
+rect(ruinas, 8, 12, 23, 24, ':');
+varios(ruinas, [[10, 14], [21, 14], [10, 22], [21, 22]], '#'); // columns
+rect(ruinas, 15, 9, 16, 11, ':');
+rect(ruinas, 10, 3, 21, 8, ':');
+rect(ruinas, 15, 1, 16, 2, 'N');
+rect(ruinas, 0, 17, 7, 18, ':');
+rect(ruinas, 0, 17, 0, 18, 'W');
+rect(ruinas, 24, 17, 25, 18, ':');
+rect(ruinas, 26, 14, 30, 22, ':');
+varios(ruinas, [[11, 11], [20, 11], [12, 2], [19, 2]], 'M');
+
+// ZONE 13: the dark gallery (ruins style, almost black without the lantern). Two rooms with
+// murals and, behind a false wall that only the lantern reveals, a chest.
+const oscura = plano('#');
+rect(oscura, 2, 16, 30, 19, ':');
+rect(oscura, 31, 17, 31, 18, 'E');
+rect(oscura, 4, 5, 14, 12, ':');
+rect(oscura, 8, 13, 9, 15, ':');
+rect(oscura, 18, 5, 28, 12, ':');
+rect(oscura, 22, 13, 23, 15, ':');
+rect(oscura, 7, 4, 11, 4, 'M');
+rect(oscura, 21, 4, 25, 4, 'M');
+rect(oscura, 8, 20, 8, 21, ':'); // passage hidden by the false wall (8,20)
+rect(oscura, 4, 22, 12, 25, ':');
+
+// ZONE 14: hall of the Gnomon: the Sentinel, then Nyra; the Stone Light on the altar.
+const salaGnomon = plano('#');
+rect(salaGnomon, 6, 5, 25, 23, ':');
+for (const [x1, y1, x2, y2] of [[6, 5, 8, 6], [23, 5, 25, 6], [6, 22, 8, 23], [23, 22, 25, 23]]) rect(salaGnomon, x1, y1, x2, y2, '#');
+rect(salaGnomon, 15, 24, 16, 26, ':');
+rect(salaGnomon, 15, 27, 16, 27, 'C');
+rect(salaGnomon, 14, 5, 17, 6, 'a');
+varios(salaGnomon, [[10, 4], [12, 4], [19, 4], [21, 4]], 'M');
+
 // Blocks you can walk on (the rest are solid)
 const PASABLE = new Set(['.', '*', '=', 'c', 'p', ':', 'C', 'N', 'd', 'b', 'P', 'W', 'E', 'D', 'r']);
 
@@ -332,6 +391,12 @@ comprobarAlcance('santuario', santuario, [15, 25], [[15, 7, 'el altar'], [15, 27
 comprobarAlcance('bosque', bosque, [15, 21], [[15, 0, 'el camino a la aldea'], [26, 6, 'la boca de la cueva']]);
 comprobarAlcance('aldea', aldea, [15, 25], [[0, 24, 'el camino al Juncal'], [15, 6, 'la puerta del hostal'], [4, 14, 'la puerta de la herrería'], [12, 12, 'Tobías en la plaza'], [9, 23, 'Pip']]);
 comprobarAlcance('herreria', herreria, [15, 18], [[11, 10, 'las estanterías'], [15, 13, 'el mostrador de Bram'], [15, 19, 'la salida']]);
+comprobarAlcance('ladera', ladera, [1, 7], [[20, 6, 'la entrada de las ruinas']]);
+comprobarAlcance('ruinas', ruinas, [15, 26], [[19, 17, 'la piedra del alba'], [15, 21, 'la piedra del mediodía'], [11, 17, 'la piedra del ocaso'], [28, 17, 'el cofre de la linterna'], [0, 17, 'la galería oscura'], [15, 12, 'la puerta del sol']], [[15, 11], [16, 11]]);
+comprobarAlcance('ruinas', ruinas, [15, 26], [[15, 1, 'la sala del Gnomon']]);
+comprobarAlcance('oscura', oscura, [30, 17], [[9, 5, 'el mural de los Guardianes'], [23, 5, 'el mural del sol'], [8, 19, 'el muro falso']], [[8, 20]]);
+comprobarAlcance('oscura', oscura, [30, 17], [[8, 24, 'el cofre escondido']]);
+comprobarAlcance('salaGnomon', salaGnomon, [15, 25], [[15, 7, 'el altar']]);
 comprobarAlcance('hostal', hostalDentro, [15, 18], [[15, 13, 'el mostrador de Marta'], [15, 19, 'la salida']]);
 const BARRERA = [[16, 7], [17, 7]];
 comprobarAlcance('galeria', galeria, [30, 17], [[4, 3, 'el cristal noroeste'], [27, 3, 'el cristal noreste'], [3, 24, 'el cristal suroeste'], [16, 8, 'la barrera'], [27, 24, 'el cofre de monedas']], BARRERA);
@@ -374,6 +439,14 @@ const herreriaDibujada = dibujarInterior(herreria);
 const rHerreria = escribirZona('zona9', herreria, SNES.convertirFondo(herreriaDibujada.escena, ARTE.COLORES, herreriaDibujada.paletas, 'K', 1));
 const hostalDibujado = dibujarInterior(hostalDentro);
 const rHostal = escribirZona('zona10', hostalDentro, SNES.convertirFondo(hostalDibujado.escena, ARTE.COLORES, hostalDibujado.paletas, 'K', 1));
+const lienzoLadera = dibujarExterior(ladera);
+const rLadera = escribirZona('zona11', ladera, SNES.convertirFondo(lienzoLadera, ARTE.COLORES, PALETAS_BASE, 'G0', 1));
+const ruinasDibujadas = dibujarCueva(ruinas, 'ruinas');
+const rRuinas = escribirZona('zona12', ruinas, SNES.convertirFondo(ruinasDibujadas.escena, ARTE.COLORES, ruinasDibujadas.paletas, 'K', 1));
+const oscuraDibujada = dibujarCueva(oscura, 'ruinas');
+const rOscura = escribirZona('zona13', oscura, SNES.convertirFondo(oscuraDibujada.escena, ARTE.COLORES, oscuraDibujada.paletas, 'K', 1));
+const gnomonDibujada = dibujarCueva(salaGnomon, 'ruinas');
+const rGnomon = escribirZona('zona14', salaGnomon, SNES.convertirFondo(gnomonDibujada.escena, ARTE.COLORES, gnomonDibujada.paletas, 'K', 1));
 const estanqueDibujado = dibujarCueva(estanque, 'templo');
 const rEstanque = escribirZona('zona6', estanque, SNES.convertirFondo(estanqueDibujado.escena, ARTE.COLORES, estanqueDibujado.paletas, 'K', 1));
 // title screen: one static illustration (256x224) on BG1
@@ -383,7 +456,7 @@ guardar('titulo.pic', rTitulo.pic);
 guardar('titulo.map', rTitulo.map);
 guardar('titulo.pal', rTitulo.pal);
 console.log(`  titulo: ${rTitulo.numTiles} tiles, ${rTitulo.pal.length / 32} paletas`);
-for (const [nombre, r] of [['bosque', rBosque], ['aldea', rAldea], ['cueva', rCueva], ['santuario', rSantuario], ['lago', rLago], ['templo', rTemplo], ['estanque', rEstanque], ['galeria', rGaleria], ['juncal', rJuncal], ['herreria', rHerreria], ['hostal', rHostal], ['titulo', rTitulo]]) {
+for (const [nombre, r] of [['bosque', rBosque], ['aldea', rAldea], ['cueva', rCueva], ['santuario', rSantuario], ['lago', rLago], ['templo', rTemplo], ['estanque', rEstanque], ['galeria', rGaleria], ['juncal', rJuncal], ['herreria', rHerreria], ['hostal', rHostal], ['ladera', rLadera], ['ruinas', rRuinas], ['oscura', rOscura], ['gnomon', rGnomon], ['titulo', rTitulo]]) {
   if (r.numTiles > 1000) throw new Error(`La zona ${nombre} no cabe en la memoria de vídeo (${r.numTiles} tiles)`);
 }
 
@@ -529,6 +602,22 @@ hojaZona('zona8', (c, p) => {
 //   inn:      26-27 Marta (4)
 hojaZona('zona9', (c, p) => { p(MEJ.iconoEspada(), 0, 0); p(MEJ.iconoCota(), 16, 0); c(30, MEJ.bram(0)); c(31, MEJ.bram(1)); }, [{ x: 0, y: 0, ancho: 32, alto: 16, paleta: 1 }, R(30, 3, 64)]);
 hojaZona('zona10', (c) => { c(26, ALDEANOS.marta(0)); c(27, ALDEANOS.marta(1)); }, [R(26, 4, 64)]);
+//   slope:    24-25 beetle (1), 31 sandstone statue (3)
+//   ruins:    24 gnomon (1), 25 small: sun stone off 388, lit 390, shadow 420 (1), 26-27 chest (3), 28 sun door (1), 31 statue (1)
+//   dark:     24-25 bat (1), 26-27 chest (3), 28 false wall (4)
+//   gnomon:   Sentinel 64x64 24 25 / 28 29 (1); 26 small: eye 392 (3), orb 394 424 (4), stone 426 (3); 27 Nyra (4)
+const E3 = require('./arte_episodio3');
+hojaZona('zona11', (c) => { c(24, ARTE.escarabajo(0), 6); c(25, ARTE.escarabajo(1), 6); c(31, MEJ.estatua(true)); }, [R(24, 1, 64), R(31, 3)]);
+hojaZona('zona12', (c, p) => {
+  c(24, E3.gnomon()); p(E3.piedraSol(false), 32, 0); p(E3.piedraSol(true), 48, 0); p(E3.sombra(), 32, 16);
+  c(26, E1.cofre(false)); c(27, E1.cofre(true)); c(28, E3.puertaSol()); c(31, MEJ.estatua(true));
+}, [R(24, 1, 64), R(26, 3, 64), R(28, 1), R(31, 1)]);
+hojaZona('zona13', (c) => { c(24, E1.murcielago(0)); c(25, E1.murcielago(1)); c(26, E1.cofre(false)); c(27, E1.cofre(true)); c(28, E3.muroFalso()); }, [R(24, 1, 64), R(26, 3, 64), R(28, 4)]);
+hojaZona('zona14', (c, p) => {
+  p(E3.centinela(), 0, 0); // frames 24 25 / 28 29
+  p(E3.ojoCentinela(), 64, 0); p(E3.orbe(0), 80, 0); p(E3.orbe(1), 64, 16); p(E1.esquirla(0), 80, 16);
+  c(27, E2.nyra(0));
+}, [{ x: 0, y: 0, ancho: 64, alto: 64, paleta: 1 }, { x: 64, y: 0, ancho: 16, alto: 16, paleta: 3 }, { x: 80, y: 0, ancho: 16, alto: 16, paleta: 4 }, { x: 64, y: 16, ancho: 16, alto: 16, paleta: 4 }, { x: 80, y: 16, ancho: 16, alto: 16, paleta: 3 }, R(27, 4)]);
 hojaZona('zona6', (c, p) => {
   c(24, E2.anguilaCabeza(false)); c(25, E2.anguilaCabeza(true)); c(28, E2.anguilaCuello());
   p(E2.gota(0), 64, 0); p(E2.gota(1), 80, 0); p(E2.onda(0), 64, 16); p(E2.onda(1), 80, 16);
@@ -582,6 +671,7 @@ SNES.guardarPNG(path.join(SALIDA, 'vista_zona7.png'), galeriaDibujada.escena, AR
 SNES.guardarPNG(path.join(SALIDA, 'vista_zona8.png'), lienzoJuncal, ARTE.COLORES, 0, 0, 512, 448, 1);
 SNES.guardarPNG(path.join(SALIDA, 'vista_zona9.png'), herreriaDibujada.escena, ARTE.COLORES, 0, 0, 512, 448, 1);
 SNES.guardarPNG(path.join(SALIDA, 'vista_zona10.png'), hostalDibujado.escena, ARTE.COLORES, 0, 0, 512, 448, 1);
+for (const [k, lz] of [[11, lienzoLadera], [12, ruinasDibujadas.escena], [13, oscuraDibujada.escena], [14, gnomonDibujada.escena]]) SNES.guardarPNG(path.join(SALIDA, `vista_zona${k}.png`), lz, ARTE.COLORES, 0, 0, 512, 448, 1);
 SNES.guardarPNG(path.join(SALIDA, 'vista_titulo.png'), titulo.lienzo, ARTE.COLORES, 0, 0, 256, 224, 3);
 SNES.guardarPNG(path.join(SALIDA, 'vista_sprites.png'), hoja, ARTE.COLORES, 0, 0, 128, 192, 3, 'G2');
 for (const [nombre, h] of hojasZona) SNES.guardarPNG(path.join(SALIDA, `vista_sprites_${nombre}.png`), h, ARTE.COLORES, 0, 0, 128, 64, 3, 'G2');

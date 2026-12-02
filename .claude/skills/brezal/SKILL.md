@@ -5,7 +5,7 @@ description: Development manual for Crónicas de Brezal (SNES ROM with PVSnesLib
 
 # Crónicas de Brezal: development manual
 
-An original action RPG for Super Nintendo (a real ROM, `juego.sfc`, 512 KB). The story and the plan of 8 episodes are in `GUION.md`; episodes 1 and 2 are done (expanded: crystal gallery, the Juncal marsh, Odo's quest, shop/forge, equipment, inn with saved game). Repository: github.com/Bellit/snes-rpg-game (branch `main`).
+An original action RPG for Super Nintendo (a real ROM, `juego.sfc`, 512 KB). The story and the plan of 8 episodes are in `GUION.md`; episodes 1, 2 and 3 are done (expanded: crystal gallery, the Juncal marsh, Odo's quest, shop/forge, equipment, inn with saved game). Repository: github.com/Bellit/snes-rpg-game (branch `main`).
 
 ## Workflow
 
@@ -16,7 +16,7 @@ An original action RPG for Super Nintendo (a real ROM, `juego.sfc`, 512 KB). The
    C:/msys64/usr/bin/bash.exe -lc "export OS=Windows_NT PVSNESLIB_HOME=/d/snesdev/pvsneslib; cd /d/snesdev/juego && make"
    ```
    (or `compilar_y_jugar.bat`, which does the same and opens Mesen). `OS=Windows_NT` is required from Bash: without it the linkfile gets `/d/...` paths and wlalink fails. It builds through the junction `D:\snesdev\juego` because the real path has spaces (`CURDIR := .` in the Makefile).
-3. Tests: `powershell -ExecutionPolicy Bypass -File pruebas/ejecutar_pruebas.ps1 [titulo|zonas|dialogo|combate|sonido|episodio1|episodio2|sprites|tienda]`. Everything has to pass before committing.
+3. Tests: `powershell -ExecutionPolicy Bypass -File pruebas/ejecutar_pruebas.ps1 [titulo|zonas|dialogo|combate|sonido|episodio1|episodio2|episodio3|sprites|tienda]`. Everything has to pass before committing.
 4. Commit with a message in Spanish, ending in `Co-Authored-By`, and `git push`.
 
 Tools outside the repo: PVSnesLib 4.8 `D:\snesdev\pvsneslib`, Mesen 2 `D:\snesdev\mesen`, make in `C:\msys64`. Nothing is drawn by hand: graphics and audio come out of the generators; what's generated isn't uploaded (see `.gitignore`).
@@ -43,7 +43,10 @@ Outdoors: `.` grass, `*` flowers, `=` path, `w` water, `o` rock, `T` tree, `A` c
 Interiors: `#` wall, `:` floor, `k` crystal, `C` exit (light), `N` dark passage (north), `W`/`E` dark side passage (west/east), `a` altar, `w` water, `b` bridge, `P` plate.
 A plan can also be written as 28 strings of 32 letters with `deTexto([...])` (the gallery is).
 
-Zones: 0 forest, 1 village, 2 cave, 3 sanctuary, 4 lake, 5 temple, 6 pond, 7 crystal gallery (ep 1, west of the cave), 8 Juncal marsh (ep 2, between village and lake), 9 inside the forge, 10 inside the inn.
+Zones: 0 forest, 1 village, 2 cave, 3 sanctuary, 4 lake, 5 temple, 6 pond, 7 crystal gallery (ep 1, west of the cave), 8 Juncal marsh (ep 2, between village and lake), 9 inside the forge, 10 inside the inn, 11 slope (ep 3, east of the village), 12 ruins of the sundial, 13 dark gallery, 14 hall of the Gnomon.
+Ruins style: `dibujarCueva(plano, 'ruinas')` (sandstone, straight walls); 'M' = wall with a mural. Art of episode 3 in `arte_episodio3.js`.
+**Episode 3 events** are bits of `eventos2` (EV2_*); the objects of zones 11+ use them through `tieneEv`/`ponerEv`. The chest code checks the zone before the event value (EV2 bits collide with EV ones). Saved game format 2 (22 bytes).
+Dark zone: `cambiarZona` leaves brightness 4 in the dark gallery without the lantern. Sundial: `OBJ_PIEDRA_SOL` (objEvento = turn), `relojPaso`, shadow drawn by `dibujarSombra` with the projectile slots. Bosses: `JEFE_CENTINELA` (`jefeDir`, `ladoDelHeroe`: only from behind) and `JEFE_NYRA` (states `NY_*`, `empezarNyra`).
 Interiors (`zona_interior.js`): '#' black, 'm' back wall, ':' planks, 'r' rug, 'C' exit, 'e' shelf, 'n' counter (collision 2: `interactuar` talks across it), 'f' forge, 'y' anvil, 'g' fireplace, 'h' bed, 'q' barrel, 't' table. Village doors are 'D' (passable) on the building's bottom row, with an exit in `sal*`.
 Villagers have a zone (`aldZona`): Marta lives in the inn and Bram in the forge, behind their counters. Shelves are `OBJ_ESTANTE` (objEvento = shop item) → `MENU_COMPRA`; Bram only forges (`MENU_TIENDA`, items 2-3).
 Temple puzzle: `PUZLE_TEMPLO` in the generator (Sokoban, checked with `herramientas/sokoban.js`, which also gives the shortest solution used by the test); it writes `src/puzle.h` (blocks 2-4 and plates). `reiniciarPuzle` puts the blocks back when the hero leaves the room. Statues (`TIPO_ESTATUA`) use `heroeMira`.
@@ -89,6 +92,8 @@ Walkable ones are in `PASABLE` (generator). Collisions come out of the plan (`zo
 
 - Don't use `oamSetEx` on sprites with X < 0: it clears the 9th bit and they show up on the right edge. Use `ponerSprite` / `ponerSpritePantalla` (`bitsAltos`).
 - `spcLoad` pauses the game ~1 s: load music only with the screen black (`cambiarZona`, title).
+- **The frame budget is tight** (tcc generates slow 65816 code). A room with many objects plus moving enemies made the loop skip frames, and then one-frame button presses get lost. What helped: `calcularSolidos` works out once per frame which objects are active/solid (`objActivo`, `objSolido`); object drawing is table-driven (`objTile/objPal/objGrande/objDX/objDY`) instead of a chain of ifs; enemies collide only with the map (`puedeIrEnemigo`); `ocultar` skips sprites already hidden; read arrays into a local before comparing many times. To profile, put Mesen exec callbacks on function addresses from `juego.sym` and read `emu.getState()['ppu.scanline']` (the logic must end before line 225).
+- tcc miscompiled `a = x != 0 && f(n);` followed by `(!a || ...) ? 0 : g(n)`: write that kind of boolean logic with plain ifs.
 - **CGRAM only accepts writes in VBlank** (or with the screen off), and VBlank is short: C loops there arrive too late and the colors are silently lost. Compute palettes outside (`prepararEquipo`) and only DMA at the very top of the loop (`subirEquipo`, before anything else).
 - In the generators, coordinates have to be integers (`pon` already rounds); a fractional y shifts the pixel half a screen.
 - `pruebas`: the addresses come from `juego.sym` (`DIR.var`); `USAR_PRELUDIO()` presses Start and closes the intro. Teleport the hero only on the first frame of each phase. Wait ~150 frames after a zone change (fade) and ~200 on the title before pressing. Keep the hero safe by writing `invulnerable = 59`. Look at the screen with `emu.getScreenBuffer()`, not just RAM. Return the results as the exit code (`emu.stop`); Lua io isn't allowed. `emu.reset()` works (SRAM survives: used to test CONTINUAR). CGRAM can be read with `emu.memType.snesCgRam`, SRAM with `snesSaveRam`.

@@ -20,6 +20,14 @@ Object.assign(A.COLORES, {
 });
 // Temple (episode 2): blue stone and water. It's drawn with the cave's names and repainted at the end.
 const PALETAS_TEMPLO = [['K', 'TP0', 'TP1', 'TP2', 'TP3', 'TP4', 'TF0', 'TF1', 'TF2', 'TF3', 'W0', 'W1', 'W2', 'W3', 'LZ1']];
+// Ruins of the sundial (episode 3): sandstone, drawn like the temple and repainted.
+Object.assign(A.COLORES, {
+  RU0: '#2a1c12', RU1: '#4e3622', RU2: '#7a5a38', RU3: '#a88458', RU4: '#d4b280', // walls
+  RF0: '#3a2a1a', RF1: '#5e4630', RF2: '#806448', RF3: '#a48866', // floor
+  MU0: '#8a2a14', MU1: '#e0a040', // paint of the murals
+});
+const PALETAS_RUINAS = [['K', 'RU0', 'RU1', 'RU2', 'RU3', 'RU4', 'RF0', 'RF1', 'RF2', 'RF3', 'MU0', 'MU1', 'W2', 'W3', 'LZ1']];
+const COLOR_RUINAS = { CW0: 'RU0', CW1: 'RU1', CW2: 'RU2', CW3: 'RU3', CW4: 'RU4', CF0: 'RF0', CF1: 'RF1', CF2: 'RF2', CF3: 'RF3', LZ0: 'RF3', CR0: 'MU0', CR1: 'MU1', CR2: 'LZ1' };
 const COLOR_TEMPLO = { CW0: 'TP0', CW1: 'TP1', CW2: 'TP2', CW3: 'TP3', CW4: 'TP4', CF0: 'TF0', CF1: 'TF1', CF2: 'TF2', CF3: 'TF3', LZ0: 'TF3', CR0: 'W1', CR1: 'W2', CR2: 'W3' };
 
 const P = 32, ANCHO = 512, ALTO = 512, ALTO_ZONA = 448;
@@ -28,7 +36,7 @@ const SUELO = ['CF1', 'CF2', 'CF3'];
 
 // tema: 'cueva' (rock, irregular edges) or 'templo' (bricks, flagstones, straight walls and water)
 function dibujarCueva(plano, tema = 'cueva') {
-  const templo = tema === 'templo';
+  const templo = tema !== 'cueva'; // the temple and the ruins have straight walls and flagstones
   const escena = A.lienzo(ANCHO, ALTO);
   const nj = A.ruido(141, 8, P);
   const bloque = (x, y) => {
@@ -41,7 +49,7 @@ function dibujarCueva(plano, tema = 'cueva') {
   for (let y = 0; y < ALTO; y++) for (let x = 0; x < ANCHO; x++) {
     if (y >= ALTO_ZONA) { tipos[y * ANCHO + x] = 1; continue; }
     const jx = templo ? 0 : Math.round((nj(x, y) - 0.5) * 8), jy = templo ? 0 : Math.round((nj(x + 13, y + 7) - 0.5) * 8);
-    tipos[y * ANCHO + x] = bloque(x + jx, y + jy) === '#' ? 1 : 0;
+    tipos[y * ANCHO + x] = bloque(x + jx, y + jy) === '#' || bloque(x + jx, y + jy) === 'M' ? 1 : 0;
   }
   const pared = (x, y) => (x < 0 || y < 0 || x >= ANCHO || y >= ALTO ? true : tipos[y * ANCHO + x] === 1);
 
@@ -190,6 +198,30 @@ function dibujarCueva(plano, tema = 'cueva') {
       }
       A.pon(escena, x, y, col);
     }
+  }
+  // murals ('M'): a painted panel on the wall, above the floor
+  for (let by = 0; by < 28; by++) for (let bx = 0; bx < 32; bx++) {
+    if (plano[by][bx] !== 'M') continue;
+    const x0 = bx * 16, y0 = by * 16;
+    for (let y = y0 + 1; y < y0 + 15; y++) for (let x = x0 + 1; x < x0 + 15; x++) {
+      const dx = x - x0, dy = y - y0;
+      let c = dx === 1 || dx === 14 || dy === 1 || dy === 14 ? 'CW0' : 'CW4';
+      const figura = (bx + by) % 2 === 0;
+      if (figura) { // a robed figure with a staff (the Guardians)
+        if (Math.hypot(dx - 7, dy - 5) < 2) c = 'CR0';
+        if (dy >= 7 && dy <= 12 && Math.abs(dx - 7) <= (dy - 5) / 2) c = 'CR0';
+        if (dx === 11 && dy >= 3 && dy <= 12) c = 'CR1';
+        if (dx === 11 && dy === 3) c = 'CR2';
+      } else { // the sun over the mountains
+        if (Math.hypot(dx - 7.5, dy - 5.5) < 2.6) c = 'CR1';
+        if (dy >= 9 && dy <= 12 && Math.abs(dx - 7.5) <= dy - 8) c = 'CR0';
+      }
+      A.pon(escena, x, y, c);
+    }
+  }
+  if (tema === 'ruinas') {
+    for (let i = 0; i < escena.px.length; i++) { const k = escena.px[i]; if (COLOR_RUINAS[k]) escena.px[i] = COLOR_RUINAS[k]; }
+    return { escena, paletas: PALETAS_RUINAS };
   }
   if (templo) {
     for (let i = 0; i < escena.px.length; i++) { const k = escena.px[i]; if (COLOR_TEMPLO[k]) escena.px[i] = COLOR_TEMPLO[k]; }
