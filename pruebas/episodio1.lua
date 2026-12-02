@@ -5,7 +5,7 @@ local W = emu.memType.snesWorkRam
 local EV_LLAVE, EV_CORAZON, EV_PUERTA, EV_JEFE, EV_PIP, EV_LUZ = 1, 2, 4, 8, 16, 32
 local MOD_TITULO, MOD_JEFE = 1, 5
 local frame, res, fase, t, entrada = 0, 0, 0, 0, nil
-local vioEsquirla, maxCuarzo, pausaMusica = false, 0, 0
+local vioEsquirla, maxCuarzo, pausaMusica, tarjeta = false, 0, 0, false
 local function bit(n, c) if c then res = res | (1 << n) end end
 local function r8(n) return emu.read(DIR[n], W) end
 local function r16(n) return emu.readWord(DIR[n], W) end
@@ -92,10 +92,11 @@ emu.addEventCallback(function()
   elseif fase == 20 and dt == 200 then -- end screen: gold text on black
     bit(10, r8('finEpisodio') == 1 and contar(255, 222, 115) > 30)
     siguiente()
-  elseif fase == 21 then -- Start: back to the title
+  elseif fase == 21 then -- Start: the "EPISODIO 2" title card and it carries on in Brezal
     if dt >= 30 and dt < 34 then entrada = {start = true} end -- on the end screen you have to release it first
-    if dt == 230 then
-      bit(11, r8('musicaActual') == MOD_TITULO and contar(247, 206, 90) > 200)
+    if dt == 120 then tarjeta = contar(255, 222, 115) > 30 end
+    if dt == 600 then
+      bit(11, tarjeta and r8('episodio') == 2 and r8('zona') == 1 and r8('vidaMax') == 8)
       emu.stop(res + math.min(pausaMusica, 255) * 4096)
     end
   end

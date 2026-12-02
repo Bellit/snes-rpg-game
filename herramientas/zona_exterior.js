@@ -4,7 +4,8 @@
 //
 // Plan letters: '.' grass, '*' flowers, '=' path, 'w' water, 'o' rock,
 //                'T' tree, 'A' cliff, 'c' cave mouth, 'p' plaza (cobbles),
-//                'v' fence, 'H' house (3x3), 'F' fountain (2x2), '+' covered by an object
+//                'v' fence, 'H' house (3x3), 'F' fountain (2x2), '+' covered by an object,
+//                'd' wooden jetty over the water
 
 const A = require('./arte_bosque');
 const OBJ = require('./objetos_aldea');
@@ -34,7 +35,7 @@ function dibujarExterior(plano) {
     const c = bloque(x + jx, y + jy);
     if (c === '=') return 'camino';
     if (c === 'p') return 'plaza';
-    if (c === 'w') return 'agua';
+    if (c === 'w' || c === 'd') return 'agua'; // the jetty is over the water
     if (c === 'A' || c === 'c') return 'roca';
     return 'hierba';
   };
@@ -80,6 +81,36 @@ function dibujarExterior(plano) {
     if (T(x, y) !== 'hierba' || (T(x, y + 1) !== 'camino' && T(x, y + 1) !== 'plaza')) continue;
     const largo = mata[(y % P) * P + (x % P)];
     for (let i = 1; i <= largo; i++) A.pon(escena, x, y + i, i === largo ? 'G4' : 'G2');
+  }
+
+  // ---- lily pads on the water (always in the same spots in each block)
+  for (let by = 0; by < 28; by++) for (let bx = 0; bx < 32; bx++) {
+    if (plano[by][bx] !== 'w' || (bx * 5 + by * 3) % 7 !== 0) continue;
+    const cx = bx * 16 + 8, cy = by * 16 + 9;
+    for (let y = cy - 3; y <= cy + 3; y++) for (let x = cx - 5; x <= cx + 5; x++) {
+      const d = Math.hypot((x - cx) / 5, (y - cy) / 3);
+      if (d > 1 || (x > cx && Math.abs(y - cy) < 1)) continue; // notch of the leaf
+      A.pon(escena, x, y, d > 0.75 ? 'G1' : x + y < cx + cy - 2 ? 'G4' : 'G3');
+    }
+    if ((bx + by) % 2) { A.pon(escena, cx - 1, cy - 1, 'Fw'); A.pon(escena, cx, cy - 2, 'Fw'); A.pon(escena, cx + 1, cy - 1, 'Fw'); }
+  }
+
+  // ---- wooden jetty ('d') over the water, with planks and shadow
+  const esMuelle = (bx, by) => bx >= 0 && by >= 0 && bx < 32 && by < 28 && plano[by][bx] === 'd';
+  for (let by = 0; by < 28; by++) for (let bx = 0; bx < 32; bx++) {
+    if (!esMuelle(bx, by)) continue;
+    for (let y = by * 16; y < by * 16 + 20; y++) for (let x = bx * 16; x < bx * 16 + 18; x++) { // shadow on the water
+      const dentro = esMuelle(Math.floor((x - 2) / 16), Math.floor((y - 3) / 16)) && !esMuelle(Math.floor(x / 16), Math.floor(y / 16));
+      if (dentro && T(x, y) === 'agua') A.pon(escena, x, y, 'W0');
+    }
+    for (let y = by * 16; y < by * 16 + 16; y++) for (let x = bx * 16; x < bx * 16 + 16; x++) {
+      const yy = y - by * 16, xx = x - bx * 16;
+      let col = yy % 4 === 3 ? 'T0' : yy % 4 === 0 ? 'T2' : (x * 7 + yy) % 11 === 0 ? 'T0' : 'T1';
+      if ((xx === 0 && !esMuelle(bx - 1, by)) || (xx === 15 && !esMuelle(bx + 1, by))) col = 'K';
+      if ((xx === 1 && !esMuelle(bx - 1, by)) || (xx === 14 && !esMuelle(bx + 1, by))) col = 'T0';
+      if (yy === 0 && !esMuelle(bx, by - 1) && T(x, y - 1) === 'agua') col = 'K';
+      A.pon(escena, x, y, col);
+    }
   }
 
   // ---- cave mouth

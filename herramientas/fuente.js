@@ -92,7 +92,7 @@ Object.assign(G, {
   'ñ': conArriba('n', ['.##..#', '#..##.']), 'ü': conArriba('u', ['......', '.#..#.']),
 });
 // Uppercase letters with an accent have no room on top: written without the accent
-const EQUIVALENTE = { 'Á': 'A', 'É': 'E', 'Í': 'I', 'Ó': 'O', 'Ú': 'U', 'Ñ': 'N', 'Ü': 'U', '…': '.' };
+const EQUIVALENTE = { 'Á': 'A', 'É': 'E', 'Í': 'I', 'Ó': 'O', 'Ú': 'U', 'Ñ': 'N', 'Ü': 'U', '…': '.', '«': '"', '»': '"' };
 
 // ---------------------------------------------------------------- 2bpp tiles
 function tile2bpp(pix) { // pix: 64 values 0..3

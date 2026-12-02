@@ -3,7 +3,8 @@
 // crystals that light up the floor around them, and light coming in from the exit.
 //
 // Plan letters: '#' wall, ':' floor, 'k' crystal (solid), 'C' exit (light),
-//                'N' dark passage further inside, 'a' altar (solid)
+//                'N' dark passage further inside, 'a' altar (solid), 'w' water (solid),
+//                'b' stone bridge, 'P' pressure plate
 
 const A = require('./arte_bosque');
 
@@ -13,12 +14,21 @@ Object.assign(A.COLORES, {
   CR0: '#1e5a78', CR1: '#38a8c8', CR2: '#a0f0ff', LZ0: '#8a7a58', LZ1: '#d8c890',
 });
 const PALETAS_CUEVA = [['K', 'CW0', 'CW1', 'CW2', 'CW3', 'CW4', 'CF0', 'CF1', 'CF2', 'CF3', 'CR0', 'CR1', 'CR2', 'LZ0', 'LZ1']];
+Object.assign(A.COLORES, {
+  TP0: '#141c24', TP1: '#24323e', TP2: '#3a4e5c', TP3: '#5a7280', TP4: '#8aa2ac', // temple stone
+  TF0: '#1c2a2c', TF1: '#2e4244', TF2: '#46605e', TF3: '#6a8a84', // temple floor
+});
+// Temple (episode 2): blue stone and water. It's drawn with the cave's names and repainted at the end.
+const PALETAS_TEMPLO = [['K', 'TP0', 'TP1', 'TP2', 'TP3', 'TP4', 'TF0', 'TF1', 'TF2', 'TF3', 'W0', 'W1', 'W2', 'W3', 'LZ1']];
+const COLOR_TEMPLO = { CW0: 'TP0', CW1: 'TP1', CW2: 'TP2', CW3: 'TP3', CW4: 'TP4', CF0: 'TF0', CF1: 'TF1', CF2: 'TF2', CF3: 'TF3', LZ0: 'TF3', CR0: 'W1', CR1: 'W2', CR2: 'W3' };
 
 const P = 32, ANCHO = 512, ALTO = 512, ALTO_ZONA = 448;
 const FRENTE = 16; // height of the vertical front of the walls, in px
 const SUELO = ['CF1', 'CF2', 'CF3'];
 
-function dibujarCueva(plano) {
+// tema: 'cueva' (rock, irregular edges) or 'templo' (bricks, flagstones, straight walls and water)
+function dibujarCueva(plano, tema = 'cueva') {
+  const templo = tema === 'templo';
   const escena = A.lienzo(ANCHO, ALTO);
   const nj = A.ruido(141, 8, P);
   const bloque = (x, y) => {
@@ -30,7 +40,7 @@ function dibujarCueva(plano) {
   const tipos = new Uint8Array(ANCHO * ALTO); // 1 = wall
   for (let y = 0; y < ALTO; y++) for (let x = 0; x < ANCHO; x++) {
     if (y >= ALTO_ZONA) { tipos[y * ANCHO + x] = 1; continue; }
-    const jx = Math.round((nj(x, y) - 0.5) * 8), jy = Math.round((nj(x + 13, y + 7) - 0.5) * 8);
+    const jx = templo ? 0 : Math.round((nj(x, y) - 0.5) * 8), jy = templo ? 0 : Math.round((nj(x + 13, y + 7) - 0.5) * 8);
     tipos[y * ANCHO + x] = bloque(x + jx, y + jy) === '#' ? 1 : 0;
   }
   const pared = (x, y) => (x < 0 || y < 0 || x >= ANCHO || y >= ALTO ? true : tipos[y * ANCHO + x] === 1);
@@ -39,6 +49,15 @@ function dibujarCueva(plano) {
   const nSuelo = A.ruido(161, 8, P), nFino = A.ruido(162, 4, P), r = A.rng(163), guijarros = new Set();
   for (let k = 0; k < 14; k++) guijarros.add(Math.floor(r() * P) * P + Math.floor(r() * P));
   const vetas = A.ruido(171, 4, P);
+  // square temple slabs (16x16) with the edges lit at the top left and the joint dark
+  const losas = A.lienzo(P, P), rl = A.rng(181);
+  for (let y = 0; y < P; y++) for (let x = 0; x < P; x++) {
+    const xx = x % 16, yy = y % 16, par = ((x >> 4) + (y >> 4)) & 1;
+    let col = xx === 15 || yy === 15 ? 'CF0' : xx === 0 || yy === 0 ? 'CF3' : par ? 'CF2' : 'CF1';
+    if (col !== 'CF0' && col !== 'CF3' && rl() < 0.12) col = par ? 'CF1' : 'CF2';
+    if ((xx === 14 && yy > 0) || (yy === 14 && xx > 0)) col = 'CF1';
+    A.pon(losas, x, y, col);
+  }
 
   for (let y = 0; y < ALTO; y++) for (let x = 0; x < ANCHO; x++) {
     let c;
@@ -51,6 +70,11 @@ function dibujarCueva(plano) {
         const base = A.leer(roca, x, y);
         const v = 0.75 - (FRENTE - k) / (FRENTE * 2.2) + (vetas(x * 3, y) - 0.5) * 0.35;
         c = base === 'CW0' ? 'CW0' : (['CW1', 'CW2', 'CW3', 'CW4'])[Math.max(0, Math.min(3, Math.floor(v * 4)))];
+        if (templo) { // rows of bricks with mortar
+          const fila = Math.floor((y - (y - k)) / 4), yy = ((FRENTE - k) % 4 + 4) % 4;
+          const junta = yy === 3 || ((x + (Math.floor((FRENTE - k) / 4) % 2) * 4) % 8 === 7);
+          c = junta ? 'CW1' : (['CW2', 'CW3', 'CW4'])[Math.max(0, Math.min(2, Math.floor((0.8 - (FRENTE - k) / (FRENTE * 1.8)) * 3)))];
+        }
         if (k === FRENTE) c = 'K';
         else if (k === 1) c = 'CW0';
       } else {
@@ -62,8 +86,9 @@ function dibujarCueva(plano) {
     } else {
       const v = 0.45 + (nSuelo(x, y) - 0.5) * 0.7 + (nFino(x, y) - 0.5) * 0.3;
       c = SUELO[Math.max(0, Math.min(2, Math.floor(v * 3 + ((x * 5 + y * 3) % 4) / 8 - 0.2)))];
-      if (guijarros.has((y % P) * P + (x % P))) c = 'CF3';
-      if (guijarros.has(((y - 1 + P) % P) * P + (x % P))) c = 'CF0';
+      if (templo) c = A.leer(losas, x, y);
+      else if (guijarros.has((y % P) * P + (x % P))) c = 'CF3';
+      if (!templo && guijarros.has(((y - 1 + P) % P) * P + (x % P))) c = 'CF0';
       // shadow at the foot of the walls (above and on the left)
       if (pared(x, y - 1) || pared(x, y - 2) || pared(x - 1, y)) c = 'CF0';
       else if (pared(x, y - 3) || pared(x, y - 4) || pared(x - 2, y)) c = 'CF1';
@@ -128,6 +153,33 @@ function dibujarCueva(plano) {
       A.pon(escena, x, y, c);
     }
     for (let y = y2; y < y2 + 3; y++) for (let x = x1 + 4; x < x2 - 4; x++) A.pon(escena, x, y, y === y2 + 2 ? 'K' : 'CW2'); // step
+  }
+  // water channels, stone bridges and pressure plates (block by block)
+  const en = (bx, by, ch) => bx >= 0 && by >= 0 && bx < 32 && by < 28 && plano[by][bx] === ch;
+  const agua = A.texturaAgua(P);
+  for (let by = 0; by < 28; by++) for (let bx = 0; bx < 32; bx++) {
+    const ch = plano[by][bx];
+    if (ch !== 'w' && ch !== 'b' && ch !== 'P') continue;
+    for (let y = by * 16; y < by * 16 + 16; y++) for (let x = bx * 16; x < bx * 16 + 16; x++) {
+      const yy = y - by * 16, xx = x - bx * 16;
+      let col;
+      if (ch === 'w') {
+        col = A.leer(agua, x, y);
+        if (!en(bx, by - 1, 'w') && !en(bx, by - 1, 'b') && yy < 3) col = yy === 0 ? 'CW3' : 'CF0'; // stone edge and shadow
+        if (en(bx, by - 1, 'b') && yy < 4) col = 'W0'; // shadow of the bridge
+      } else if (ch === 'b') {
+        col = A.leer(losas, x, y);
+        if ((xx < 2 && !en(bx - 1, by, 'b')) || (xx > 13 && !en(bx + 1, by, 'b'))) col = xx === 0 || xx === 15 ? 'K' : 'CW1';
+      } else {
+        col = A.leer(losas, x, y);
+        if (xx >= 2 && xx <= 13 && yy >= 2 && yy <= 13) col = xx === 2 || yy === 2 ? 'CW4' : xx === 13 || yy === 13 ? 'CW1' : (xx >= 6 && xx <= 9 && yy >= 6 && yy <= 9) ? 'LZ1' : 'CW3';
+      }
+      A.pon(escena, x, y, col);
+    }
+  }
+  if (templo) {
+    for (let i = 0; i < escena.px.length; i++) { const k = escena.px[i]; if (COLOR_TEMPLO[k]) escena.px[i] = COLOR_TEMPLO[k]; }
+    return { escena, paletas: PALETAS_TEMPLO };
   }
   return { escena, paletas: PALETAS_CUEVA };
 }

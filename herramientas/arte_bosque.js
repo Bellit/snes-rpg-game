@@ -426,7 +426,7 @@ function espada(dir) { // dir: 'abajo' | 'arriba' | 'lado' (pointing right)
   return g;
 }
 Object.assign(COLORES, { RC0: '#5a0c1c', RC1: '#a01c30', RC2: '#e0384c', RC3: '#ff98a0', N0: '#2a1820', N1: '#4a3038', AM: '#f8d850', AM2: '#fff8d8' });
-const UI_PAL = ['K', 'RC0', 'RC1', 'RC2', 'RC3', 'N0', 'N1', 'AM', 'AM2', 'W'];
+const UI_PAL = ['K', 'RC0', 'RC1', 'RC2', 'RC3', 'N0', 'N1', 'AM', 'AM2', 'W', 'W2', 'W3'];
 function corazon(lleno) { // lleno: 2 = full, 1 = half, 0 = empty
   const l = lienzo(16, 16);
   for (let y = 2; y < 14; y++) for (let x = 1; x < 15; x++) {

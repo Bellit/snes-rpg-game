@@ -1,0 +1,116 @@
+-- Full episode 2: chosen on the title; lake, boatman, temple, bracelet, block puzzle
+-- (pushed with the controller), Nyra, the Lily-Pad Eel, the Dew Light and the end screen.
+local W = emu.memType.snesWorkRam
+local EV_EPISODIO1, EV_BRAZALETE, EV_PLACA, EV_NYRA, EV_JEFE2, EV_ROCIO = 0x3F, 0x40, 0x80, 0x100, 0x200, 0x400
+local MOD_JEFE = 5
+local frame, res, fase, t, entrada = 0, 0, 0, 0, nil
+local vioGota, maxAnguila = false, 0
+local function bit(n, c) if c then res = res | (1 << n) end end
+local function r8(n) return emu.read(DIR[n], W) end
+local function r16(n) return emu.readWord(DIR[n], W) end
+local function ponerHeroe(x, y, dir, volteado) emu.writeWord(DIR.heroeX, x, W); emu.writeWord(DIR.heroeY, y, W); emu.write(DIR.direccion, dir, W); emu.write(DIR.volteado, volteado, W) end
+local function contar(R, G, B)
+  local buf, n = emu.getScreenBuffer(), 0
+  for i = 1, #buf do local c = buf[i]; if math.abs(((c >> 16) & 255) - R) <= 5 and math.abs(((c >> 8) & 255) - G) <= 5 and math.abs((c & 255) - B) <= 5 then n = n + 1 end end
+  return n
+end
+local function siguiente() fase = fase + 1; t = frame end
+local function cerrarDialogo(dt) if r8('dialogoActivo') == 1 then if dt % 16 < 2 then entrada = {a = true} end; return false end; return true end
+
+emu.addEventCallback(function() if entrada then emu.setInput(entrada, 0) end end, emu.eventType.inputPolled)
+emu.addEventCallback(function()
+  frame = frame + 1
+  entrada = nil
+  local dt = frame - t
+  if fase >= 2 then emu.write(DIR.invulnerable, 59, W) end
+
+  if fase == 0 then -- title: right (episode 2) and Start
+    if frame >= 200 and frame < 203 then entrada = {right = true} end -- after the title fade-in
+    if frame >= 240 and frame < 244 then entrada = {start = true} end
+    if frame > 244 and r8('zona') == 1 and r16('heroeX') == 248 then siguiente() end
+  elseif fase == 1 then -- intro of the episode
+    if dt > 150 and cerrarDialogo(dt) then
+      bit(0, r8('episodio') == 2 and (r16('eventos') & EV_EPISODIO1) == EV_EPISODIO1)
+      siguiente()
+    end
+  elseif fase == 2 then -- west of the village: to the lake
+    if dt == 1 then ponerHeroe(40, 352, 2, 1) end
+    entrada = {left = true}
+    if r8('zona') == 4 then bit(1, true); siguiente() end
+  elseif fase == 3 and dt > 150 then -- Bruno at the end of the jetty
+    ponerHeroe(200, 150, 1, 0); entrada = {a = true}; siguiente()
+  elseif fase == 4 and dt > 3 then
+    cerrarDialogo(dt)
+    if r8('zona') == 5 then bit(2, true); siguiente() end
+  elseif fase == 5 and dt > 150 then -- chest with the root bracelet
+    ponerHeroe(448, 228, 1, 0); entrada = {a = true}; siguiente()
+  elseif fase == 6 and dt > 3 then
+    if cerrarDialogo(dt) then bit(3, (r16('eventos') & EV_BRAZALETE) ~= 0); siguiente() end
+  elseif fase == 7 then -- push the block to the right (from its left side)
+    if dt == 1 then ponerHeroe(16, 272, 2, 0) end
+    if dt > 1 and dt < 60 and emu.readWord(DIR.objX + 4, W) < 48 then entrada = {right = true} end -- just one push
+    if dt == 70 then bit(4, emu.readWord(DIR.objX + 2 * 2, W) == 48); siguiente() end
+  elseif fase == 8 then -- and now down to the plate
+    if dt == 1 then ponerHeroe(48, 250, 0, 0) end
+    if r8('dialogoActivo') == 0 then entrada = {down = true} end
+    if r8('dialogoActivo') == 1 then siguiente() end
+    if dt > 600 then siguiente() end
+  elseif fase == 9 then
+    if cerrarDialogo(dt) then bit(5, (r16('eventos') & EV_PLACA) ~= 0); siguiente() end
+  elseif fase == 10 then -- through the grille, to the north room: Nyra
+    if dt == 1 then ponerHeroe(248, 200, 1, 0) end
+    if r8('dialogoActivo') == 0 then entrada = {up = true} end
+    if r8('dialogoActivo') == 1 then siguiente() end
+    if dt > 400 then siguiente() end
+  elseif fase == 11 then
+    if cerrarDialogo(dt) then
+      bit(6, (r16('eventos') & EV_NYRA) ~= 0 and emu.read(DIR.enemEstado, W) == 1) -- the first owl comes out
+      siguiente()
+    end
+  elseif fase == 12 then -- north passage: the Eel's pond
+    if dt == 1 then ponerHeroe(248, 44, 1, 0) end
+    entrada = {up = true}
+    if r8('zona') == 6 then siguiente() end
+  elseif fase == 13 then
+    if dt > 150 and cerrarDialogo(dt) then siguiente() end
+  elseif fase == 14 then
+    if dt == 30 then bit(7, r8('jefeEstado') == 7 and r8('musicaActual') == MOD_JEFE) end
+    ponerHeroe(248, 300, 1, 0) -- below the pond
+    for n = 0, 5 do if emu.read(DIR.esqVida + n, W) > 0 then vioGota = true end end
+    if dt > 30 then maxAnguila = math.max(maxAnguila, contar(74, 156, 107)) end
+    if dt > 450 then bit(8, vioGota); bit(9, maxAnguila > 20); siguiente() end
+  elseif fase == 15 then -- head out and one point of health left: one blow from above
+    if dt == 1 then
+      emu.write(DIR.jefeEstado, 10, W); emu.writeWord(DIR.jefeTiempo, 0, W); emu.write(DIR.jefeVida, 1, W); emu.write(DIR.jefeInv, 0, W)
+      emu.writeWord(DIR.jefeX, 232, W); emu.writeWord(DIR.jefeY, 150, W)
+    end
+    if dt < 5 then ponerHeroe(240, 128, 0, 0) end
+    if dt == 3 then entrada = {b = true} end
+    if (r16('eventos') & EV_JEFE2) ~= 0 then bit(10, true); siguiente() end
+    if dt > 400 then siguiente() end
+  elseif fase == 16 and dt > 10 then -- the Dew Light on the altar
+    ponerHeroe(248, 100, 1, 0); entrada = {a = true}; siguiente()
+  elseif fase == 17 and dt > 3 then
+    if cerrarDialogo(dt) then bit(11, (r16('eventos') & EV_ROCIO) ~= 0); siguiente() end
+  elseif fase == 18 then -- back: pond -> temple -> jetty -> village
+    if dt == 1 then ponerHeroe(248, 420, 0, 0) end
+    entrada = {down = true}
+    if r8('zona') == 5 then siguiente() end
+  elseif fase == 19 and dt > 150 then
+    if dt == 151 then ponerHeroe(248, 420, 0, 0) end
+    entrada = {down = true}
+    if r8('zona') == 4 then siguiente() end
+  elseif fase == 20 and dt > 150 then
+    if dt == 151 then ponerHeroe(470, 352, 2, 0) end
+    entrada = {right = true}
+    if r8('zona') == 1 then siguiente() end
+  elseif fase == 21 and dt > 150 then -- Tobías
+    ponerHeroe(208, 176, 2, 1); entrada = {a = true}; siguiente()
+  elseif fase == 22 and dt > 3 then
+    if cerrarDialogo(dt) then siguiente() end
+  elseif fase == 23 and dt == 200 then
+    bit(12, r8('finEpisodio') == 1 and r8('episodio') == 2 and contar(255, 222, 115) > 30)
+    emu.stop(res)
+  end
+  if frame > 12000 then emu.stop(res + 65536 + fase * 131072) end
+end, emu.eventType.endFrame)

@@ -18,7 +18,7 @@ emu.addEventCallback(function()
     bit(2, emu.read(DIR.vida, W) == 0)            -- health still 0 (no game)
   end
   if frame >= 120 and frame <= 200 then
-    local n = contar(255, 222, 115, 176, 199)   -- "PULSA START" (row 23)
+    local n = contar(255, 222, 115, 183, 199)   -- "PULSA START" (row 23)
     if n > maxTexto then maxTexto = n end
     if n < minTexto then minTexto = n end
   end
@@ -28,7 +28,7 @@ emu.addEventCallback(function()
   if inicio > 0 and frame == inicio + 150 then
     bit(5, emu.read(DIR.vida, W) == 6)            -- game started with full health
     bit(6, contar(231, 57, 74) > 50)            -- hearts on screen
-    bit(7, contar(255, 222, 115, 176, 199) == 0) -- the title text is gone
+    bit(7, contar(255, 222, 115, 183, 199) == 0) -- the title text is gone
     emu.stop(res + math.min(maxTexto, 255) * 256)
   end
   if frame > 1500 then emu.stop(res + 65536) end

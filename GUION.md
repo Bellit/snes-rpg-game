@@ -79,12 +79,13 @@ Cada episodio es un capítulo jugable de unos 20-40 minutos: una zona nueva o am
 - **Música nueva:** tema del jefe.
 - **Estado:** jugable entero. Incluye la pista de Tobías al «elegir» el nombre de Aren y la sospecha de Pip («¿no te parece raro que el abuelo supiera dónde estaba la Luz?»).
 
-### Episodio 2: El lago de los susurros
+### Episodio 2: El lago de los susurros ✅ *(hecho)*
 - **Historia:** el siguiente santuario está bajo el Lago Sereno. Un barquero lleva a Aren a la isla del templo. Allí aparece por primera vez la Dama del Ocaso, con sus lechuzas de sombra; ve la cinta de Aren y huye. Aren consigue la Luz de Rocío.
 - **Zonas:** orillas del lago y templo sumergido.
 - **Nuevo:** el **brazalete de raíz** para empujar y arrastrar bloques. Puzles de corrientes y niveles de agua.
 - **Enemigos:** ranas saltarinas y lechuzas de sombra.
 - **Jefe:** **la Anguila de Nenúfar**, que surge del agua en distintos puntos.
+- **Estado:** jugable entero. Añade dos pistas más: Nyra reconoce la cinta y, al tocar la Luz, Aren oye «...hermano...». Pip también se pregunta por qué la «bruja» no le atacó.
 
 ### Episodio 3: Las ruinas del reloj de sol
 - **Historia:** unas ruinas antiguas al pie de la montaña. Los murales cuentan la historia de los Guardianes, aunque Aren no la entiende del todo. Primer duelo corto contra Nyra, que le suplica que no siga. Luz de Piedra.

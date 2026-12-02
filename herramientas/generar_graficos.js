@@ -56,6 +56,7 @@ objeto(aldea, 15, 12, 2, 2, 'F');
 rect(aldea, 5, 6, 26, 7, '=');
 for (const x of [4, 10, 19, 25]) objeto(aldea, x, 3, 3, 3, 'H');
 rect(aldea, 4, 22, 27, 23, '=');
+rect(aldea, 0, 22, 3, 23, '='); // to the west: path to Lake Serene (episode 2)
 rect(aldea, 15, 22, 16, 27, '=');
 for (const x of [4, 24]) objeto(aldea, x, 19, 3, 3, 'H');
 rect(aldea, 2, 12, 7, 12, 'v');
@@ -78,6 +79,45 @@ rect(cueva, 14, 12, 14, 13, '#'); // the corridor narrows where the locked door 
 rect(cueva, 17, 12, 17, 13, '#');
 rect(cueva, 15, 1, 16, 2, 'N'); // dark passage to the sanctuary
 
+// ZONE 4: shore of Lake Serene. Path east back to the village; Bruno's jetty.
+const lago = plano('.');
+marco(lago, 'T');
+rect(lago, 3, 1, 22, 13, 'w');
+varios(lago, [[3, 1], [22, 1], [3, 13], [22, 13], [4, 1], [21, 1]], '.');
+rect(lago, 12, 8, 13, 13, 'd'); // wooden jetty
+rect(lago, 12, 14, 13, 21, '=');
+rect(lago, 12, 22, 31, 23, '=');
+varios(lago, [[2, 15], [7, 18], [25, 10], [28, 15], [20, 18], [5, 25], [16, 26], [27, 25], [25, 3], [28, 6], [1, 1], [1, 2], [30, 1]], 'T');
+varios(lago, [[17, 16], [6, 21], [24, 20], [9, 15], [29, 12]], '*');
+varios(lago, [[23, 15], [4, 19]], 'o');
+
+// ZONE 5: sunken temple (temple style). South: back to the jetty; north: the Eel's pond.
+// Puzzle: the root bracelet (chest to the east) lets you push the block in the west room onto the plate,
+// which opens the grille on the bridge over the water channel.
+const templo = plano('#');
+rect(templo, 12, 20, 19, 26, ':');
+rect(templo, 15, 27, 16, 27, 'C');
+rect(templo, 14, 19, 17, 19, ':');
+rect(templo, 6, 12, 25, 18, ':');
+rect(templo, 6, 10, 25, 11, 'w');
+rect(templo, 15, 10, 16, 11, 'b');
+rect(templo, 6, 3, 25, 9, ':');
+rect(templo, 15, 1, 16, 2, 'N');
+rect(templo, 1, 12, 4, 23, ':');
+rect(templo, 5, 15, 5, 16, ':');
+rect(templo, 27, 12, 30, 23, ':');
+rect(templo, 26, 15, 26, 16, ':');
+templo[21][3] = 'P'; // pressure plate
+
+// ZONE 6: pond of the Lily-Pad Eel (temple style). The Dew Light on the altar; exit to the south.
+const estanque = plano('#');
+rect(estanque, 5, 4, 26, 23, ':');
+for (const [x1, y1, x2, y2] of [[5, 4, 7, 5], [24, 4, 26, 5], [5, 22, 7, 23], [24, 22, 26, 23]]) rect(estanque, x1, y1, x2, y2, '#');
+rect(estanque, 12, 10, 19, 15, 'w');
+rect(estanque, 14, 4, 17, 5, 'a');
+rect(estanque, 15, 24, 16, 26, ':');
+rect(estanque, 15, 27, 16, 27, 'C');
+
 // ZONE 3: sanctuary of the Amber Light (boss room). Exit to the south.
 const santuario = plano('#');
 rect(santuario, 6, 5, 25, 23, ':');
@@ -88,7 +128,7 @@ rect(santuario, 14, 5, 17, 6, 'a');
 varios(santuario, [[8, 8], [23, 8], [8, 20], [23, 20]], 'k');
 
 // Blocks you can walk on (the rest are solid)
-const PASABLE = new Set(['.', '*', '=', 'c', 'p', ':', 'C', 'N']);
+const PASABLE = new Set(['.', '*', '=', 'c', 'p', ':', 'C', 'N', 'd', 'b', 'P']);
 
 function colisiones(z) {
   const solidos = [];
@@ -130,16 +170,31 @@ comprobarAlcance('cueva', cueva, [15, 25], [[5, 15, 'el cofre de la llave'], [26
 comprobarAlcance('cueva', cueva, [15, 25], [[15, 1, 'el pasillo del santuario']]);
 comprobarAlcance('santuario', santuario, [15, 25], [[15, 7, 'el altar'], [15, 27, 'la salida']]);
 comprobarAlcance('bosque', bosque, [15, 21], [[15, 0, 'el camino a la aldea'], [26, 6, 'la boca de la cueva']]);
+comprobarAlcance('aldea', aldea, [15, 25], [[0, 22, 'el camino al lago']]);
+comprobarAlcance('lago', lago, [29, 22], [[12, 9, 'el barquero'], [31, 23, 'la salida a la aldea']]);
+const REJA_TEMPLO = [[15, 10], [16, 10]];
+comprobarAlcance('templo', templo, [15, 25], [[28, 14, 'el cofre del brazalete'], [1, 17, 'el lado del bloque'], [3, 16, 'encima del bloque'], [3, 21, 'la placa'], [15, 12, 'la reja']], REJA_TEMPLO);
+comprobarAlcance('templo', templo, [15, 25], [[15, 3, 'la sala norte'], [15, 1, 'el pasillo al estanque']]);
+comprobarAlcance('estanque', estanque, [15, 25], [[15, 6, 'el altar'], [15, 9, 'el borde norte del estanque'], [15, 16, 'el borde sur del estanque'], [15, 27, 'la salida']]);
 
 // ---------------------------------------------------------------- zones (detailed style)
 const lienzoBosque = dibujarExterior(bosque);
-const rBosque = escribirZona('zona0', bosque, SNES.convertirFondo(lienzoBosque, ARTE.COLORES, ARTE.PALETAS_BG, 'G0', 1));
+// background palettes: the first 5 (ground, foliage, rock, flowers, water) + the ones each zone needs
+const PALETAS_BASE = ARTE.PALETAS_BG.slice(0, 5);
+const PALETA_MUELLE = ['W0', 'W1', 'W2', 'W3', 'T0', 'T1', 'T2', 'K', 'E1', 'E2', 'G0', 'G1', 'G2', 'G3', 'Fw'];
+const rBosque = escribirZona('zona0', bosque, SNES.convertirFondo(lienzoBosque, ARTE.COLORES, PALETAS_BASE, 'G0', 1));
 const lienzoAldea = dibujarExterior(aldea);
-const rAldea = escribirZona('zona1', aldea, SNES.convertirFondo(lienzoAldea, ARTE.COLORES, ARTE.PALETAS_BG, 'G0', 1));
+const rAldea = escribirZona('zona1', aldea, SNES.convertirFondo(lienzoAldea, ARTE.COLORES, ARTE.PALETAS_BG, 'G0', 1)); // + house and fountain
 const cuevaDibujada = dibujarCueva(cueva);
 const rCueva = escribirZona('zona2', cueva, SNES.convertirFondo(cuevaDibujada.escena, ARTE.COLORES, cuevaDibujada.paletas, 'K', 1));
 const santuarioDibujado = dibujarCueva(santuario);
 const rSantuario = escribirZona('zona3', santuario, SNES.convertirFondo(santuarioDibujado.escena, ARTE.COLORES, santuarioDibujado.paletas, 'K', 1));
+const lienzoLago = dibujarExterior(lago);
+const rLago = escribirZona('zona4', lago, SNES.convertirFondo(lienzoLago, ARTE.COLORES, [...PALETAS_BASE, PALETA_MUELLE], 'G0', 1));
+const temploDibujado = dibujarCueva(templo, 'templo');
+const rTemplo = escribirZona('zona5', templo, SNES.convertirFondo(temploDibujado.escena, ARTE.COLORES, temploDibujado.paletas, 'K', 1));
+const estanqueDibujado = dibujarCueva(estanque, 'templo');
+const rEstanque = escribirZona('zona6', estanque, SNES.convertirFondo(estanqueDibujado.escena, ARTE.COLORES, estanqueDibujado.paletas, 'K', 1));
 // title screen: one static illustration (256x224) on BG1
 const titulo = dibujarTitulo();
 const rTitulo = SNES.convertirFondo(titulo.lienzo, ARTE.COLORES, titulo.paletas, 'SK0', 1);
@@ -147,7 +202,7 @@ guardar('titulo.pic', rTitulo.pic);
 guardar('titulo.map', rTitulo.map);
 guardar('titulo.pal', rTitulo.pal);
 console.log(`  titulo: ${rTitulo.numTiles} tiles, ${rTitulo.pal.length / 32} paletas`);
-for (const [nombre, r] of [['bosque', rBosque], ['aldea', rAldea], ['cueva', rCueva], ['santuario', rSantuario], ['titulo', rTitulo]]) {
+for (const [nombre, r] of [['bosque', rBosque], ['aldea', rAldea], ['cueva', rCueva], ['santuario', rSantuario], ['lago', rLago], ['templo', rTemplo], ['estanque', rEstanque], ['titulo', rTitulo]]) {
   if (r.numTiles > 1000) throw new Error(`La zona ${nombre} no cabe en la memoria de vídeo (${r.numTiles} tiles)`);
 }
 
@@ -194,6 +249,8 @@ pegar(ARTE.polvo(true), 96, 128); pegar(ARTE.polvo(false), 112, 128); pegar(ARTE
 [[0, 160], [16, 160], [0, 176], [16, 176], [32, 160], [48, 160], [32, 176], [48, 176]].forEach(([x, y], a) => pegar(ARTE.espadaAngulo(a), x, y));
 [[7, 7, 'W'], [8, 7, 'AM2'], [7, 8, 'AM2'], [8, 8, 'AM'], [6, 7, 'AM'], [9, 8, 'AM'], [7, 6, 'AM'], [8, 9, 'AM']].forEach(([x, y, c]) => ARTE.pon(hoja, 64 + x, 160 + y, c)); // firefly
 pegar(E1.llaveIcono(), 80, 160); pegar(E1.corazonPequeno(), 64, 176); pegar(E1.cristalAmbar(), 80, 176);
+const E2 = require('./arte_episodio2');
+pegar(E2.cristalRocio(), 96, 160); pegar(E2.brazalete(), 112, 160); // 23 small: Dew Light 332, bracelet 334
 
 const lienzoPip = ARTE.lienzo(64, 32);
 pegarEn(lienzoPip)(ALDEANOS.pip(0), 0, 0);
@@ -209,6 +266,7 @@ const rComun = SNES.convertirSprites(hoja, ARTE.COLORES, paletasComunes, [
   { x: 96, y: 128, ancho: 32, alto: 32, paleta: 2 },
   { x: 0, y: 160, ancho: 64, alto: 32, paleta: 0 },
   { x: 64, y: 160, ancho: 64, alto: 32, paleta: 2 },
+  { x: 96, y: 160, ancho: 32, alto: 32, paleta: 2 },
 ]);
 if (rComun.numTiles !== 384) throw new Error(`La hoja común debe tener 384 tiles (tiene ${rComun.numTiles})`);
 guardar('sprites_comun.pic', rComun.pic);
@@ -249,6 +307,17 @@ hojaZona('zona3', (c, p) => {
   c(26, ALDEANOS.pip(0));
   p(E1.esquirla(0), 96, 0); p(E1.esquirla(1), 112, 0);
 }, [{ x: 0, y: 0, ancho: 64, alto: 64, paleta: 1 }, { x: 64, y: 32, ancho: 64, alto: 32, paleta: 1 }, R(26, 5), { x: 96, y: 0, ancho: 32, alto: 32, paleta: 3 }]);
+//   lake:     24-25 frog (1), 26-27 Bruno the boatman (3)
+//   temple:   24-25 owl (1), 26-27 chest (3), 28 grille (3), 29 block (3), 30-31 Nyra (4)
+//   pond:     24 eel head closed, 25 open, 28 neck (1); 26 small: drop 392 394, ripple 424 426 (3)
+hojaZona('zona4', (c) => { c(24, E2.rana(0)); c(25, E2.rana(1)); c(26, E2.barquero(0)); c(27, E2.barquero(1)); }, [R(24, 1, 64), R(26, 3, 64)]);
+hojaZona('zona5', (c) => {
+  c(24, E2.lechuza(0)); c(25, E2.lechuza(1)); c(26, E1.cofre(false)); c(27, E1.cofre(true)); c(28, E2.reja()); c(29, E2.bloque()); c(30, E2.nyra(0)); c(31, E2.nyra(1));
+}, [R(24, 1, 64), R(26, 3, 64), R(28, 3, 64), R(30, 4, 64)]);
+hojaZona('zona6', (c, p) => {
+  c(24, E2.anguilaCabeza(false)); c(25, E2.anguilaCabeza(true)); c(28, E2.anguilaCuello());
+  p(E2.gota(0), 64, 0); p(E2.gota(1), 80, 0); p(E2.onda(0), 64, 16); p(E2.onda(1), 80, 16);
+}, [R(24, 1, 64), R(28, 1), { x: 64, y: 0, ancho: 32, alto: 32, paleta: 3 }]);
 
 // ---------------------------------------------------------------- text: font, frame and dialogues
 const FUENTE = require('./fuente');
@@ -287,6 +356,9 @@ SNES.guardarPNG(path.join(SALIDA, 'vista_zona0.png'), lienzoBosque, ARTE.COLORES
 SNES.guardarPNG(path.join(SALIDA, 'vista_zona1.png'), lienzoAldea, ARTE.COLORES, 0, 0, 512, 448, 1);
 SNES.guardarPNG(path.join(SALIDA, 'vista_zona2.png'), cuevaDibujada.escena, ARTE.COLORES, 0, 0, 512, 448, 1);
 SNES.guardarPNG(path.join(SALIDA, 'vista_zona3.png'), santuarioDibujado.escena, ARTE.COLORES, 0, 0, 512, 448, 1);
+SNES.guardarPNG(path.join(SALIDA, 'vista_zona4.png'), lienzoLago, ARTE.COLORES, 0, 0, 512, 448, 1);
+SNES.guardarPNG(path.join(SALIDA, 'vista_zona5.png'), temploDibujado.escena, ARTE.COLORES, 0, 0, 512, 448, 1);
+SNES.guardarPNG(path.join(SALIDA, 'vista_zona6.png'), estanqueDibujado.escena, ARTE.COLORES, 0, 0, 512, 448, 1);
 SNES.guardarPNG(path.join(SALIDA, 'vista_titulo.png'), titulo.lienzo, ARTE.COLORES, 0, 0, 256, 224, 3);
 SNES.guardarPNG(path.join(SALIDA, 'vista_sprites.png'), hoja, ARTE.COLORES, 0, 0, 128, 192, 3, 'G2');
 for (const [nombre, h] of hojasZona) SNES.guardarPNG(path.join(SALIDA, `vista_sprites_${nombre}.png`), h, ARTE.COLORES, 0, 0, 128, 64, 3, 'G2');

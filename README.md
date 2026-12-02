@@ -6,7 +6,9 @@ La historia y el plan por episodios están en [GUION.md](GUION.md).
 
 ## Estado actual
 
-**Episodio 1 jugable de principio a fin** («El despertar en el musgo»):
+**Episodios 1 y 2 jugables de principio a fin.** En el título se elige el episodio con izquierda y derecha; al terminar el 1 se sigue directamente con el 2.
+
+**Episodio 1, «El despertar en el musgo»:**
 
 - Pantalla de título con ilustración, logotipo y música.
 - Introducción: Aren despierta sin memoria en el bosque de musgo.
@@ -14,9 +16,21 @@ La historia y el plan por episodios están en [GUION.md](GUION.md).
 - La **cueva de cristal** como mazmorra: cofres con una llave y un contenedor de corazón, una puerta cerrada, murciélagos de cristal y escarabajos.
 - El **santuario de la Luz de Ámbar**, con su jefe: el **Guardián de Cuarzo** (64×64). Lanza esquirlas y solo es vulnerable cuando abre el pecho.
 - Rescate de Pip, la Luz de Ámbar y la pantalla de fin de episodio.
+
+**Episodio 2, «El lago de los susurros»:**
+
+- El **Lago Sereno**, con su embarcadero. Bruno, el barquero, te lleva a la isla.
+- El **templo hundido**: brazalete de raíz, un **bloque que se empuja** hasta una placa para abrir la reja del puente, y canales de agua.
+- **Nyra**, la Dama del Ocaso, aparece por primera vez. Sus **lechuzas de sombra** te atacan en picado.
+- **Ranas** que saltan hacia ti en la orilla del lago.
+- La **Anguila de Nenúfar**: se esconde en el estanque, una onda delata por dónde saldrá, escupe gotas y solo es vulnerable con la cabeza fuera.
+- La Luz de Rocío y una nueva pista del giro: «...hermano...».
+
+**En general:**
+
 - El héroe anda, **corre** (doble toque) y ataca: ataque normal en tres fases y **ataque giratorio cargado**.
 - Los enemigos a veces sueltan corazones. La vida máxima sube con los contenedores.
-- **Música** (5 temas) y **15 efectos de sonido** en el chip SPC700.
+- **Música** (7 temas) y **15 efectos de sonido** en el chip SPC700.
 
 ## Controles
 
@@ -25,6 +39,8 @@ La historia y el plan por episodios están en [GUION.md](GUION.md).
 | Cruceta | Andar (doble toque y mantener: correr) |
 | B | Espada (mantener y soltar: ataque giratorio) |
 | A | Hablar, abrir cofres y puertas, coger objetos, pasar el texto |
+| Cruceta contra un bloque | Empujarlo (con el brazalete de raíz) |
+| Izquierda / derecha en el título | Elegir episodio |
 | Start | Empezar en el título |
 
 ## Cómo compilar
@@ -59,4 +75,4 @@ Los gráficos y el audio no se dibujan a mano: se generan con código, así que 
 powershell -ExecutionPolicy Bypass -File pruebas\ejecutar_pruebas.ps1
 ```
 
-Ejecuta la ROM en Mesen sin ventana y comprueba el título, las zonas, los diálogos, el combate, el sonido, los sprites y **el episodio 1 completo**, del cofre a la pantalla final. Las direcciones de memoria se leen solas de `juego.sym`. Para lanzar una sola prueba: `ejecutar_pruebas.ps1 episodio1`.
+Ejecuta la ROM en Mesen sin ventana y comprueba el título, las zonas, los diálogos, el combate, el sonido, los sprites y **los episodios 1 y 2 completos**, de principio a fin. Las direcciones de memoria se leen solas de `juego.sym`. Para lanzar una sola prueba: `ejecutar_pruebas.ps1 episodio1`.

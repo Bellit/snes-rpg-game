@@ -95,3 +95,80 @@ La puerta está cerrada con llave.
 
 [PUERTA_ABIERTA]
 La llave encaja. La puerta se abre con un crujido.
+
+# ======================================================== EPISODIO 2
+# Al empezar el episodio, en Brezal.
+[INTRO_EP2]
+A la mañana siguiente, el sol tarda en asomar sobre las montañas.
+
+La Luz de Ámbar brilla en tu bolsa. A ratos te parece que late, como un corazón pequeño.
+
+Tobías te espera en la plaza.
+
+[TOBIAS_EP2]
+Abuelo Tobías: Buenos días, Aren. ¿Has dormido? Tienes cara de haber soñado mucho.
+
+La segunda Luz, la de Rocío, duerme en el templo hundido de la isla del Lago Sereno.
+
+El lago está al oeste de Brezal. Bruno, el barquero, puede llevarte hasta la isla.
+
+[TOBIAS_FIN2]
+Abuelo Tobías: ¡La Luz de Rocío! Dos de cuatro. El valle respira un poco mejor.
+
+¿Una mujer encapuchada, dices? ¿Con lechuzas?
+
+...No hagas caso de las sombras, Aren. Las sombras mienten.
+
+Descansa. La tercera Luz espera en las ruinas del reloj de sol.
+
+[MARTA_EP2]
+Marta: Pip no para de hablar de ti. Dice que de mayor quiere tener una espada.
+
+Yo le he dicho que de mayor va a tener una escoba. Y que la va a usar.
+
+[PIP_EP2]
+Pip: ¿Vas al lago? ¡Llévame! ¡Porfa, porfa!
+
+...Vale, mamá no me deja. Pero ten cuidado: Bruno dice que en la isla se oyen voces por la noche.
+
+[PIP_EP2_FIN]
+Pip: ¿Una bruja con lechuzas de sombra? ¡Qué pasada!
+
+¿Y no te hizo nada? Qué raro... Si fuera mala de verdad, ¿no te habría atacado?
+
+# Bruno, en el embarcadero del lago (te lleva a la isla).
+[BARQUERO]
+Bruno: ¿Al templo de la isla? Hace años que nadie pisa esa isla, muchacho.
+
+Por las noches se oyen voces en el agua... Pero si Tobías te manda, sube. Yo te espero.
+
+[BRAZALETE]
+¡Has encontrado el brazalete de raíz! Ahora puedes empujar bloques de piedra.
+
+[BLOQUE_PESADO]
+Es un bloque de piedra muy pesado. Con tus manos no puedes moverlo.
+
+[REJA_ABIERTA]
+El bloque se hunde en la placa con un clic. Al fondo, algo pesado se mueve: ¡la reja del puente se ha abierto!
+
+# Nyra aparece en la sala norte del templo.
+[NYRA_1]
+???: Detente, muchacho. No sabes para quién estás trabajando.
+
+Esa luz no es tuya. Tampoco es de él.
+
+...Esa cinta. ¿De dónde has sacado esa cinta?
+
+...No. No puede ser.
+
+La figura encapuchada retrocede hacia las sombras. Sus lechuzas se lanzan contra ti.
+
+[ANGUILA]
+El agua del estanque se agita. Algo enorme se mueve bajo la superficie...
+
+[CRISTAL_ROCIO]
+La Luz de Rocío flota sobre el altar como una gota de agua llena de sol.
+
+Al tocarla, por un instante, te parece oír una voz muy lejana: «...hermano...»
+
+¡Has conseguido la Luz de Rocío!

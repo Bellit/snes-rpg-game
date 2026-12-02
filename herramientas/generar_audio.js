@@ -246,6 +246,40 @@ const jefe = cancion({
   ],
 });
 
+// Lake Serene: D major, calm. Flute over harp arpeggios in sixteenths (like water).
+const acLago = ['D', 'Bm', 'G', 'A', 'D', 'F#m', 'G', 'A', 'Bm', 'G', 'D', 'A', 'Bm', 'Em', 'G', 'A'];
+const lago = cancion({
+  nombre: 'El Lago Sereno', tempo: 88, filasCompas: 16, compases: 16, filasPatron: 64,
+  pistas: [
+    { instr: 'flauta', vol: 44, soltar: true, eventos: leerPista(`
+      F#5:6 A5:2 D6:4 C#6:4 | B5:8 A5:4 F#5:4 | G5:6 B5:2 D6:4 B5:4 | A5:12 -:4 |
+      F#5:6 A5:2 D6:4 E6:4 | C#6:8 A5:4 F#5:4 | B5:4 A5:4 G5:4 B5:4 | A5:16 |
+      D6:6 C#6:2 B5:4 F#5:4 | G5:8 B5:4 D6:4 | F#6:6 E6:2 D6:8 | C#6:4 E6:4 A5:8 |
+      B5:6 C#6:2 D6:4 B5:4 | G5:4 B5:4 E6:8 | D6:4 B5:4 G5:4 B5:4 | A5:12 C#6:4`, 16, -12) },
+    { instr: 'arpa', vol: 26, eventos: arpegio(acLago, 16, [[0, 0], [1, 0], [2, 0], [0, 1], [1, 1], [0, 1], [2, 0], [1, 0]], 2, 3) },
+    { instr: 'cuerdas', vol: 16, soltar: true, eventos: sostenido(acLago, 16, 1, 4) },
+    { instr: 'bajo', vol: 34, soltar: true, eventos: acLago.flatMap((a, c) => [{ fila: c * 16, nota: acorde(a)[0] + 36, dur: 8 }, { fila: c * 16 + 8, nota: acorde(a)[2] + 36, dur: 8 }]) },
+  ],
+});
+
+// Sunken temple: A minor, mysterious. Organ drones, crystal bells with echo and drips.
+const acTemplo = ['Am', 'Am', 'F', 'F', 'Dm', 'Dm', 'E', 'E', 'Am', 'Am', 'F', 'F', 'Dm', 'Dm', 'E', 'E'];
+const campanasTemplo = leerPista(`
+  A5:8 E5:8 | -:8 F5:4 E5:4 | C6:8 A5:8 | -:16 | D6:8 C6:4 A5:4 | F5:8 -:8 | G#5:4 B5:4 E6:8 | D6:8 B5:8 |
+  A5:4 C6:4 E6:8 | D6:8 C6:8 | F6:8 E6:4 C6:4 | A5:16 | D6:6 E6:2 F6:8 | E6:8 D6:8 | B5:8 G#5:8 | A5:16`, 16);
+const templo = cancion({
+  nombre: 'El templo hundido', tempo: 76, filasCompas: 16, compases: 16, filasPatron: 64,
+  pistas: [
+    { instr: 'organo', vol: 20, soltar: true, eventos: sostenido(acTemplo, 16, 0, 2, 2) },
+    { instr: 'cuerdas', vol: 14, soltar: true, eventos: sostenido(acTemplo, 16, 2, 3, 2) },
+    { instr: 'campana', vol: 40, eventos: campanasTemplo },
+    { instr: 'campana', vol: 13, eventos: campanasTemplo.map((e) => ({ ...e, fila: e.fila + 3 })) }, // echo
+    { instr: 'arpa', vol: 15, eventos: leerPista(`
+      -:10 A6:2 -:4 | -:16 | -:4 E7:2 -:10 | -:16 | -:16 | -:12 C7:2 -:2 | -:16 | -:6 B6:2 -:8 |
+      -:16 | -:2 E7:2 -:12 | -:16 | -:16 | -:8 A6:2 -:6 | -:16 | -:14 G#6:2 | -:16`, 16) },
+  ],
+});
+
 // ---------------------------------------------------------------- sound effects
 // Each effect is a sample of the module efectos.it (the first in the soundbank).
 // They're generated at 12 kHz (they take up less space in the sound chip) and the code plays them
@@ -281,7 +315,7 @@ const efectos = escribirIT({
 });
 
 // ---------------------------------------------------------------- output
-for (const [nombre, datos] of [['efectos', efectos], ['titulo', titulo], ['bosque', bosque], ['aldea', aldea], ['cueva', cueva], ['jefe', jefe]]) {
+for (const [nombre, datos] of [['efectos', efectos], ['titulo', titulo], ['bosque', bosque], ['aldea', aldea], ['cueva', cueva], ['jefe', jefe], ['lago', lago], ['templo', templo]]) {
   fs.writeFileSync(path.join(SALIDA, `${nombre}.it`), datos);
   console.log(`  ${nombre}.it: ${(datos.length / 1024).toFixed(1)} KB`);
 }

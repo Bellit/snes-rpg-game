@@ -136,3 +136,81 @@ pal_titulo:
 .incbin "graficos/titulo.pal"
 pal_titulo_end:
 .ends
+
+;--------------------------------------------------------------- zone 4 (episode 2)
+.section ".rodata_sprites_zona4" superfree
+gfx_spr_zona4:
+.incbin "graficos/sprites_zona4.pic"
+gfx_spr_zona4_end:
+pal_spr_zona4:
+.incbin "graficos/sprites_zona4.pal"
+.ends
+
+.section ".rodata_z4_gfx" superfree
+gfx_zona4:
+.incbin "graficos/zona4.pic"
+gfx_zona4_end:
+.ends
+
+.section ".rodata_z4_map" superfree
+map_zona4:
+.incbin "graficos/zona4.map"
+map_zona4_end:
+pal_zona4:
+.incbin "graficos/zona4.pal"
+pal_zona4_end:
+col_zona4:
+.incbin "graficos/zona4.col"
+.ends
+
+;--------------------------------------------------------------- zone 5 (episode 2)
+.section ".rodata_sprites_zona5" superfree
+gfx_spr_zona5:
+.incbin "graficos/sprites_zona5.pic"
+gfx_spr_zona5_end:
+pal_spr_zona5:
+.incbin "graficos/sprites_zona5.pal"
+.ends
+
+.section ".rodata_z5_gfx" superfree
+gfx_zona5:
+.incbin "graficos/zona5.pic"
+gfx_zona5_end:
+.ends
+
+.section ".rodata_z5_map" superfree
+map_zona5:
+.incbin "graficos/zona5.map"
+map_zona5_end:
+pal_zona5:
+.incbin "graficos/zona5.pal"
+pal_zona5_end:
+col_zona5:
+.incbin "graficos/zona5.col"
+.ends
+
+;--------------------------------------------------------------- zone 6 (episode 2)
+.section ".rodata_sprites_zona6" superfree
+gfx_spr_zona6:
+.incbin "graficos/sprites_zona6.pic"
+gfx_spr_zona6_end:
+pal_spr_zona6:
+.incbin "graficos/sprites_zona6.pal"
+.ends
+
+.section ".rodata_z6_gfx" superfree
+gfx_zona6:
+.incbin "graficos/zona6.pic"
+gfx_zona6_end:
+.ends
+
+.section ".rodata_z6_map" superfree
+map_zona6:
+.incbin "graficos/zona6.map"
+map_zona6_end:
+pal_zona6:
+.incbin "graficos/zona6.pal"
+pal_zona6_end:
+col_zona6:
+.incbin "graficos/zona6.col"
+.ends
