@@ -214,3 +214,55 @@ pal_zona6_end:
 col_zona6:
 .incbin "graficos/zona6.col"
 .ends
+
+;--------------------------------------------------------------- zone 7 (expansion of episodes 1 and 2)
+.section ".rodata_sprites_zona7" superfree
+gfx_spr_zona7:
+.incbin "graficos/sprites_zona7.pic"
+gfx_spr_zona7_end:
+pal_spr_zona7:
+.incbin "graficos/sprites_zona7.pal"
+.ends
+
+.section ".rodata_z7_gfx" superfree
+gfx_zona7:
+.incbin "graficos/zona7.pic"
+gfx_zona7_end:
+.ends
+
+.section ".rodata_z7_map" superfree
+map_zona7:
+.incbin "graficos/zona7.map"
+map_zona7_end:
+pal_zona7:
+.incbin "graficos/zona7.pal"
+pal_zona7_end:
+col_zona7:
+.incbin "graficos/zona7.col"
+.ends
+
+;--------------------------------------------------------------- zone 8 (expansion of episodes 1 and 2)
+.section ".rodata_sprites_zona8" superfree
+gfx_spr_zona8:
+.incbin "graficos/sprites_zona8.pic"
+gfx_spr_zona8_end:
+pal_spr_zona8:
+.incbin "graficos/sprites_zona8.pal"
+.ends
+
+.section ".rodata_z8_gfx" superfree
+gfx_zona8:
+.incbin "graficos/zona8.pic"
+gfx_zona8_end:
+.ends
+
+.section ".rodata_z8_map" superfree
+map_zona8:
+.incbin "graficos/zona8.map"
+map_zona8_end:
+pal_zona8:
+.incbin "graficos/zona8.pal"
+pal_zona8_end:
+col_zona8:
+.incbin "graficos/zona8.col"
+.ends

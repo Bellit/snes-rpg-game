@@ -1,10 +1,12 @@
--- Full episode 2: chosen on the title; lake, boatman, temple, bracelet, block puzzle
+-- Full episode 2: chosen on the title; the Juncal marsh (bramble, mushroom, Odo's frog quest), lake, boatman, temple, bracelet, block puzzle
 -- (pushed with the controller), Nyra, the Lily-Pad Eel, the Dew Light and the end screen.
 local W = emu.memType.snesWorkRam
 local EV_EPISODIO1, EV_BRAZALETE, EV_PLACA, EV_NYRA, EV_JEFE2, EV_ROCIO = 0x3F, 0x40, 0x80, 0x100, 0x200, 0x400
 local MOD_JEFE = 5
 local frame, res, fase, t, entrada = 0, 0, 0, 0, nil
 local vioGota, maxAnguila = false, 0
+local EV_MISION, EV_MISION_HECHA = 0x2000, 0x4000
+local bloqueada, cortada, vioEspora = false, false, false
 local function bit(n, c) if c then res = res | (1 << n) end end
 local function r8(n) return emu.read(DIR[n], W) end
 local function r16(n) return emu.readWord(DIR[n], W) end
@@ -33,10 +35,45 @@ emu.addEventCallback(function()
       bit(0, r8('episodio') == 2 and (r16('eventos') & EV_EPISODIO1) == EV_EPISODIO1)
       siguiente()
     end
-  elseif fase == 2 then -- west of the village: to the lake
-    if dt == 1 then ponerHeroe(40, 352, 2, 1) end
+  elseif fase == 2 then -- west of the village: to the Juncal marsh
+    if dt == 1 then ponerHeroe(40, 388, 2, 1) end
     entrada = {left = true}
-    if r8('zona') == 4 then bit(1, true); siguiente() end
+    if r8('zona') == 8 then fase = 200; t = frame end
+  elseif fase == 200 and dt > 150 then -- the first bramble closes the gap; the sword cuts it
+    if dt == 151 then ponerHeroe(272, 356, 1, 0) end
+    if dt < 190 then entrada = {up = true} end
+    if dt == 190 then bloqueada = r16('heroeY') >= 340 end
+    if dt == 193 then entrada = {b = true} end
+    if dt == 215 then cortada = emu.read(DIR.objFlag + 1, W) > 0 end
+    if dt > 215 and dt < 270 then entrada = {up = true} end
+    if dt == 270 then bit(13, bloqueada and cortada and r16('heroeY') < 330); fase = 201; t = frame end
+  elseif fase == 201 then -- the mushroom wakes up and spits spores
+    if dt == 1 then ponerHeroe(300, 232, 2, 0) end
+    for n = 0, 5 do if emu.read(DIR.esqVida + n, W) > 0 then vioEspora = true end end
+    if dt == 260 then bit(14, vioEspora and emu.read(DIR.enemTipo, W) == 4); fase = 202; t = frame end
+  elseif fase == 202 then -- Odo asks for six frogs
+    if dt == 1 then ponerHeroe(176, 116, 1, 0) end
+    if dt == 3 then entrada = {a = true} end
+    if dt > 5 and cerrarDialogo(dt) then fase = 203; t = frame end
+  elseif fase == 203 then -- a frog right below the hero: one blow
+    if dt == 1 then ponerHeroe(200, 200, 0, 0) end
+    if dt < 4 then
+      emu.writeWord(DIR.enemX + 4, 200, W); emu.writeWord(DIR.enemY + 4, 218, W)
+      emu.write(DIR.enemEstado + 2, 1, W); emu.write(DIR.enemVida + 2, 1, W); emu.write(DIR.enemInv + 2, 0, W); emu.writeWord(DIR.enemTiempo + 4, 20, W)
+    end
+    if dt == 4 then entrada = {b = true} end
+    if dt == 40 then misionOk = (r16('eventos') & EV_MISION) ~= 0 and r8('ranas') == 1; emu.write(DIR.ranas, 6, W); fase = 204; t = frame end
+  elseif fase == 204 then -- with six frogs, Odo gives the reward
+    if dt == 1 then ponerHeroe(176, 116, 1, 0) end
+    if dt == 3 then entrada = {a = true} end
+    if dt > 5 and cerrarDialogo(dt) then
+      bit(15, misionOk and (r16('eventos') & EV_MISION_HECHA) ~= 0 and r8('vidaMax') == 10 and r16('monedas') >= 60)
+      fase = 205; t = frame
+    end
+  elseif fase == 205 then -- west exit of the marsh: the lake
+    if dt == 1 then ponerHeroe(24, 356, 2, 1) end
+    entrada = {left = true}
+    if r8('zona') == 4 then bit(1, true); fase = 3; t = frame end
   elseif fase == 3 and dt > 150 then -- Bruno at the end of the jetty
     ponerHeroe(200, 150, 1, 0); entrada = {a = true}; siguiente()
   elseif fase == 4 and dt > 3 then
@@ -103,14 +140,18 @@ emu.addEventCallback(function()
   elseif fase == 20 and dt > 150 then
     if dt == 151 then ponerHeroe(470, 352, 2, 0) end
     entrada = {right = true}
-    if r8('zona') == 1 then siguiente() end
+    if r8('zona') == 8 then fase = 206; t = frame end
+  elseif fase == 206 and dt > 150 then -- through the marsh, back to the village
+    if dt == 151 then ponerHeroe(470, 388, 2, 0) end
+    entrada = {right = true}
+    if r8('zona') == 1 then fase = 21; t = frame end
   elseif fase == 21 and dt > 150 then -- Tobías
-    ponerHeroe(208, 176, 2, 1); entrada = {a = true}; siguiente()
+    ponerHeroe(224, 200, 2, 1); entrada = {a = true}; siguiente()
   elseif fase == 22 and dt > 3 then
     if cerrarDialogo(dt) then siguiente() end
   elseif fase == 23 and dt == 200 then
     bit(12, r8('finEpisodio') == 1 and r8('episodio') == 2 and contar(255, 222, 115) > 30)
     emu.stop(res)
   end
-  if frame > 12000 then emu.stop(res + 65536 + fase * 131072) end
+  if frame > 16000 then emu.stop(res + 65536 + fase * 131072) end
 end, emu.eventType.endFrame)

@@ -1,4 +1,4 @@
--- Full episode 1: chests, key, door, sanctuary, boss, Pip, Amber Light,
+-- Full episode 1: crystal gallery (switches, barrier, key), door, chest, sanctuary, boss, Pip, Amber Light,
 -- back to Tobías and the end screen. Moves the hero by writing to RAM to save time.
 USAR_PRELUDIO()
 local W = emu.memType.snesWorkRam
@@ -6,6 +6,8 @@ local EV_LLAVE, EV_CORAZON, EV_PUERTA, EV_JEFE, EV_PIP, EV_LUZ = 1, 2, 4, 8, 16,
 local MOD_TITULO, MOD_JEFE = 1, 5
 local frame, res, fase, t, entrada = 0, 0, 0, 0, nil
 local vioEsquirla, maxCuarzo, pausaMusica, tarjeta = false, 0, 0, false
+local EV_BARRERA = 0x0800
+local vioBarrera, encendido, apagado = false, false, false
 local function bit(n, c) if c then res = res | (1 << n) end end
 local function r8(n) return emu.read(DIR[n], W) end
 local function r16(n) return emu.readWord(DIR[n], W) end
@@ -26,15 +28,48 @@ emu.addEventCallback(function()
   frame = frame + 1
   entrada = nil
   local dt = frame - t
-  if fase < 20 then emu.write(DIR.invulnerable, 59, W) end -- the hero doesn't die during the test
+  if fase < 20 or fase >= 100 then emu.write(DIR.invulnerable, 59, W) end -- the hero doesn't die during the test
 
   if fase == 0 then -- to the cave: from the forest, up to the cave mouth
     if dt == 1 then ponerHeroe(416, 112, 1, 0) end; entrada = {up = true}
     if r8('zona') == 2 then siguiente() end
-  elseif fase == 1 and dt > 150 then -- chest with the key (box at 80,224): from below, looking up
-    ponerHeroe(80, 244, 1, 0); entrada = {a = true}; siguiente()
-  elseif fase == 2 and dt > 3 then
-    if cerrarDialogo(dt) then bit(0, (r16('eventos') & EV_LLAVE) ~= 0 and r8('llaves') == 1); siguiente() end
+  elseif fase == 1 and dt > 150 then -- west passage of the cave: the crystal gallery
+    if dt == 151 then ponerHeroe(40, 276, 2, 1) end; entrada = {left = true}
+    if r8('zona') == 7 then fase = 100; t = frame end
+  elseif fase == 100 and dt > 150 then -- the barrier blocks the key room
+    ponerHeroe(264, 132, 1, 0); entrada = {a = true}; fase = 101; t = frame
+  elseif fase == 101 and dt > 3 then
+    if r8('dialogoActivo') == 1 and dt == 4 then vioBarrera = (r16('eventos') & EV_BARRERA) == 0 end
+    if cerrarDialogo(dt) then fase = 102; t = frame end
+  elseif fase == 102 then -- one switch lights up... and goes out when the time runs out
+    if dt == 1 then ponerHeroe(64, 66, 1, 0) end
+    if dt == 3 then entrada = {b = true} end
+    if dt == 30 then
+      encendido = emu.read(DIR.objFlag, W) == 1 and r16('tiempoInterruptores') > 0
+      emu.writeWord(DIR.tiempoInterruptores, 2, W); fase = 103; t = frame
+    end
+  elseif fase == 103 then
+    if r8('dialogoActivo') == 1 and not apagado then apagado = emu.read(DIR.objFlag, W) == 0 end
+    if dt > 5 and cerrarDialogo(dt) then bit(12, encendido and apagado); fase = 104; t = frame end
+  elseif fase == 104 then -- the three switches in a row: the barrier opens
+    if dt == 1 then ponerHeroe(64, 66, 1, 0) elseif dt == 40 then ponerHeroe(432, 66, 1, 0) elseif dt == 80 then ponerHeroe(48, 402, 1, 0) end
+    if dt == 3 or dt == 43 or dt == 83 then entrada = {b = true} end
+    if dt > 83 and r8('dialogoActivo') == 1 then
+      bit(13, vioBarrera and (r16('eventos') & EV_BARRERA) ~= 0)
+      fase = 105; t = frame
+    end
+    if dt > 300 then fase = 105; t = frame end
+  elseif fase == 105 then
+    if cerrarDialogo(dt) then fase = 106; t = frame end
+  elseif fase == 106 and dt > 10 then -- chest with the key, in the north room
+    ponerHeroe(248, 68, 1, 0); entrada = {a = true}; fase = 107; t = frame
+  elseif fase == 107 and dt > 3 then
+    if cerrarDialogo(dt) then bit(0, (r16('eventos') & EV_LLAVE) ~= 0 and r8('llaves') == 1); fase = 108; t = frame end
+  elseif fase == 108 then -- back to the cave through the east passage
+    if dt == 1 then ponerHeroe(456, 276, 2, 0) end; entrada = {right = true}
+    if r8('zona') == 2 then fase = 109; t = frame end
+  elseif fase == 109 and dt > 150 then
+    fase = 3; t = frame
   elseif fase == 3 and dt > 10 then -- locked door (240,192): A with the key
     ponerHeroe(248, 214, 1, 0); entrada = {a = true}; siguiente()
   elseif fase == 4 and dt > 3 then
@@ -86,7 +121,7 @@ emu.addEventCallback(function()
     if dt == 151 then ponerHeroe(248, 24, 1, 0) end; entrada = {up = true}
     if r8('zona') == 1 then siguiente() end
   elseif fase == 18 and dt > 150 then -- talk to Tobías (to his right, looking left)
-    ponerHeroe(208, 176, 2, 1); entrada = {a = true}; siguiente()
+    ponerHeroe(224, 200, 2, 1); entrada = {a = true}; siguiente()
   elseif fase == 19 and dt > 3 then
     if cerrarDialogo(dt) then siguiente() end
   elseif fase == 20 and dt == 200 then -- end screen: gold text on black
@@ -97,8 +132,8 @@ emu.addEventCallback(function()
     if dt == 120 then tarjeta = contar(255, 222, 115) > 30 end
     if dt == 600 then
       bit(11, tarjeta and r8('episodio') == 2 and r8('zona') == 1 and r8('vidaMax') == 8)
-      emu.stop(res + math.min(pausaMusica, 255) * 4096)
+      emu.stop(res)
     end
   end
-  if frame > 9000 then emu.stop(res + 65536 + fase * 131072) end
+  if frame > 12000 then emu.stop(res + 65536 + fase * 131072) end
 end, emu.eventType.endFrame)

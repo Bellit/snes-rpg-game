@@ -305,6 +305,7 @@ const EFECTOS = {
   PUERTA: efecto(0.42, (t) => Math.sin(TAU * 70 * t) * Math.exp(-t * 20) + pasaBajos(rEf(), 0.05 + 0.1 * Math.sin(TAU * 6 * t) ** 2) * 1.5 * Math.min(1, t * 10) * Math.exp(-t * 4), 0.8),
   TINTINEO: efecto(0.14, (t) => (Math.sin(TAU * 2480 * t) + 0.7 * Math.sin(TAU * 3710 * t)) * Math.exp(-t * 30), 0.6),
   ESQUIRLA: efecto(0.16, (t) => { const x = rEf(); const v = x - filtro; filtro = x; return v * Math.sin(Math.PI * t / 0.16) * 0.8 + Math.sin(TAU * (1800 - 4000 * t) * t) * 0.3 * Math.exp(-t * 15); }, 0.6),
+  MONEDA: efecto(0.16, (t) => (t < 0.05 ? Math.sin(TAU * 1975.5 * t) : Math.sin(TAU * 2637 * t)) * Math.exp(-(t < 0.05 ? t : t - 0.05) * 14), 0.6),
   JEFE_MUERE: efecto(0.8, (t) => rEf() * Math.exp(-t * 3.5) * 0.8 + Math.sin(TAU * (90 * Math.exp(-t * 1.5)) * t) * Math.exp(-t * 2) * 0.6 + (t < 0.5 ? Math.sin(TAU * 2480 * t) * Math.exp(-(t % 0.12) * 25) * 0.3 : 0), 0.9),
 };
 const nombresEf = Object.keys(EFECTOS);

@@ -14,6 +14,10 @@ export SOUNDBANK := sonido/soundbank
 ROMBANKS := 16
 ROMSIZE := 09
 
+# Battery-backed SRAM of 2 KB for the saved game (the inn)
+CARTRIDGETYPE := 02
+SRAMSIZE := 01
+
 # The project path has spaces and the compiler can't handle them:
 # use the current folder as a relative path.
 CURDIR := .
@@ -27,7 +31,7 @@ include ${PVSNESLIB_HOME}/devkitsnes/snes_rules
 # (compilar_y_jugar.bat does it automatically before compiling)
 GRAFICOS := graficos/sprites_comun.pic graficos/sprites_comun.pal graficos/texto.pic graficos/texto.pal graficos/dialogos.bin \
 	graficos/titulo.pic graficos/titulo.map graficos/titulo.pal \
-	$(foreach z,0 1 2 3 4 5 6,graficos/sprites_zona$(z).pic graficos/sprites_zona$(z).pal graficos/zona$(z).pic graficos/zona$(z).map graficos/zona$(z).pal graficos/zona$(z).col)
+	$(foreach z,0 1 2 3 4 5 6 7 8,graficos/sprites_zona$(z).pic graficos/sprites_zona$(z).pal graficos/zona$(z).pic graficos/zona$(z).map graficos/zona$(z).pal graficos/zona$(z).col)
 
 # soundbank: smconv converts the .it files for the SPC700 (bank 5 of the ROM onwards)
 SMCONVFLAGS := -s -o $(SOUNDBANK) -V -b 5 -f
@@ -39,7 +43,7 @@ src/bancos_sonido.h: $(SOUNDBANK).asm herramientas/bancos_sonido.sh
 	sh herramientas/bancos_sonido.sh $(SOUNDBANK).asm src/bancos_sonido.h
 
 # main.c has to be recompiled if the generated headers change (dialogues, effects, banks)
-src/main.ps: src/bancos_sonido.h src/dialogos.h src/efectos.h
+src/main.ps: src/bancos_sonido.h src/dialogos.h src/efectos.h src/equipo.h
 
 #---------------------------------------------------------------------------------
 all: musicas $(ROMNAME).sfc

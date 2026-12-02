@@ -37,6 +37,8 @@ Una de ellas duerme en la cueva de cristal, en el acantilado al este del bosque.
 
 Pero ten cuidado: dicen que esa luz quema cualquier mano que intente tocarla.
 
+Antes de ir, pasa por la herrería de Bram. Y si te cansas, Marta tiene el hostal: allí puedes descansar y guardar tu viaje.
+
 # Tobías, cuando vuelves con la Luz de Ámbar (termina el episodio).
 [TOBIAS_FIN]
 Abuelo Tobías: ¡Aren! ¡Has traído a Pip sano y salvo!
@@ -51,6 +53,8 @@ Descansa esta noche, muchacho. Mañana hablaremos de las otras tres Luces.
 Marta: ¿Has visto a mi hijo Pip? Esta mañana ha desaparecido.
 
 Siempre está hablando de la cueva de cristal... ¡Por favor, búscalo! Está en el acantilado, al este del bosque.
+
+Y si necesitas descansar, el hostal es tuyo.
 
 [MARTA_2]
 Marta: ¡Pip ha vuelto! ¡Gracias, Aren, de corazón!
@@ -110,7 +114,9 @@ Abuelo Tobías: Buenos días, Aren. ¿Has dormido? Tienes cara de haber soñado 
 
 La segunda Luz, la de Rocío, duerme en el templo hundido de la isla del Lago Sereno.
 
-El lago está al oeste de Brezal. Bruno, el barquero, puede llevarte hasta la isla.
+El lago está al oeste de Brezal, pasado el Juncal. Bruno, el barquero, puede llevarte hasta la isla.
+
+Ojo con el Juncal: es un pantano lleno de zarzas, ranas y hongos que escupen esporas. Lleva la espada a mano.
 
 [TOBIAS_FIN2]
 Abuelo Tobías: ¡La Luz de Rocío! Dos de cuatro. El valle respira un poco mejor.
@@ -135,6 +141,23 @@ Pip: ¿Vas al lago? ¡Llévame! ¡Porfa, porfa!
 Pip: ¿Una bruja con lechuzas de sombra? ¡Qué pasada!
 
 ¿Y no te hizo nada? Qué raro... Si fuera mala de verdad, ¿no te habría atacado?
+
+# Odo, el pescador del Juncal: la misión de las ranas.
+[ODO_MISION]
+Odo: ¡Eh, tú, el de la espada! Las ranas del Juncal se me comen todos los cebos.
+
+Si espantas a seis de esas glotonas, te daré algo que guardo para una ocasión especial. ¿Trato hecho?
+
+[ODO_ESPERA]
+Odo: ¿Ya has espantado a seis ranas? En el Juncal y en la orilla del lago hay de sobra.
+
+[ODO_PREMIO]
+Odo: ¡Por fin puedo pescar en paz! Toma, te lo has ganado.
+
+¡Has conseguido un contenedor de corazón y 30 monedas!
+
+[ODO_GRACIAS]
+Odo: Hoy pican que da gusto. Si ves a Bruno, dile que esta noche hay trucha.
 
 # Bruno, en el embarcadero del lago (te lleva a la isla).
 [BARQUERO]
@@ -172,3 +195,29 @@ La Luz de Rocío flota sobre el altar como una gota de agua llena de sol.
 Al tocarla, por un instante, te parece oír una voz muy lejana: «...hermano...»
 
 ¡Has conseguido la Luz de Rocío!
+
+# ======================================================== EQUIPO, TIENDA Y HOSTAL
+# Bram, en la puerta de la herrería (después se abre la tienda).
+[BRAM]
+Bram: ¡Bienvenido a la herrería! Vendo lo que hay en el mostrador.
+
+Y si me traes materiales de los bichos del valle, te forjo algo especial.
+
+# Marta ofrece el hostal (después de su diálogo de siempre).
+[HOSTAL_GUARDADO]
+Duermes como un tronco. Tu vida se ha recuperado y tu viaje queda guardado.
+
+# Galería de cristal (episodio 1): la barrera que guarda la llave.
+[BARRERA]
+Una barrera de cristal cierra el paso. Al tocarla, vibra con un zumbido suave.
+
+En la galería hay tres cristales apagados. Quizá, si brillan los tres a la vez...
+
+[BARRERA_ABIERTA]
+¡Los tres cristales brillan a la vez! La barrera se deshace en polvo de luz.
+
+[CRISTALES_APAGADOS]
+Los cristales se apagan uno a uno. Tendrás que darte más prisa.
+
+[MONEDAS_COFRE]
+¡Has encontrado 30 monedas!

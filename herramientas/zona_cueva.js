@@ -4,7 +4,7 @@
 //
 // Plan letters: '#' wall, ':' floor, 'k' crystal (solid), 'C' exit (light),
 //                'N' dark passage further inside, 'a' altar (solid), 'w' water (solid),
-//                'b' stone bridge, 'P' pressure plate
+//                'b' stone bridge, 'P' pressure plate, 'W' / 'E' dark side passage (west / east)
 
 const A = require('./arte_bosque');
 
@@ -128,6 +128,20 @@ function dibujarCueva(plano, tema = 'cueva') {
     for (let y = by * 16; y < by * 16 + 48; y++) for (let x = bx * 16; x < bx * 16 + 16; x++) {
       if (!A.dentro(escena, x, y) || pared(x, y)) continue;
       const oscuro = 1 - (y - by * 16) / 48, umbral = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5][(y & 3) * 4 + (x & 3)] / 16;
+      if (oscuro > 0.55 + umbral * 0.3) A.pon(escena, x, y, 'K');
+      else if (oscuro > 0.2 + umbral * 0.3) A.pon(escena, x, y, 'CF0');
+    }
+  }
+
+  // side passages: 'W' fades into darkness to the west, 'E' to the east
+  for (let by = 0; by < 28; by++) for (let bx = 0; bx < 32; bx++) {
+    const ch = plano[by][bx];
+    if (ch !== 'W' && ch !== 'E') continue;
+    const x0 = ch === 'W' ? bx * 16 : bx * 16 + 16 - 48;
+    for (let y = by * 16; y < by * 16 + 16; y++) for (let x = x0; x < x0 + 48; x++) {
+      if (!A.dentro(escena, x, y) || pared(x, y)) continue;
+      const oscuro = ch === 'W' ? 1 - (x - x0) / 48 : (x - x0) / 48;
+      const umbral = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5][(y & 3) * 4 + (x & 3)] / 16;
       if (oscuro > 0.55 + umbral * 0.3) A.pon(escena, x, y, 'K');
       else if (oscuro > 0.2 + umbral * 0.3) A.pon(escena, x, y, 'CF0');
     }

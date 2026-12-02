@@ -5,7 +5,7 @@ description: Development manual for Crónicas de Brezal (SNES ROM with PVSnesLib
 
 # Crónicas de Brezal: development manual
 
-An original action RPG for Super Nintendo (a real ROM, `juego.sfc`, 512 KB). The story and the plan of 8 episodes are in `GUION.md`; episodes 1 and 2 are done. Repository: github.com/Bellit/snes-rpg-game (branch `main`).
+An original action RPG for Super Nintendo (a real ROM, `juego.sfc`, 512 KB). The story and the plan of 8 episodes are in `GUION.md`; episodes 1 and 2 are done (expanded: crystal gallery, the Juncal marsh, Odo's quest, shop/forge, equipment, inn with saved game). Repository: github.com/Bellit/snes-rpg-game (branch `main`).
 
 ## Workflow
 
@@ -16,7 +16,7 @@ An original action RPG for Super Nintendo (a real ROM, `juego.sfc`, 512 KB). The
    C:/msys64/usr/bin/bash.exe -lc "export OS=Windows_NT PVSNESLIB_HOME=/d/snesdev/pvsneslib; cd /d/snesdev/juego && make"
    ```
    (or `compilar_y_jugar.bat`, which does the same and opens Mesen). `OS=Windows_NT` is required from Bash: without it the linkfile gets `/d/...` paths and wlalink fails. It builds through the junction `D:\snesdev\juego` because the real path has spaces (`CURDIR := .` in the Makefile).
-3. Tests: `powershell -ExecutionPolicy Bypass -File pruebas/ejecutar_pruebas.ps1 [titulo|zonas|dialogo|combate|sonido|episodio1|episodio2|sprites]`. Everything has to pass before committing.
+3. Tests: `powershell -ExecutionPolicy Bypass -File pruebas/ejecutar_pruebas.ps1 [titulo|zonas|dialogo|combate|sonido|episodio1|episodio2|sprites|tienda]`. Everything has to pass before committing.
 4. Commit with a message in Spanish, ending in `Co-Authored-By`, and `git push`.
 
 Tools outside the repo: PVSnesLib 4.8 `D:\snesdev\pvsneslib`, Mesen 2 `D:\snesdev\mesen`, make in `C:\msys64`. Nothing is drawn by hand: graphics and audio come out of the generators; what's generated isn't uploaded (see `.gitignore`).
@@ -25,7 +25,8 @@ Tools outside the repo: PVSnesLib 4.8 `D:\snesdev\pvsneslib`, Mesen 2 `D:\snesde
 
 | File | What it holds |
 |---|---|
-| `src/main.c` | The whole game. Sections: constants and per-zone tables, sound, objects/collisions, dialogue box (BG3), zones, talking/objects, hero, hits, enemies, bosses (Guardian and Eel), drawing, title/title cards/end, game loop |
+| `src/main.c` | The whole game. Sections: constants and per-zone tables, sound, objects/collisions, dialogue box + menu text + HUD (BG3), equipment and saved game (SRAM), menus (equipment, shop/forge, inn), zones, talking/objects, hero, hits, enemies, bosses (Guardian and Eel) + projectiles, drawing, title/title cards/end, game loop |
+| `herramientas/arte_mejoras.js` | Buildings (house 80x80, inn 128x96, shop 96x80), Bram, Odo, mushroom, spore, bramble, crystal switch, barrier, coin, pouch |
 | `herramientas/generar_graficos.js` | Zone plans (32x28 letters), reachability checks, conversion of zones, sprites (common + per zone), font and dialogues, previews `graficos/vista_*.png` |
 | `herramientas/arte_bosque.js` | Base colors (`COLORES`), textures, `personaje()` renderer (parts with lighting), hero, beetle, icons |
 | `zona_exterior.js` / `zona_cueva.js` | Renderers: outdoors (forest, village, lake) and interiors (`dibujarCueva(plano, 'cueva' \| 'templo')`) |
@@ -38,8 +39,11 @@ Tools outside the repo: PVSnesLib 4.8 `D:\snesdev\pvsneslib`, Mesen 2 `D:\snesde
 
 ## Plan letters (32x28 blocks of 16 px)
 
-Outdoors: `.` grass, `*` flowers, `=` path, `w` water, `o` rock, `T` tree, `A` cliff, `c` cave mouth, `p` plaza, `v` fence, `H` house 3x3, `F` fountain 2x2, `+` covered, `d` jetty.
-Interiors: `#` wall, `:` floor, `k` crystal, `C` exit (light), `N` dark passage, `a` altar, `w` water, `b` bridge, `P` plate.
+Outdoors: `.` grass, `*` flowers, `=` path, `w` water, `o` rock, `T` tree, `A` cliff, `c` cave mouth, `p` plaza, `v` fence, `H` house 5x5, `I` inn 8x6, `S` shop 6x5, `F` fountain 2x2, `+` covered, `d` jetty/bridge.
+Interiors: `#` wall, `:` floor, `k` crystal, `C` exit (light), `N` dark passage (north), `W`/`E` dark side passage (west/east), `a` altar, `w` water, `b` bridge, `P` plate.
+A plan can also be written as 28 strings of 32 letters with `deTexto([...])` (the gallery is).
+
+Zones: 0 forest, 1 village, 2 cave, 3 sanctuary, 4 lake, 5 temple, 6 pond, 7 crystal gallery (ep 1, west of the cave), 8 Juncal marsh (ep 2, between village and lake).
 Walkable ones are in `PASABLE` (generator). Collisions come out of the plan (`zonaN.col`).
 
 ## SNES limits (don't go past them)
@@ -47,7 +51,11 @@ Walkable ones are in `PASABLE` (generator). Collisions come out of the plan (`zo
 - **BG tiles** per zone ≤ ~1000 (the generator checks it). **BG palettes**: up to 7 per zone, from palette 1 (colors 0-7 are the BG3 text). Each 8x8 tile uses a single palette of 15 colors; outdoor zones use the 5 base ones + extras (village: house and fountain; lake: jetty).
 - **VRAM**: map 0x0000, BG tiles 0x1000, font 0x5000, text map 0x5800, sprites 0x6000-0x7FFF.
 - **Sprites**: 512 tiles in total. Common 0-383 (hero, sword, effects, HUD; palettes 0 hero, 2 UI, 5 Pip) + per zone 384-511 = frames 24-31 (palettes 1, 3, 4), loaded in `cargarDatosZona`. Frame k starts at tile `(k/4)*64 + (k%4)*4`. The exact layout is commented at the top of the sprites section in the generator.
-- **OAM slots** (`SPR_*` in main.c): hearts 0-16, key 20, sword 24/32, hero 28, trail 36, enemies 40-52, villagers 56-64, objects 68-80, boss 84-96, shards/drops 100-120, dust 124-128, glints 132-136, HUD 140.
+- **OAM slots** (`SPR_*` in main.c): hearts 0-20 (6), key 24, bracelet 28, coin HUD 32, sword 36/44, hero 40, trail 48, enemies 52-64, villagers 68-80 (4), objects 84-104 (6), boss 108-120, shards/drops 124-144, dust 148-152, glints 156-160. The combat test reads the first enemy slot (52).
+- **Sprite palettes**: 0 hero (its tunic colors change with the armor), 2 UI, 5 Pip, 6 = hero's palette with the blade of the equipped sword (the sword is drawn with it); 1/3/4 per zone. The generator writes `src/equipo.h` (indices and colors).
+- **Common small tiles**: coin 364, pouch 366. Gallery: switch 448 (+2 lit), barrier frame 29, beetle 30. Marsh: frog 24, mushroom 26, Odo 28, bramble 456, spore 458/488.
+- **HUD**: hearts and coin icon are sprites; the coin digits are gold letters on BG3 row 1 (`hudMapa`, uploaded with `hudSubir`). Clear it with `hudBorrar` on title/end screens.
+- **SRAM**: 2 KB (`CARTRIDGETYPE 02`, `SRAMSIZE 01` in the Makefile). `guardarPartida`/`hayPartida`/`cargarPartida`: 20 bytes with "BR", version and checksum.
 - **Sound**: each song + effects ≤ ~58 KB of SPC (`smconv -V` shows it). Effects at 12 kHz (`spcEffect(3, …)`). Music voices 0-4, effects on voice 7.
 - **ROM**: 512 KB (`ROMBANKS := 16` in the Makefile). If it fills up, go up to 1 MB.
 
@@ -62,19 +70,25 @@ Walkable ones are in `PASABLE` (generator). Collisions come out of the plan (`zo
 
 **New enemy**: art in the generator (32x32 frames in the zone sheet), `TIPO_X`, behaviour in `moverEnemigo`, drawing in `dibujar()`, health in `reiniciarEnemigo`.
 
-**New object**: `OBJ_X`, visibility in `objetoActivo`, solidity in `objetoBloquea` (width 16 or 32), action in `usarObjeto`, drawing in `dibujarObjetos`. Story events: bits `EV_*` of `eventos` (u16; free from 0x0800).
+**New object**: `OBJ_X`, visibility in `objetoActivo`, width in `anchoObjeto` (16 or 32), action with A in `usarObjeto`, with the sword in `tocarObjeto`, drawing in `dibujarObjetos`. 6 objects per zone (tables `objZona*`, index `zona*6+n`); `objFlag[n]` is per-visit state (switch lit, bramble cut). Story events: bits `EV_*` of `eventos` (u16): only 0x8000 is free; for more, add a second variable (and save it).
+
+**Economy and equipment**: drops in `moverEnemigo` (EN_PUF → `enemPremio`), `recogerPremio`; material of each enemy type in `materialDe`, contact damage in `danioDe`. Shop items in `textoTienda/precioTienda/recetaTienda` (coins + 4 materials). Weapons/armors: bits in `armas`/`armaduras`, equipped `arma`/`armadura`; after changing them call `prepararEquipo()`. Sword damage = `arma+1` (spin +2); armor: -1 to hits of 2+, the shell armor +1 heart (`vidaTotal()`).
+
+**Menus** (inside the text box, the game stops): `abrirMenu(MENU_*)`, `dibujarMenu`, `actualizarMenu`. Text with `escribirCaja`/`escribirNumero` (font of the dialogues; `letraTile` comes from `dialogos.h`). From a dialogue: actions `ACC_TIENDA`, `ACC_HOSTAL`.
 
 **New boss**: `jefeTipo` + states (see the Guardian and `actualizarAnguila`), `prepararZona` sets it up if its `EV_JEFEn` isn't there, `golpearJefe` decides when it's vulnerable, `dibujarJefe` draws it, the music is loaded in `cambiarZona` (with the screen black).
 
 **New song or effect**: in `generar_audio.js` (`cancion({...})` or `EFECTOS`), add the `.it` to the output list and to `AUDIOFILES` in the Makefile. The soundbank banks are registered on their own.
 
-**New episode**: raise `ULTIMO_EPISODIO`, branch in `empezarEpisodio` (start point, intro), dialogues by episode in `hablarConAldeano`, title card in `tarjetaEpisodio`, episode select in `pantallaTitulo`, `EV_EPISODIOn` to start directly, and a `pruebas/episodioN.lua` test that plays it through.
+**New episode**: raise `ULTIMO_EPISODIO`, branch in `fijarInicio` and `empezarEpisodio` (also what you carry when starting directly: `EV_EPISODIOn`, coins, life) (start point, intro), dialogues by episode in `hablarConAldeano`, title card in `tarjetaEpisodio`, episode select in `pantallaTitulo`, `EV_EPISODIOn` to start directly, and a `pruebas/episodioN.lua` test that plays it through.
 
 ## Known pitfalls
 
 - Don't use `oamSetEx` on sprites with X < 0: it clears the 9th bit and they show up on the right edge. Use `ponerSprite` / `ponerSpritePantalla` (`bitsAltos`).
 - `spcLoad` pauses the game ~1 s: load music only with the screen black (`cambiarZona`, title).
+- **CGRAM only accepts writes in VBlank** (or with the screen off), and VBlank is short: C loops there arrive too late and the colors are silently lost. Compute palettes outside (`prepararEquipo`) and only DMA at the very top of the loop (`subirEquipo`, before anything else).
 - In the generators, coordinates have to be integers (`pon` already rounds); a fractional y shifts the pixel half a screen.
-- `pruebas`: the addresses come from `juego.sym` (`DIR.var`); `USAR_PRELUDIO()` presses Start and closes the intro. Teleport the hero only on the first frame of each phase. Wait ~150 frames after a zone change (fade) and ~200 on the title before pressing. Keep the hero safe by writing `invulnerable = 59`. Look at the screen with `emu.getScreenBuffer()`, not just RAM. Return the results as the exit code (`emu.stop`); Lua io isn't allowed.
-- If a dialogue doesn't compile: the font only has the characters in `fuente.js` (accented capitals have no accent on screen; `«»` → `"`).
+- `pruebas`: the addresses come from `juego.sym` (`DIR.var`); `USAR_PRELUDIO()` presses Start and closes the intro. Teleport the hero only on the first frame of each phase. Wait ~150 frames after a zone change (fade) and ~200 on the title before pressing. Keep the hero safe by writing `invulnerable = 59`. Look at the screen with `emu.getScreenBuffer()`, not just RAM. Return the results as the exit code (`emu.stop`); Lua io isn't allowed. `emu.reset()` works (SRAM survives: used to test CONTINUAR). CGRAM can be read with `emu.memType.snesCgRam`, SRAM with `snesSaveRam`.
+- If a dialogue doesn't compile: the font only has the characters in `fuente.js` (accented capitals have no accent on screen; `«»` → `"`). Menu lines: at most 27 letters from column 3.
+- Inside `node -e`, paths like `/tmp/x` aren't translated: use `$(cygpath -m /tmp/x)`. There's no Python.
 - Commands with `$@`/`$$` inside a heredoc can trip Claude Code's safety check: use the editing tools or a script file.

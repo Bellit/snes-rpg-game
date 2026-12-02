@@ -4,7 +4,7 @@
 //
 // Plan letters: '.' grass, '*' flowers, '=' path, 'w' water, 'o' rock,
 //                'T' tree, 'A' cliff, 'c' cave mouth, 'p' plaza (cobbles),
-//                'v' fence, 'H' house (3x3), 'F' fountain (2x2), '+' covered by an object,
+//                'v' fence, 'H' house (5x5), 'I' inn (8x6), 'S' shop (6x5), 'F' fountain (2x2), '+' covered by an object,
 //                'd' wooden jetty over the water
 
 const A = require('./arte_bosque');
@@ -12,16 +12,17 @@ const OBJ = require('./objetos_aldea');
 
 const P = 32; // texture period
 const ANCHO = 512, ALTO = 512, ALTO_ZONA = 448;
-const TAMANO_OBJETO = { H: 3, F: 2 };
+const MEJ = require('./arte_mejoras');
+const TAMANO_OBJETO = { H: [5, 5], I: [8, 6], S: [6, 5], F: [2, 2] }; // width, height in blocks
 
 function dibujarExterior(plano) {
   const escena = A.lienzo(ANCHO, ALTO);
   // what's underneath each block covered by an object ('+')
   const debajo = plano.map((fila) => fila.slice());
   for (let by = 0; by < 28; by++) for (let bx = 0; bx < 32; bx++) {
-    const ch = plano[by][bx], n = TAMANO_OBJETO[ch];
-    if (!n) continue;
-    for (let y = by; y < by + n; y++) for (let x = bx; x < bx + n; x++) debajo[y][x] = ch === 'F' ? 'p' : '.';
+    const ch = plano[by][bx], t = TAMANO_OBJETO[ch];
+    if (!t) continue;
+    for (let y = by; y < by + t[1]; y++) for (let x = bx; x < bx + t[0]; x++) debajo[y][x] = ch === 'F' ? 'p' : '.';
   }
   const bloque = (x, y) => {
     const bx = Math.floor(x / 16), by = Math.floor(y / 16);
@@ -142,7 +143,9 @@ function dibujarExterior(plano) {
   for (let by = 0; by < 28; by++) for (let bx = 0; bx < 32; bx++) {
     const ch = plano[by][bx];
     if (ch === 'v') OBJ.estamparConSombra(escena, OBJ.valla(), bx * 16, by * 16, 2, 2);
-    if (ch === 'H') OBJ.estamparConSombra(escena, OBJ.casa(), bx * 16, by * 16, 5, 3);
+    if (ch === 'H') OBJ.estamparConSombra(escena, MEJ.casa(), bx * 16, by * 16, 6, 4);
+    if (ch === 'I') OBJ.estamparConSombra(escena, MEJ.hostal(), bx * 16, by * 16, 6, 4);
+    if (ch === 'S') OBJ.estamparConSombra(escena, MEJ.tienda(), bx * 16, by * 16, 6, 4);
     if (ch === 'F') OBJ.estamparConSombra(escena, OBJ.fuente(), bx * 16, by * 16, 3, 3);
   }
 

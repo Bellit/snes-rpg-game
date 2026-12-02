@@ -24,7 +24,7 @@ emu.addEventCallback(function()
     modo = "up"
     if emu.read(DIR.zona, W) == 1 then bit(0, true); fase = 2; t = frame end
   elseif fase == 2 and frame == t + 150 then
-    emu.writeWord(DIR.heroeX, 208, W); emu.writeWord(DIR.heroeY, 176, W); emu.write(DIR.direccion, 2, W); emu.write(DIR.volteado, 1, W)
+    emu.writeWord(DIR.heroeX, 224, W); emu.writeWord(DIR.heroeY, 200, W); emu.write(DIR.direccion, 2, W); emu.write(DIR.volteado, 1, W)
     fase = 3; t = frame
   elseif fase == 3 and frame == t + 10 then
     bit(7, contar(table.unpack(BARBA)) > 20)

@@ -12,13 +12,16 @@ La historia y el plan por episodios están en [GUION.md](GUION.md).
 
 - Pantalla de título con ilustración, logotipo y música.
 - Introducción: Aren despierta sin memoria en el bosque de musgo.
-- La aldea de Brezal con Tobías, Marta y Pip. Los diálogos cambian según lo que hayas hecho.
-- La **cueva de cristal** como mazmorra: cofres con una llave y un contenedor de corazón, una puerta cerrada, murciélagos de cristal y escarabajos.
+- La aldea de Brezal, con casas a la escala de los personajes, Tobías, Pip, el **hostal de Marta** y la **herrería de Bram**. Los diálogos cambian según lo que hayas hecho.
+- La **cueva de cristal** como mazmorra: una puerta cerrada, un contenedor de corazón, murciélagos de cristal y escarabajos.
+- La **galería de cristal**, un laberinto donde está la llave, tras una barrera que solo se abre si los **tres cristales interruptores** brillan a la vez (se encienden con la espada y se apagan con el tiempo).
 - El **santuario de la Luz de Ámbar**, con su jefe: el **Guardián de Cuarzo** (64×64). Lanza esquirlas y solo es vulnerable cuando abre el pecho.
 - Rescate de Pip, la Luz de Ámbar y la pantalla de fin de episodio.
 
 **Episodio 2, «El lago de los susurros»:**
 
+- **El Juncal**, un pantano entre Brezal y el lago: un río con un solo puente, muros de árboles, **zarzas** que se cortan con la espada y **hongos** que escupen esporas.
+- **Odo, el pescador**, y su misión secundaria: espantar a seis ranas a cambio de un contenedor de corazón y 30 monedas.
 - El **Lago Sereno**, con su embarcadero. Bruno, el barquero, te lleva a la isla.
 - El **templo hundido**: brazalete de raíz, un **bloque que se empuja** hasta una placa para abrir la reja del puente, y canales de agua.
 - **Nyra**, la Dama del Ocaso, aparece por primera vez. Sus **lechuzas de sombra** te atacan en picado.
@@ -29,8 +32,10 @@ La historia y el plan por episodios están en [GUION.md](GUION.md).
 **En general:**
 
 - El héroe anda, **corre** (doble toque) y ataca: ataque normal en tres fases y **ataque giratorio cargado**.
-- Los enemigos a veces sueltan corazones. La vida máxima sube con los contenedores.
-- **Música** (7 temas) y **15 efectos de sonido** en el chip SPC700.
+- Los enemigos sueltan **corazones, monedas y materiales** (caparazón, cristal, piel y espora). La vida máxima sube con los contenedores.
+- **Equipo:** tres espadas y tres armaduras. Se compran o se **forjan con materiales** en la herrería de Bram, y se cambian con **Start**. La espada cambia de color y la armadura, el de la túnica.
+- **Guardar partida** en el hostal de Marta (memoria con pila del cartucho). En el título aparece **CONTINUAR**.
+- **Música** (7 temas) y **16 efectos de sonido** en el chip SPC700.
 
 ## Controles
 
@@ -38,9 +43,11 @@ La historia y el plan por episodios están en [GUION.md](GUION.md).
 |---|---|
 | Cruceta | Andar (doble toque y mantener: correr) |
 | B | Espada (mantener y soltar: ataque giratorio) |
-| A | Hablar, abrir cofres y puertas, coger objetos, pasar el texto |
+| A | Hablar, abrir cofres y puertas, coger objetos, pasar el texto, comprar |
+| Start | Menú de equipo (la cruceta cambia arma y armadura) |
+| B en un menú | Salir |
 | Cruceta contra un bloque | Empujarlo (con el brazalete de raíz) |
-| Izquierda / derecha en el título | Elegir episodio |
+| Izquierda / derecha en el título | Elegir episodio o CONTINUAR la partida guardada |
 | Start | Empezar en el título |
 
 ## Cómo compilar
@@ -75,4 +82,4 @@ Los gráficos y el audio no se dibujan a mano: se generan con código, así que 
 powershell -ExecutionPolicy Bypass -File pruebas\ejecutar_pruebas.ps1
 ```
 
-Ejecuta la ROM en Mesen sin ventana y comprueba el título, las zonas, los diálogos, el combate, el sonido, los sprites y **los episodios 1 y 2 completos**, de principio a fin. Las direcciones de memoria se leen solas de `juego.sym`. Para lanzar una sola prueba: `ejecutar_pruebas.ps1 episodio1`.
+Ejecuta la ROM en Mesen sin ventana y comprueba el título, las zonas, los diálogos, el combate, el sonido, los sprites, la tienda, el equipo y el hostal (con CONTINUAR) y **los episodios 1 y 2 completos**, de principio a fin. Las direcciones de memoria se leen solas de `juego.sym`. Para lanzar una sola prueba: `ejecutar_pruebas.ps1 episodio1`.

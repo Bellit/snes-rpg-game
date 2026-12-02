@@ -1,7 +1,7 @@
 -- Combat and movement: screen edges, running, normal attack, charged attack.
 USAR_PRELUDIO()
 local W, O = emu.memType.snesWorkRam, emu.memType.snesSpriteRam
-local SPR_ENEMIGO = 40 -- OAM slot of the first enemy (see SPR_ENEMIGO in main.c)
+local SPR_ENEMIGO = 52 -- OAM slot of the first enemy (see SPR_ENEMIGO in main.c)
 local frame, res, fase, t = 0, 0, 0, 0
 local entrada, xIni, angulos, maxCarga, maxTajo, giroVisto = nil, 0, {}, 0, 0, false
 local function bit(n, c) if c then res = res | (1 << n) end end

@@ -47,22 +47,30 @@ varios(bosque, [[3, 3], [7, 2], [11, 4], [19, 3], [20, 11], [24, 13], [28, 16], 
 varios(bosque, [[12, 11], [22, 17], [6, 21]], 'o');
 varios(bosque, [[4, 6], [18, 12], [25, 20], [10, 25], [2, 15], [29, 22], [13, 2]], '*');
 
-// ZONE 1: village. Path south back to the forest.
+// ZONE 1: village. Path south back to the forest, west to the Juncal marsh.
+// Buildings at the scale of the characters: houses 5x5, the inn 8x6 (Marta) and Bram's forge 6x5.
 const aldea = plano('.');
 marco(aldea, 'T');
-rect(aldea, 15, 8, 16, 27, '=');
-rect(aldea, 10, 9, 21, 16, 'p');
+rect(aldea, 3, 7, 28, 8, '='); // northern street
+rect(aldea, 15, 7, 16, 27, '='); // main street, to the forest
+rect(aldea, 10, 10, 21, 16, 'p');
 objeto(aldea, 15, 12, 2, 2, 'F');
-rect(aldea, 5, 6, 26, 7, '=');
-for (const x of [4, 10, 19, 25]) objeto(aldea, x, 3, 3, 3, 'H');
-rect(aldea, 4, 22, 27, 23, '=');
-rect(aldea, 0, 22, 3, 23, '='); // to the west: path to Lake Serene (episode 2)
-rect(aldea, 15, 22, 16, 27, '=');
-for (const x of [4, 24]) objeto(aldea, x, 19, 3, 3, 'H');
-rect(aldea, 2, 12, 7, 12, 'v');
-rect(aldea, 24, 12, 29, 12, 'v');
-varios(aldea, [[3, 15], [8, 25], [27, 15], [22, 25], [12, 25], [2, 9], [29, 9]], 'T');
-varios(aldea, [[8, 14], [23, 10], [12, 19], [19, 19], [27, 9], [6, 25], [25, 25]], '*');
+objeto(aldea, 12, 1, 8, 6, 'I'); // inn
+objeto(aldea, 2, 2, 5, 5, 'H');
+objeto(aldea, 25, 2, 5, 5, 'H');
+objeto(aldea, 2, 10, 6, 5, 'S'); // blacksmith's shop
+rect(aldea, 8, 13, 9, 14, '='); // from the shop to the plaza
+objeto(aldea, 25, 10, 5, 5, 'H');
+rect(aldea, 22, 13, 24, 14, '=');
+objeto(aldea, 3, 18, 5, 5, 'H');
+objeto(aldea, 24, 18, 5, 5, 'H');
+rect(aldea, 0, 24, 28, 25, '='); // southern street; to the west, the marsh (episode 2)
+rect(aldea, 5, 23, 6, 23, '=');
+rect(aldea, 26, 23, 27, 23, '=');
+rect(aldea, 9, 17, 10, 17, 'v');
+rect(aldea, 21, 17, 22, 17, 'v');
+varios(aldea, [[9, 3], [22, 3], [10, 20], [21, 21], [12, 26], [20, 26], [29, 16], [1, 16], [8, 26]], 'T');
+varios(aldea, [[11, 18], [19, 19], [23, 9], [8, 9], [13, 21], [28, 22], [2, 22], [18, 22]], '*');
 
 // ZONE 2: cave. Exit to the south (back to the forest).
 const cueva = plano('#');
@@ -78,6 +86,80 @@ varios(cueva, [[6, 4], [25, 4], [4, 13], [27, 19], [20, 5], [8, 23], [23, 13]], 
 rect(cueva, 14, 12, 14, 13, '#'); // the corridor narrows where the locked door is
 rect(cueva, 17, 12, 17, 13, '#');
 rect(cueva, 15, 1, 16, 2, 'N'); // dark passage to the sanctuary
+rect(cueva, 0, 17, 2, 18, ':'); // to the west: the crystal gallery (where the key is)
+rect(cueva, 0, 17, 0, 18, 'W');
+
+// Plan written as text (one row per string)
+function deTexto(filas) {
+  if (filas.length !== ALTO) throw new Error(`el plano tiene ${filas.length} filas`);
+  return filas.map((f, y) => { if (f.length !== ANCHO) throw new Error(`fila ${y} mide ${f.length}`); return f.split(''); });
+}
+
+// ZONE 7: crystal gallery (cave style). A maze; the key chest is in the northern room,
+// behind a crystal barrier that only opens when the three switches (NW, NE and SW rooms)
+// are lit at the same time. Exit to the east, back to the cave.
+const galeria = deTexto([
+  '################################',
+  '################################',
+  '##::::::####::::::::####::::::##',
+  '##::::::####::::::::####::::::##',
+  '##::::::####::::::::####::::::##',
+  '##::::::####::::::::####::::::##',
+  '##::::::########::########::::##',
+  '####::##########::##########::##',
+  '####::##########::##########::##',
+  '####::::::::::::::::::::####::##',
+  '####::::::::::::::::::::####::##',
+  '########::########::####::::::##',
+  '########::########::####::::::##',
+  '##::::::::####::::::::::::######',
+  '##::::::::####::::::::::::######',
+  '##::######::::::####::######::##',
+  '##::######::::::####::######::##',
+  '##::::::######::####::::::::::EE',
+  '##::::::######::####::::::::::EE',
+  '######::::::::::######::########',
+  '######::::::::::######::########',
+  '##::::::####::::::::::::::::::##',
+  '##::::::####::::::::::::::::::##',
+  '##::########::######::######::##',
+  '##::::::::::::######::::::::::##',
+  '##::::::::::::######::::::::::##',
+  '################################',
+  '################################',
+]);
+varios(galeria, [[7, 2], [24, 5], [12, 22], [29, 21], [2, 13], [21, 9]], 'k');
+
+// ZONE 8: the Juncal marsh, between the village (east) and Lake Serene (west).
+// A river splits it in two and there is only one bridge; tree walls make the path zigzag and
+// brambles (cut with the sword) close the narrow gaps. Odo the fisherman lives by the pond.
+const juncal = plano('.');
+marco(juncal, 'T');
+rect(juncal, 14, 1, 16, 26, 'w'); // river
+rect(juncal, 14, 9, 16, 10, 'd'); // the only bridge
+rect(juncal, 18, 21, 30, 22, 'T'); // east half: walls with alternating gaps
+rect(juncal, 17, 16, 28, 17, 'T');
+rect(juncal, 18, 12, 30, 13, 'T');
+rect(juncal, 1, 13, 11, 14, 'T'); // west half
+rect(juncal, 2, 18, 13, 19, 'T');
+rect(juncal, 3, 3, 8, 6, 'w'); // Odo's pond
+varios(juncal, [[3, 3], [8, 3], [3, 6], [8, 6]], '.');
+rect(juncal, 24, 24, 31, 25, '='); // paths (decoration)
+rect(juncal, 17, 23, 23, 24, '=');
+rect(juncal, 17, 18, 17, 22, '=');
+rect(juncal, 17, 18, 30, 19, '=');
+rect(juncal, 29, 14, 30, 17, '=');
+rect(juncal, 17, 14, 28, 15, '=');
+rect(juncal, 17, 8, 17, 13, '=');
+rect(juncal, 17, 9, 20, 10, '=');
+rect(juncal, 10, 9, 13, 10, '=');
+rect(juncal, 12, 11, 13, 17, '=');
+rect(juncal, 1, 16, 11, 17, '=');
+rect(juncal, 1, 18, 1, 21, '=');
+rect(juncal, 0, 22, 6, 23, '=');
+varios(juncal, [[22, 3], [27, 5], [20, 7], [26, 9], [29, 2], [5, 9], [9, 11], [2, 10], [11, 2], [8, 22], [11, 25], [5, 25], [20, 26], [27, 27]], 'T');
+varios(juncal, [[24, 4], [3, 21], [12, 23], [25, 11], [19, 20], [9, 16]], 'o');
+varios(juncal, [[19, 3], [28, 7], [6, 10], [10, 21], [3, 25], [22, 19], [26, 26]], '*');
 
 // ZONE 4: shore of Lake Serene. Path east back to the village; Bruno's jetty.
 const lago = plano('.');
@@ -128,7 +210,7 @@ rect(santuario, 14, 5, 17, 6, 'a');
 varios(santuario, [[8, 8], [23, 8], [8, 20], [23, 20]], 'k');
 
 // Blocks you can walk on (the rest are solid)
-const PASABLE = new Set(['.', '*', '=', 'c', 'p', ':', 'C', 'N', 'd', 'b', 'P']);
+const PASABLE = new Set(['.', '*', '=', 'c', 'p', ':', 'C', 'N', 'd', 'b', 'P', 'W', 'E']);
 
 function colisiones(z) {
   const solidos = [];
@@ -166,12 +248,23 @@ function comprobarAlcance(nombre, z, inicio, objetivos, cerrados = []) {
   for (const [x, y, que] of objetivos) if (!visto.has(x + ',' + y)) throw new Error(`${nombre}: no se puede llegar andando a ${que} (bloque ${x}, ${y})`);
 }
 const PUERTA_CUEVA = [[15, 12], [16, 12]];
-comprobarAlcance('cueva', cueva, [15, 25], [[5, 15, 'el cofre de la llave'], [26, 15, 'el cofre del corazón'], [15, 13, 'la puerta']], PUERTA_CUEVA);
+comprobarAlcance('cueva', cueva, [15, 25], [[0, 17, 'el paso a la galería'], [26, 15, 'el cofre del corazón'], [15, 13, 'la puerta']], PUERTA_CUEVA);
 comprobarAlcance('cueva', cueva, [15, 25], [[15, 1, 'el pasillo del santuario']]);
 comprobarAlcance('santuario', santuario, [15, 25], [[15, 7, 'el altar'], [15, 27, 'la salida']]);
 comprobarAlcance('bosque', bosque, [15, 21], [[15, 0, 'el camino a la aldea'], [26, 6, 'la boca de la cueva']]);
-comprobarAlcance('aldea', aldea, [15, 25], [[0, 22, 'el camino al lago']]);
-comprobarAlcance('lago', lago, [29, 22], [[12, 9, 'el barquero'], [31, 23, 'la salida a la aldea']]);
+comprobarAlcance('aldea', aldea, [15, 25], [[0, 24, 'el camino al Juncal'], [13, 7, 'Marta en el hostal'], [8, 15, 'Bram en la herrería'], [12, 12, 'Tobías en la plaza'], [9, 23, 'Pip']]);
+const BARRERA = [[16, 7], [17, 7]];
+comprobarAlcance('galeria', galeria, [30, 17], [[4, 3, 'el cristal noroeste'], [27, 3, 'el cristal noreste'], [3, 24, 'el cristal suroeste'], [16, 8, 'la barrera'], [27, 24, 'el cofre de monedas']], BARRERA);
+comprobarAlcance('galeria', galeria, [30, 17], [[15, 3, 'el cofre de la llave']]);
+const ZARZAS = [[17, 21], [17, 12], [1, 18]];
+comprobarAlcance('juncal', juncal, [30, 24], [[17, 23, 'la primera zarza']], ZARZAS);
+comprobarAlcance('juncal', juncal, [30, 24], [[11, 7, 'Odo'], [0, 22, 'la salida al lago'], [23, 14, 'el hongo del este'], [6, 16, 'el hongo del oeste']]);
+for (const [x, y] of ZARZAS) { // each bramble really closes the way
+  let cerrado = true;
+  try { comprobarAlcance('juncal', juncal, [30, 24], [[0, 22, '']], [[x, y]]); cerrado = false; } catch (e) { /* ok */ }
+  if (!cerrado) throw new Error(`juncal: la zarza ${x},${y} no cierra el paso`);
+}
+comprobarAlcance('lago', lago, [29, 22], [[12, 9, 'el barquero'], [31, 23, 'la salida al Juncal']]);
 const REJA_TEMPLO = [[15, 10], [16, 10]];
 comprobarAlcance('templo', templo, [15, 25], [[28, 14, 'el cofre del brazalete'], [1, 17, 'el lado del bloque'], [3, 16, 'encima del bloque'], [3, 21, 'la placa'], [15, 12, 'la reja']], REJA_TEMPLO);
 comprobarAlcance('templo', templo, [15, 25], [[15, 3, 'la sala norte'], [15, 1, 'el pasillo al estanque']]);
@@ -193,6 +286,10 @@ const lienzoLago = dibujarExterior(lago);
 const rLago = escribirZona('zona4', lago, SNES.convertirFondo(lienzoLago, ARTE.COLORES, [...PALETAS_BASE, PALETA_MUELLE], 'G0', 1));
 const temploDibujado = dibujarCueva(templo, 'templo');
 const rTemplo = escribirZona('zona5', templo, SNES.convertirFondo(temploDibujado.escena, ARTE.COLORES, temploDibujado.paletas, 'K', 1));
+const galeriaDibujada = dibujarCueva(galeria);
+const rGaleria = escribirZona('zona7', galeria, SNES.convertirFondo(galeriaDibujada.escena, ARTE.COLORES, galeriaDibujada.paletas, 'K', 1));
+const lienzoJuncal = dibujarExterior(juncal);
+const rJuncal = escribirZona('zona8', juncal, SNES.convertirFondo(lienzoJuncal, ARTE.COLORES, PALETAS_BASE, 'G0', 1));
 const estanqueDibujado = dibujarCueva(estanque, 'templo');
 const rEstanque = escribirZona('zona6', estanque, SNES.convertirFondo(estanqueDibujado.escena, ARTE.COLORES, estanqueDibujado.paletas, 'K', 1));
 // title screen: one static illustration (256x224) on BG1
@@ -202,7 +299,7 @@ guardar('titulo.pic', rTitulo.pic);
 guardar('titulo.map', rTitulo.map);
 guardar('titulo.pal', rTitulo.pal);
 console.log(`  titulo: ${rTitulo.numTiles} tiles, ${rTitulo.pal.length / 32} paletas`);
-for (const [nombre, r] of [['bosque', rBosque], ['aldea', rAldea], ['cueva', rCueva], ['santuario', rSantuario], ['lago', rLago], ['templo', rTemplo], ['estanque', rEstanque], ['titulo', rTitulo]]) {
+for (const [nombre, r] of [['bosque', rBosque], ['aldea', rAldea], ['cueva', rCueva], ['santuario', rSantuario], ['lago', rLago], ['templo', rTemplo], ['estanque', rEstanque], ['galeria', rGaleria], ['juncal', rJuncal], ['titulo', rTitulo]]) {
   if (r.numTiles > 1000) throw new Error(`La zona ${nombre} no cabe en la memoria de vídeo (${r.numTiles} tiles)`);
 }
 
@@ -251,6 +348,8 @@ pegar(ARTE.polvo(true), 96, 128); pegar(ARTE.polvo(false), 112, 128); pegar(ARTE
 pegar(E1.llaveIcono(), 80, 160); pegar(E1.corazonPequeno(), 64, 176); pegar(E1.cristalAmbar(), 80, 176);
 const E2 = require('./arte_episodio2');
 pegar(E2.cristalRocio(), 96, 160); pegar(E2.brazalete(), 112, 160); // 23 small: Dew Light 332, bracelet 334
+const MEJ = require('./arte_mejoras');
+pegar(MEJ.moneda(), 96, 176); pegar(MEJ.saquito(), 112, 176); // coin 364, material pouch 366
 
 const lienzoPip = ARTE.lienzo(64, 32);
 pegarEn(lienzoPip)(ALDEANOS.pip(0), 0, 0);
@@ -271,6 +370,22 @@ const rComun = SNES.convertirSprites(hoja, ARTE.COLORES, paletasComunes, [
 if (rComun.numTiles !== 384) throw new Error(`La hoja común debe tener 384 tiles (tiene ${rComun.numTiles})`);
 guardar('sprites_comun.pic', rComun.pic);
 guardar('sprites_comun.pal', rComun.pal);
+// Equipment: the sword is drawn with palette 6 (copy of the hero's with the blade recolored)
+// and the armor changes the tunic colors of palette 0. Indices and colors for main.c:
+const hex555 = (c) => '0x' + SNES.bgr555(c).toString(16).padStart(4, '0');
+const idx = (c) => { const i = palHeroe.indexOf(c); if (i < 0) throw new Error('el héroe no usa ' + c); return i + 1; };
+const HOJAS = [['W', 'C2', 'C1', 'C0'].map((c) => ARTE.COLORES[c]), ['#f0f4f8', '#b8c4d0', '#7888a0', '#3e4a5e'], ['#fff0ff', '#e8b0f8', '#b070e0', '#6a3a98']];
+const TELAS = [['C2', 'C1', 'C0'].map((c) => ARTE.COLORES[c]), ['#d09868', '#985e38', '#5a361e'], ['#90d8b0', '#40957a', '#1c5048']];
+const equipoH = [
+  '// GENERADO por herramientas/generar_graficos.js: no editar a mano.',
+  '// Colors of the equipment (see aplicarEquipo in main.c)',
+  `const u8 idxHoja[4] = {${['W', 'C2', 'C1', 'C0'].map(idx).join(', ')}};`,
+  `const u16 colorHoja[12] = {${HOJAS.flat().map(hex555).join(', ')}};`,
+  `const u8 idxTela[3] = {${['C2', 'C1', 'C0'].map(idx).join(', ')}};`,
+  `const u16 colorTela[9] = {${TELAS.flat().map(hex555).join(', ')}};`,
+  '',
+].join('\n');
+fs.writeFileSync(path.join(RAIZ, 'src', 'equipo.h'), equipoH);
 console.log(`  sprites comunes: ${rComun.numTiles} tiles, paletas héroe ${palHeroe.length} / UI ${ARTE.UI_PAL.length} / Pip ${palPip.length} colores`);
 
 // ---- per-zone sheets (128x64): frames 24-31 -> cells 0-7 of the sheet
@@ -293,7 +408,8 @@ const R = (k, paleta, ancho = 32, alto = 32) => { const [x, y] = celda(k - 24); 
 hojaZona('zona0', (c) => { c(24, ARTE.escarabajo(0), 6); c(25, ARTE.escarabajo(1), 6); }, [R(24, 1, 64)]);
 hojaZona('zona1', (c) => {
   c(24, ALDEANOS.anciano(0)); c(25, ALDEANOS.anciano(1)); c(26, ALDEANOS.marta(0)); c(27, ALDEANOS.marta(1)); c(28, ALDEANOS.pip(0)); c(29, ALDEANOS.pip(1));
-}, [R(24, 3, 64), R(26, 4, 64), R(28, 5, 64)]);
+  c(30, MEJ.bram(0)); c(31, MEJ.bram(1));
+}, [R(24, 3, 64), R(26, 4, 64), R(28, 5, 64), R(30, 3, 64)]);
 hojaZona('zona2', (c) => {
   c(24, E1.murcielago(0)); c(25, E1.murcielago(1)); c(26, E1.cofre(false)); c(27, E1.cofre(true)); c(28, E1.puerta());
   c(30, ARTE.escarabajo(0), 6); c(31, ARTE.escarabajo(1), 6);
@@ -314,6 +430,17 @@ hojaZona('zona4', (c) => { c(24, E2.rana(0)); c(25, E2.rana(1)); c(26, E2.barque
 hojaZona('zona5', (c) => {
   c(24, E2.lechuza(0)); c(25, E2.lechuza(1)); c(26, E1.cofre(false)); c(27, E1.cofre(true)); c(28, E2.reja()); c(29, E2.bloque()); c(30, E2.nyra(0)); c(31, E2.nyra(1));
 }, [R(24, 1, 64), R(26, 3, 64), R(28, 3, 64), R(30, 4, 64)]);
+//   gallery:  24-25 bat (1), 26-27 chest (3), 28 small: switch off 448, on 450 (1), 29 barrier (1), 30-31 beetle (4)
+//   marsh:    24-25 frog (1), 26-27 mushroom (4), 28-29 Odo (3), 30 small: bramble 456 (1), spore 458 488 (4)
+hojaZona('zona7', (c, p) => {
+  c(24, E1.murcielago(0)); c(25, E1.murcielago(1)); c(26, E1.cofre(false)); c(27, E1.cofre(true));
+  p(MEJ.interruptor(false), 0, 32); p(MEJ.interruptor(true), 16, 32); c(29, MEJ.barrera());
+  c(30, ARTE.escarabajo(0), 6); c(31, ARTE.escarabajo(1), 6);
+}, [R(24, 1, 64), R(26, 3, 64), R(28, 1, 64), R(30, 4, 64)]);
+hojaZona('zona8', (c, p) => {
+  c(24, E2.rana(0)); c(25, E2.rana(1)); c(26, MEJ.hongo(0)); c(27, MEJ.hongo(1)); c(28, MEJ.odo(0)); c(29, MEJ.odo(1));
+  p(MEJ.zarza(), 64, 32); p(MEJ.espora(0), 80, 32); p(MEJ.espora(1), 64, 48);
+}, [R(24, 1, 64), R(26, 4, 64), R(28, 3, 64), { x: 64, y: 32, ancho: 16, alto: 16, paleta: 1 }, { x: 80, y: 32, ancho: 16, alto: 16, paleta: 4 }, { x: 64, y: 48, ancho: 16, alto: 16, paleta: 4 }]);
 hojaZona('zona6', (c, p) => {
   c(24, E2.anguilaCabeza(false)); c(25, E2.anguilaCabeza(true)); c(28, E2.anguilaCuello());
   p(E2.gota(0), 64, 0); p(E2.gota(1), 80, 0); p(E2.onda(0), 64, 16); p(E2.onda(1), 80, 16);
@@ -344,6 +471,10 @@ let cabeceraC = '// GENERADO por herramientas/generar_graficos.js a partir de te
 dialogos.forEach((d, i) => { cabeceraC += `#define DIALOGO_${d.nombre} ${i}\n`; });
 cabeceraC += '\n// Text layer tiles (see herramientas/fuente.js)\n';
 for (const [k, v] of Object.entries(fuente.indiceMarco)) cabeceraC += `#define TXT_${k.toUpperCase()} ${v}\n`;
+{ const t = []; for (let c = 32; c < 128; c++) { const ch = String.fromCharCode(c); t.push(fuente.indiceLetra[ch] || fuente.indiceLetra[' ']); } cabeceraC += `
+// Font tile of each ASCII character (32..127), for the menus
+const u8 letraTile[96] = {${t.join(', ')}};
+`; }
 cabeceraC += `
 // Uppercase letters with no background: tile = TXT_TRANSPARENTES + (letter - 'A')
 #define TXT_TRANSPARENTES ${fuente.baseTransparentes}
@@ -359,6 +490,8 @@ SNES.guardarPNG(path.join(SALIDA, 'vista_zona3.png'), santuarioDibujado.escena, 
 SNES.guardarPNG(path.join(SALIDA, 'vista_zona4.png'), lienzoLago, ARTE.COLORES, 0, 0, 512, 448, 1);
 SNES.guardarPNG(path.join(SALIDA, 'vista_zona5.png'), temploDibujado.escena, ARTE.COLORES, 0, 0, 512, 448, 1);
 SNES.guardarPNG(path.join(SALIDA, 'vista_zona6.png'), estanqueDibujado.escena, ARTE.COLORES, 0, 0, 512, 448, 1);
+SNES.guardarPNG(path.join(SALIDA, 'vista_zona7.png'), galeriaDibujada.escena, ARTE.COLORES, 0, 0, 512, 448, 1);
+SNES.guardarPNG(path.join(SALIDA, 'vista_zona8.png'), lienzoJuncal, ARTE.COLORES, 0, 0, 512, 448, 1);
 SNES.guardarPNG(path.join(SALIDA, 'vista_titulo.png'), titulo.lienzo, ARTE.COLORES, 0, 0, 256, 224, 3);
 SNES.guardarPNG(path.join(SALIDA, 'vista_sprites.png'), hoja, ARTE.COLORES, 0, 0, 128, 192, 3, 'G2');
 for (const [nombre, h] of hojasZona) SNES.guardarPNG(path.join(SALIDA, `vista_sprites_${nombre}.png`), h, ARTE.COLORES, 0, 0, 128, 64, 3, 'G2');

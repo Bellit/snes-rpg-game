@@ -43,7 +43,11 @@ La leyenda dice que **la luz quema cualquier mano** que intente arrancarla de su
 
 **Pip.** El hijo de Marta, de 9 años. Travieso, curioso y más listo de lo que parece. Es el primero en notar que algo no cuadra con Tobías, y acaba siendo el compañero inseparable de Aren.
 
-**Secundarios por crear:** la herrera de Brezal (mejora la espada), el barquero del Lago Sereno y el anciano de Velaluna (el pueblo de los exiliados).
+**Bram, el herrero de Brezal.** Grande, de pocas palabras y manos enormes. Vende armas y armaduras y forja piezas especiales con los materiales que sueltan los bichos del valle.
+
+**Bruno, el barquero** del Lago Sereno, y **Odo, el pescador** del Juncal, que pide a Aren que espante a las ranas que se le comen los cebos.
+
+**Secundarios por crear:** el anciano de Velaluna (el pueblo de los exiliados).
 
 ## El giro argumental
 
@@ -77,6 +81,7 @@ Cada episodio es un capítulo jugable de unos 20-40 minutos: una zona nueva o am
 - **Enemigos nuevos:** murciélagos de cristal (vuelo en picado).
 - **Jefe:** **el Guardián de Cuarzo**, un gólem de cristal que lanza esquirlas. Solo es vulnerable con el ataque cargado cuando abre el pecho.
 - **Música nueva:** tema del jefe.
+- **Ampliación:** la llave ya no está a la vista. Está en la **galería de cristal**, un laberinto al oeste de la cueva, tras una **barrera de cristal** que solo se abre si los **tres cristales interruptores** brillan a la vez: se encienden con la espada y se apagan a los 25 segundos.
 - **Estado:** jugable entero. Incluye la pista de Tobías al «elegir» el nombre de Aren y la sospecha de Pip («¿no te parece raro que el abuelo supiera dónde estaba la Luz?»).
 
 ### Episodio 2: El lago de los susurros ✅ *(hecho)*
@@ -85,6 +90,7 @@ Cada episodio es un capítulo jugable de unos 20-40 minutos: una zona nueva o am
 - **Nuevo:** el **brazalete de raíz** para empujar y arrastrar bloques. Puzles de corrientes y niveles de agua.
 - **Enemigos:** ranas saltarinas y lechuzas de sombra.
 - **Jefe:** **la Anguila de Nenúfar**, que surge del agua en distintos puntos.
+- **Ampliación:** entre Brezal y el lago está **el Juncal**, un pantano partido por un río con un solo puente. Los muros de árboles obligan a zigzaguear, las **zarzas** cierran los pasos estrechos (se cortan con la espada) y los **hongos escupidores** disparan esporas. Misión secundaria de **Odo**: espantar a seis ranas a cambio de un contenedor de corazón y 30 monedas.
 - **Estado:** jugable entero. Añade dos pistas más: Nyra reconoce la cinta y, al tocar la Luz, Aren oye «...hermano...». Pip también se pregunta por qué la «bruja» no le atacó.
 
 ### Episodio 3: Las ruinas del reloj de sol
@@ -143,6 +149,21 @@ Cada episodio es un capítulo jugable de unos 20-40 minutos: una zona nueva o am
 
 Cada objeto nuevo sirve también en las zonas anteriores, para volver y encontrar secretos (contenedores de corazón).
 
+## Equipo, monedas y forja
+
+Los enemigos sueltan **corazones**, **monedas** y **saquitos de materiales** (caparazón de escarabajo, cristal de murciélago, piel de rana y espora de hongo). En la herrería de Bram se compra y se forja; con Start se cambia lo que llevas puesto.
+
+| Pieza | Cómo se consigue | Efecto |
+|---|---|---|
+| Espada corta | La llevas desde el principio | Daño 1 (giro 2) |
+| Espada de hierro | Tienda: 60 monedas | Daño 2 (giro 3) |
+| Espada de cuarzo | Forja: 5 cristales y 20 monedas | Daño 3 (giro 4) |
+| Túnica | Desde el principio | — |
+| Cota de cuero | Tienda: 40 monedas | Los golpes fuertes quitan medio corazón menos |
+| Cota de caparazón | Forja: 4 caparazones, 4 pieles, 2 esporas y 20 monedas | Lo mismo y un corazón más |
+
+En el **hostal de Marta** se descansa (vida llena) y se **guarda la partida**; en el título aparece entonces **CONTINUAR**.
+
 ## Tono y temas
 
 - **Tono:** cálido y luminoso en la primera mitad y melancólico en la segunda, con esperanza al final. Hay humor ligero gracias a Pip.
@@ -164,6 +185,6 @@ Lo que hace falta construir para poder contar esta historia, por orden aproximad
 3. **Mazmorras de varias salas** con cofres, llaves y puertas.
 4. **Jefes** con varios ataques y su música.
 5. **Gráficos por zona:** cargar los sprites de cada zona por separado (ahora la memoria de sprites está llena).
-6. **Guardar partida** en la memoria con pila del cartucho.
+6. ~~**Guardar partida** en la memoria con pila del cartucho.~~ Hecho: en el hostal.
 7. **ROM más grande:** el juego completo necesitará entre 1 y 2 MB (ahora ocupa 256 KB).
 8. **El cambio día/noche** (episodio 6): cambiar de paleta en tiempo real, algo que la SNES hace muy bien.
