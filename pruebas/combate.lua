@@ -26,7 +26,8 @@ emu.addEventCallback(function()
     quitarEnemigos(); enemigo(0, 126, 330)
     if dt == 3 then
       local x9 = (emu.read(512 + (SPR_ENEMIGO >> 4), O) >> ((SPR_ENEMIGO >> 1) & 6)) & 1
-      bit(0, x9 == 1 and emu.read(SPR_ENEMIGO, O) == 246)
+      local xo = emu.read(SPR_ENEMIGO, O)
+      bit(0, x9 == 1 and xo >= 244 and xo <= 248) -- (it may have taken a step: x = 246 +- 2)
       quitarEnemigos(); fase = 1; t = frame; xIni = emu.readWord(DIR.heroeX, W)
     end
   elseif fase == 1 then

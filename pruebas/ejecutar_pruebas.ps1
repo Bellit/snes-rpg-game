@@ -99,6 +99,10 @@ if (Toca "tienda") {
     "Tienda, equipo y hostal"
     $total += Mostrar (Ejecutar "tienda.lua") @("la estanteria de la herreria ofrece su arma", "comprar la espada de hierro en la estanteria", "Bram forja la espada de cuarzo (con 5 cristales)", "la hoja de la espada cambia de color", "menu de equipo: cambiar de arma", "recoger una moneda", "dentro del hostal: descansar y guardar (SRAM)", "CONTINUAR en el titulo vuelve al hostal")
 }
+if (Toca "enemigos") {
+    "Enemigos y arboles"
+    $total += Mostrar (Ejecutar "enemigos.lua") @("dos enemigos que persiguen no se montan uno encima del otro", "un enemigo vencido no reaparece mientras sigues en la zona", "al volver a entrar en la zona los enemigos estan otra vez", "bajando hacia un arbol los pies se paran antes de la copa")
+}
 if (Toca "sprites") {
     "Sprites en pantalla"
     $c = Ejecutar "sprites.lua"

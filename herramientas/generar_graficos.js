@@ -353,7 +353,7 @@ function colisiones(z) {
   const solidos = [];
   z.forEach((fila, by) => {
     if (fila.length !== ANCHO) throw new Error(`fila ${by} mide ${fila.length}`);
-    fila.forEach((ch) => solidos.push(PASABLE.has(ch) ? 0 : ch === 'n' ? 2 : 1)); // 2 = counter: you can talk across it
+    fila.forEach((ch) => solidos.push(PASABLE.has(ch) ? 0 : ch === 'n' ? 2 : ch === 'T' ? 3 : 1)); // 2 = counter (you talk across it), 3 = tree
   });
   return Buffer.from(solidos);
 }
@@ -588,7 +588,7 @@ hojaZona('zona3', (c, p) => {
 //   lake:     24-25 frog (1), 26-27 Bruno the boatman (3)
 //   temple:   24-25 owl (1), 26-27 chest (3), 28 grille (3), 29 block (3), 30-31 Nyra (4)
 //   pond:     24 eel head closed, 25 open, 28 neck (1); 26 small: drop 392 394, ripple 424 426 (3)
-hojaZona('zona4', (c) => { c(24, E2.rana(0)); c(25, E2.rana(1)); c(26, PJ.barquero(0)); c(27, PJ.barquero(1)); }, [R(24, 1, 64), R(26, 3, 64)]);
+hojaZona('zona4', (c) => { c(24, E2.rana(0), 3); c(25, E2.rana(1), 3); c(26, PJ.barquero(0)); c(27, PJ.barquero(1)); }, [R(24, 1, 64), R(26, 3, 64)]);
 hojaZona('zona5', (c) => {
   c(24, E2.lechuza(0)); c(25, E2.lechuza(1)); c(26, E1.cofre(false)); c(27, E1.cofre(true)); c(28, E2.reja()); c(29, E2.bloque()); c(30, PJ.nyra(0)); c(31, MEJ.estatua());
 }, [R(24, 1, 64), R(26, 3, 64), R(28, 3, 64), R(30, 4), R(31, 1)]); // 31: stone statue (Nyra has 1 frame)
@@ -600,7 +600,7 @@ hojaZona('zona7', (c, p) => {
   c(30, PJ.escarabajo(0)); c(31, PJ.escarabajo(1));
 }, [R(24, 1, 64), R(26, 3, 64), R(28, 1, 64), R(30, 4, 64)]);
 hojaZona('zona8', (c, p) => {
-  c(24, E2.rana(0)); c(25, E2.rana(1)); c(26, MEJ.hongo(0)); c(27, MEJ.hongo(1)); c(28, PJ.odo(0)); c(29, PJ.odo(1));
+  c(24, E2.rana(0), 3); c(25, E2.rana(1), 3); c(26, MEJ.hongo(0)); c(27, MEJ.hongo(1)); c(28, PJ.odo(0)); c(29, PJ.odo(1));
   p(MEJ.zarza(), 64, 32); p(MEJ.espora(0), 80, 32); p(MEJ.espora(1), 64, 48);
 }, [R(24, 1, 64), R(26, 4, 64), R(28, 3, 64), { x: 64, y: 32, ancho: 16, alto: 16, paleta: 1 }, { x: 80, y: 32, ancho: 16, alto: 16, paleta: 4 }, { x: 64, y: 48, ancho: 16, alto: 16, paleta: 4 }]);
 //   forge:    24 small: iron sword 384, leather armor 386 (1); 30-31 Bram (3)

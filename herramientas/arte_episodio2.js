@@ -35,7 +35,8 @@ function rana(f) {
       ];
   const detalles = [[9, 11 + s, 'OJ2'], [10, 11 + s, 'K'], [15, 11 + (f ? 0 : 0), 'OJ2'], [6, 17 + s, 'RN0'], [7, 17 + s, 'RN0']];
   for (const [x, y] of [[17, 15], [20, 17], [14, 16], [22, 19]]) detalles.push([x, y + s, 'RN3']);
-  return A.personaje(32, 32, partes, { detalles, sombra: [16, 29.5, 9, 1.5] });
+  // the shadow right under the feet (the sheet moves the frog down 3 px, so it lands at y = 29)
+  return A.personaje(32, 32, partes, { detalles, sombra: [16, 26.6, 9, 1.4] });
 }
 
 // Shadow owl: dark, with amber eyes. f = wings open / closed.

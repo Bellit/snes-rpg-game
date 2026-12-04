@@ -207,7 +207,7 @@ extern char gfx_titulo, gfx_titulo_end, map_titulo, map_titulo_end, pal_titulo, 
 // ---- enemies
 #define MAX_ENEMIGOS 4
 #define DISTANCIA_VISTA 80
-#define REAPARICION 300 // frames until an enemy comes back
+// (the defeated enemies come back only when you enter the zone again)
 #define DURACION_PREMIO 420 // frames a heart left by an enemy lasts
 
 #define TIPO_ESCARABAJO 0
@@ -521,7 +521,7 @@ u8 jefeCiego; // frames the Sentinel stays blind after a blow in the eye
 // 32x32 frame k starts at tile (k / 4) * 64 + (k % 4) * 4
 u16 tileDe(u16 k)
 {
-    return (k >> 2) * 64 + (k & 3) * 4;
+    return ((k >> 2) << 6) + ((k & 3) << 2); // shifts: multiplying is slow on the 65816
 }
 
 u16 aleatorio(void)
@@ -694,9 +694,19 @@ u8 esSolido(s16 px, s16 py)
 }
 
 // Check the "feet box" of a 16x16 character at position (x, y)
+// Trees are 3 in the collision map: their round treetop rises above their block, so the feet
+// have to stop MARGEN_ARBOL px before a tree that is below (otherwise you seem to walk on it)
+#define MARGEN_ARBOL 8
+u8 arbolDebajo(s16 x, s16 y)
+{
+    return esSolido(x + 4, y + 15 + MARGEN_ARBOL) == 3 || esSolido(x + 11, y + 15 + MARGEN_ARBOL) == 3;
+}
+
 u8 puedeIr(s16 x, s16 y)
 {
     if (esSolido(x + 4, y + 10) || esSolido(x + 11, y + 10) || esSolido(x + 4, y + 15) || esSolido(x + 11, y + 15))
+        return 0;
+    if (arbolDebajo(x, y))
         return 0;
     return !objetoBloquea(x + 4, y + 10, x + 11, y + 15);
 }
@@ -705,7 +715,7 @@ u8 puedeIr(s16 x, s16 y)
 // step of every enemy was too slow when a room had many of them (the ruins have six).
 u8 puedeIrEnemigo(s16 x, s16 y)
 {
-    return !(esSolido(x + 4, y + 10) || esSolido(x + 11, y + 10) || esSolido(x + 4, y + 15) || esSolido(x + 11, y + 15));
+    return !(esSolido(x + 4, y + 10) || esSolido(x + 11, y + 10) || esSolido(x + 4, y + 15) || esSolido(x + 11, y + 15) || arbolDebajo(x, y));
 }
 
 u8 aldeanoPresente(u8 n)
@@ -1375,7 +1385,7 @@ void reiniciarEnemigo(u8 n)
     enemDir[n] = 0;
     enemInv[n] = 0;
     enemEmpuje[n] = 0;
-    enemTiempo[n] = 0;
+    enemTiempo[n] = n * 29 + (aleatorio() & 15); // out of step with the others
 }
 
 // Nyra's duel (after the Sentinel, or when you come back if you left it halfway)
@@ -2512,6 +2522,35 @@ void recogerPremio(u8 n)
     }
 }
 
+// Would enemy n, at (x, y), get on top of another one? Only steps that get CLOSER to an
+// enemy it touches are refused, so two that already overlap can still move apart.
+u8 chocaConOtro(u8 n, s16 x, s16 y)
+{
+    u8 k;
+    s16 ex, ey;
+    for (k = 0; k < MAX_ENEMIGOS; k++)
+    {
+        if (k == n || enemEstado[k] != EN_VIVO)
+            continue;
+        ex = enemX[k];
+        ey = enemY[k];
+        if (absoluto(x - ex) >= 13 || absoluto(y - ey) >= 13)
+            continue;
+        if (absoluto(x - ex) + absoluto(y - ey) < absoluto(enemX[n] - ex) + absoluto(enemY[n] - ey))
+            return 1;
+    }
+    return 0;
+}
+
+u8 enemigoPuede(u8 n, s16 x, s16 y)
+{
+    return puedeIrEnemigo(x, y) && !chocaConOtro(n, x, y);
+}
+
+// Each enemy aims at a slightly different point around the hero, so they don't all walk the same line
+const s8 desvioX[MAX_ENEMIGOS] = {0, 12, -12, 6};
+const s8 desvioY[MAX_ENEMIGOS] = {0, -8, 8, 12};
+
 void moverEnemigo(u8 n)
 {
     s16 dx, dy, mx, my;
@@ -2523,9 +2562,7 @@ void moverEnemigo(u8 n)
     enemTiempo[n]++;
     if (enemEstado[n] == EN_MUERTO)
     {
-        if (enemTiempo[n] >= REAPARICION)
-            reiniciarEnemigo(n);
-        return;
+        return; // they don't come back until you leave the zone and come in again
     }
     if (enemEstado[n] == EN_PUF)
     {
@@ -2569,9 +2606,9 @@ void moverEnemigo(u8 n)
     if (enemEmpuje[n])
     {
         enemEmpuje[n]--;
-        if (puedeIrEnemigo(enemX[n] + enemEmpX[n], enemY[n]))
+        if (enemigoPuede(n, enemX[n] + enemEmpX[n], enemY[n]))
             enemX[n] += enemEmpX[n];
-        if (puedeIrEnemigo(enemX[n], enemY[n] + enemEmpY[n]))
+        if (enemigoPuede(n, enemX[n], enemY[n] + enemEmpY[n]))
             enemY[n] += enemEmpY[n];
         return;
     }
@@ -2591,9 +2628,9 @@ void moverEnemigo(u8 n)
         enemDir[n] = 1; // moving (it shakes a little when drawn)
         mx = dx > 0 ? 1 : dx < 0 ? -1 : 0;
         my = dy > 0 ? 1 : dy < 0 ? -1 : 0;
-        if (mx && puedeIrEnemigo(enemX[n] + mx, enemY[n]))
+        if (mx && enemigoPuede(n, enemX[n] + mx, enemY[n]))
             enemX[n] += mx;
-        if (my && puedeIrEnemigo(enemX[n], enemY[n] + my))
+        if (my && enemigoPuede(n, enemX[n], enemY[n] + my))
             enemY[n] += my;
         return;
     }
@@ -2627,9 +2664,9 @@ void moverEnemigo(u8 n)
             mx = angX[enemDir[n]] > 0 ? 1 : angX[enemDir[n]] < 0 ? -1 : 0;
             my = angY[enemDir[n]] > 0 ? 1 : angY[enemDir[n]] < 0 ? -1 : 0;
             enemMira[n] = mx > 0;
-            if (mx && puedeIrEnemigo(enemX[n] + mx, enemY[n]))
+            if (mx && enemigoPuede(n, enemX[n] + mx, enemY[n]))
                 enemX[n] += mx;
-            if (my && puedeIrEnemigo(enemX[n], enemY[n] + my))
+            if (my && enemigoPuede(n, enemX[n], enemY[n] + my))
                 enemY[n] += my;
         }
         return;
@@ -2651,9 +2688,9 @@ void moverEnemigo(u8 n)
         }
         for (t = 0; t < (enemTiempo[n] % 120 >= 70 && enemTiempo[n] % 120 < 90 ? 2 : 1); t++)
         {
-            if (mx && puedeIrEnemigo(enemX[n] + mx, enemY[n]))
+            if (mx && enemigoPuede(n, enemX[n] + mx, enemY[n]))
                 enemX[n] += mx;
-            if (my && puedeIrEnemigo(enemX[n], enemY[n] + my))
+            if (my && enemigoPuede(n, enemX[n], enemY[n] + my))
                 enemY[n] += my;
         }
         return;
@@ -2665,8 +2702,8 @@ void moverEnemigo(u8 n)
 
     mx = 0;
     my = 0;
-    dx = heroeX - enemX[n];
-    dy = heroeY - enemY[n];
+    dx = heroeX + desvioX[n] - enemX[n];
+    dy = heroeY + desvioY[n] - enemY[n];
 
     if (absoluto(dx) + absoluto(dy) < (enemTipo[n] == TIPO_MURCIELAGO ? 110 : DISTANCIA_VISTA))
     {
@@ -2709,9 +2746,9 @@ void moverEnemigo(u8 n)
     else if (mx < 0)
         enemMira[n] = 0;
 
-    if (mx && puedeIrEnemigo(enemX[n] + mx, enemY[n]))
+    if (mx && enemigoPuede(n, enemX[n] + mx, enemY[n]))
         enemX[n] += mx;
-    if (my && puedeIrEnemigo(enemX[n], enemY[n] + my))
+    if (my && enemigoPuede(n, enemX[n], enemY[n] + my))
         enemY[n] += my;
 }
 
@@ -3074,32 +3111,51 @@ void actualizarJefe(void)
 // time of each frame.
 u8 sprOculto[128];
 
+// The sprites are written straight into the OAM copy in RAM (oamMemory, which the library
+// sends to the PPU in every VBlank): going through oamSet / oamSetVisible for every sprite of
+// every frame took more than half of the frame.
 void ocultar(u8 id)
 {
     if (sprOculto[id >> 2])
         return;
-    oamSetVisible(id, OBJ_HIDE);
+    oamMemory[id + 1] = 224; // below the screen (also for the 32x32 ones)
     sprOculto[id >> 2] = 1;
 }
 
 // High bits of a sprite in the OAM table: 9th bit of X (needed for a negative X,
-// partly off the left edge) and size. oamSetEx would clear that 9th bit and
-// the sprite would show up on the right edge of the screen.
+// partly off the left edge) and size. With tables instead of variable shifts (slow).
+const u8 mascaraAlta[4] = {0xFC, 0xF3, 0xCF, 0x3F};
+const u8 valorAlto[16] = {0, 1, 2, 3, 0, 4, 8, 12, 0, 16, 32, 48, 0, 64, 128, 192};
 void bitsAltos(u8 id, u8 x9, u8 grande)
 {
     u16 k;
-    u8 desp;
+    u8 pos;
     k = 512 + (id >> 4);
-    desp = (id >> 1) & 6;
-    oamMemory[k] = (oamMemory[k] & ~(3 << desp)) | ((x9 | (grande << 1)) << desp);
+    pos = (id >> 2) & 3;
+    oamMemory[k] = (oamMemory[k] & mascaraAlta[pos]) | valorAlto[(pos << 2) | x9 | (grande << 1)];
+}
+
+// One OAM entry: x, y, tile and attributes (flip, priority 3, palette, high bit of the tile)
+void escribirOAM(u8 id, s16 sx, s16 sy, u8 volteo, u16 tile, u8 paleta, u8 grande)
+{
+    u8 *o;
+    u16 k;
+    u8 pos;
+    sprOculto[id >> 2] = 0;
+    o = oamMemory + id;
+    o[0] = sx;
+    o[1] = sy;
+    o[2] = tile;
+    o[3] = (volteo ? 0x70 : 0x30) | (paleta << 1) | (tile >> 8);
+    k = 512 + (id >> 4); // high bits: 9th bit of X and size
+    pos = (id >> 2) & 3;
+    oamMemory[k] = (oamMemory[k] & mascaraAlta[pos]) | valorAlto[(pos << 2) | (sx < 0 ? 1 : 0) | (grande << 1)];
 }
 
 // Sprite at a SCREEN position (HUD, title)
 void ponerSpritePantalla(u8 id, s16 sx, s16 sy, u16 tile, u8 paleta, u8 grande)
 {
-    sprOculto[id >> 2] = 0;
-    oamSet(id, sx, sy, 3, 0, 0, tile, paleta);
-    bitsAltos(id, sx < 0, grande);
+    escribirOAM(id, sx, sy, 0, tile, paleta, grande);
 }
 
 // Sprite at a WORLD position (already on its screen corner); hidden if it's off screen
@@ -3113,9 +3169,7 @@ void ponerSprite(u8 id, s16 x, s16 y, u8 volteo, u16 tile, u8 paleta, u8 grande)
         ocultar(id);
         return;
     }
-    sprOculto[id >> 2] = 0;
-    oamSet(id, sx, sy, 3, volteo, 0, tile, paleta);
-    bitsAltos(id, sx < 0, grande);
+    escribirOAM(id, sx, sy, volteo, tile, paleta, grande);
 }
 
 // The Eel: head (mouth open while it spits), neck and the ripple that warns where it'll surface
@@ -3289,6 +3343,43 @@ void dibujarSombra(void)
     }
 }
 
+// HUD: hearts (2 health points each), key, bracelet and coin (the digits go on BG3).
+// Only redrawn when something in it changes: it's 9 sprites, too many to write every frame.
+u8 hudVida, hudTotal, hudLlaves, hudBrazalete, hudFijo; // what's drawn now (hudFijo = 0: redraw)
+void dibujarHUD(void)
+{
+    u8 n, id, total, braz, x;
+    total = vidaTotal();
+    braz = (eventos & EV_BRAZALETE) ? 1 : 0;
+    hudActualizar();
+    if (hudFijo && vida == hudVida && total == hudTotal && llaves == hudLlaves && braz == hudBrazalete)
+        return;
+    hudFijo = 1;
+    hudVida = vida;
+    hudTotal = total;
+    hudLlaves = llaves;
+    hudBrazalete = braz;
+    x = 6;
+    for (n = 0; n < 12; n += 2)
+    {
+        id = SPR_CORAZON + (n << 1);
+        if (n >= total)
+            ocultar(id);
+        else
+            ponerSpritePantalla(id, x, 4, vida >= n + 2 ? TILE_CORAZON_LLENO : vida == n + 1 ? TILE_CORAZON_MEDIO : TILE_CORAZON_VACIO, PAL_UI, OBJ_SMALL);
+        x += 15;
+    }
+    if (llaves)
+        ponerSpritePantalla(SPR_LLAVE, 6, 20, TILE_LLAVE, PAL_UI, OBJ_SMALL);
+    else
+        ocultar(SPR_LLAVE);
+    if (braz)
+        ponerSpritePantalla(SPR_OBJETO_HUD, 22, 20, TILE_BRAZALETE, PAL_UI, OBJ_SMALL);
+    else
+        ocultar(SPR_OBJETO_HUD);
+    ponerSpritePantalla(SPR_MONEDA_HUD, 207, 4, TILE_MONEDA, PAL_UI, OBJ_SMALL);
+}
+
 void dibujar(void)
 {
     u16 f;
@@ -3404,25 +3495,7 @@ void dibujar(void)
     dibujarJefe();
     dibujarSombra();
 
-    // HUD: hearts (2 health points each), keys and coins (the digits go on BG3)
-    for (n = 0; n < 6; n++)
-    {
-        id = SPR_CORAZON + n * 4;
-        if (n * 2 >= vidaTotal())
-            ocultar(id);
-        else
-            ponerSpritePantalla(id, 6 + n * 15, 4, vida >= n * 2 + 2 ? TILE_CORAZON_LLENO : vida == n * 2 + 1 ? TILE_CORAZON_MEDIO : TILE_CORAZON_VACIO, PAL_UI, OBJ_SMALL);
-    }
-    if (llaves)
-        ponerSpritePantalla(SPR_LLAVE, 6, 20, TILE_LLAVE, PAL_UI, OBJ_SMALL);
-    else
-        ocultar(SPR_LLAVE);
-    if (eventos & EV_BRAZALETE)
-        ponerSpritePantalla(SPR_OBJETO_HUD, 22, 20, TILE_BRAZALETE, PAL_UI, OBJ_SMALL);
-    else
-        ocultar(SPR_OBJETO_HUD);
-    ponerSpritePantalla(SPR_MONEDA_HUD, 207, 4, TILE_MONEDA, PAL_UI, OBJ_SMALL);
-    hudActualizar();
+    dibujarHUD();
 }
 
 void ocultarSprites(void)
@@ -3430,6 +3503,7 @@ void ocultarSprites(void)
     u8 n;
     for (n = 0; n < NUM_SPRITES; n += 4)
         ocultar(n);
+    hudFijo = 0; // the HUD has to be drawn again
 }
 
 // ---------------------------------------------------------------- title and end screens
