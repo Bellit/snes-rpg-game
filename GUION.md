@@ -166,6 +166,14 @@ Los enemigos sueltan **corazones**, **monedas** y **saquitos de materiales** (ca
 
 En el **hostal de Marta** se descansa (vida llena) y se **guarda la partida**; en el título aparece entonces **CONTINUAR**.
 
+## Mejoras pendientes (ideas de Daniel)
+
+Ideas para ir metiendo a medida que avanza la historia:
+
+- **Escudo:** un botón para cubrirse y parar golpes y proyectiles de frente; más adelante, un golpe de escudo que empuja y aturde (útil contra enemigos con coraza). Podría conseguirse en el episodio 4 y mejorarse en la herrería de Bram.
+- **Arco:** disparar flechas a distancia, con munición que se compra o se encuentra. Puzles que solo se resuelven con el arco: dianas o interruptores lejanos, cuerdas que sostienen puentes, ojos de estatuas que hay que acertar desde el otro lado de un foso.
+- **Animaciones de la espada:** seguir afinando cómo la sujeta Aren en cada dirección y en el ataque giratorio.
+
 ## Tono y temas
 
 - **Tono:** cálido y luminoso en la primera mitad y melancólico en la segunda, con esperanza al final. Hay humor ligero gracias a Pip.

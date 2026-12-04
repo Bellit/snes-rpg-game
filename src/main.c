@@ -426,6 +426,8 @@ const u8 aldPal[NUM_ALDEANOS] = {PAL_ZONA3, PAL_ZONA4, PAL_PIP, PAL_ZONA3};
 const u16 tileEspada[8] = {320, 322, 352, 354, 324, 326, 356, 358};
 const s8 angX[8] = {14, 10, 0, -10, -14, -10, 0, 10};
 const s8 angY[8] = {0, 10, 14, 10, 0, -10, -14, -10};
+// Vertical shift of the sword sprite at each angle, so that its hilt lands on the hero's hand
+const s8 espadaDY[8] = {-1, -3, -4, -3, -1, 1, 3, 1};
 // Swing of the normal attack: 3 angles for each direction (down, up, right, left)
 const u8 barrido[12] = {1, 2, 3, 7, 6, 5, 7, 0, 1, 5, 4, 3};
 // Speed of the shards at each angle, in quarters of a pixel per frame
@@ -915,10 +917,20 @@ void hudActualizar(void)
 // dialogos.bin: table of offsets (2 bytes per dialogue) followed by the texts.
 // Codes: 0 = end, 1 = next line, 2 = new page; the rest are letters of the font.
 // 'accion' runs when the dialogue closes.
+// Talking or a menu interrupts the sword: nothing is left floating next to the hero
+void soltarEspada(void)
+{
+    ataque = 0;
+    giro = 0;
+    carga = 0;
+    anguloEspada = 255;
+}
+
 void abrirDialogo(u8 id, u8 accion)
 {
     u8 *base;
     u16 desp;
+    soltarEspada();
     base = (u8 *)&dialogos;
     desp = base[id * 2] | (base[id * 2 + 1] << 8);
     dlgTexto = base + desp;
@@ -1225,6 +1237,7 @@ void dibujarMenu(void)
 
 void abrirMenu(u8 tipo)
 {
+    soltarEspada();
     menuActivo = tipo;
     menuCursor = 0;
     menuAviso = 0;
@@ -2453,7 +2466,8 @@ void actualizarAtaque(void)
             anguloEspada = barrido[base + 2];
         if (t >= 4 && t < 12)
             golpearConEspada(arma + 1); // short 1, iron 2, quartz 3
-        ataque--;
+        if (ataque) // (a hit may have opened a dialogue, which drops the sword)
+            ataque--;
     }
     else if (giro)
     {
@@ -2477,7 +2491,8 @@ void actualizarAtaque(void)
             volteado = 0;
         }
         golpearAlrededor(arma + 2);
-        giro--;
+        if (giro)
+            giro--;
     }
 }
 
@@ -3404,7 +3419,7 @@ void dibujar(void)
     ocultar(SPR_ESPADA_DETRAS);
     if (anguloEspada != 255)
         ponerSprite(anguloEspada >= 5 ? SPR_ESPADA_DETRAS : SPR_ESPADA_DELANTE,
-                    heroeX + angX[anguloEspada], heroeY + angY[anguloEspada] - 6, 0, tileEspada[anguloEspada], PAL_ESPADA, OBJ_SMALL);
+                    heroeX + angX[anguloEspada], heroeY + angY[anguloEspada] + espadaDY[anguloEspada], 0, tileEspada[anguloEspada], PAL_ESPADA, OBJ_SMALL);
 
     // Trail of the swing (normal attack) or of the spin (when passing through the 4 main directions)
     f = 255;

@@ -48,7 +48,7 @@ function heroe(dir, paso = 0, ataque = false) {
   return marco((l) => {
     // legs and boots
     if (dir === 'lado') {
-      for (const [x, d] of [[5, paso], [9, -paso]]) { caja(l, x + d, 18, x + d + 3, 21, 'xG1'); caja(l, x + d - 1, 21, x + d + 3, 24, 'xO0'); }
+      for (const [x, d] of [[5, paso], [9, -paso]]) { caja(l, x + d, 18, x + d + 3, 21, 'xG1'); caja(l, x + d, 21, x + d + 4, 24, 'xO0'); } // boots pointing forward (right)
     } else {
       for (const [x, d] of [[4, paso], [9, -paso]]) { caja(l, x, 18, x + 3, 21 - Math.max(d, 0), 'xG1'); caja(l, x - 1, 21 - Math.max(d, 0), x + 3, 24 - Math.max(d, 0), 'xO0'); }
     }
