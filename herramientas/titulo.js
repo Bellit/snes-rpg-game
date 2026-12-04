@@ -1,8 +1,10 @@
-// Title screen (256x224): sunset over Brezal with the gold logo.
+// Title screen (256x224): sunset over Brezal with the gold logo, in the childlike style
+// (flat bands, outlines, round trees).
 // The whole image goes on BG1 with its own palettes (max 7, from palette 1).
 
 const A = require('./arte_bosque');
 const { GLIFOS } = require('./fuente');
+require('./estilo'); // colors of the childlike style (xH*, xF*)
 
 Object.assign(A.COLORES, {
   // sky, from top (night) to the horizon (sunset)
@@ -11,14 +13,14 @@ Object.assign(A.COLORES, {
   // distant mountains
   MT0: '#3a2c5c', MT1: '#56406e', MT2: '#7c5a82',
   // forest and village in the shade, with the light of the sunset on the edges
-  BQ0: '#0c1418', BQ1: '#16242a', BQ2: '#22382e', BQ3: '#344e36', BRD: '#d08050', VEN: '#ffd070',
+  BQ0: '#183818', BQ1: '#2c6028', BQ2: '#48903a', BQ3: '#78c050', BRD: '#f0a860', VEN: '#ffd070',
   // gold of the logo
   LG0: '#4a2410', LG1: '#8a4e16', LG2: '#cc8a26', LG3: '#f4c858', LG4: '#fff2c0', SH: '#0a0818',
 });
 const PALETAS_TITULO = [
   ['SK0', 'SK1', 'SK2', 'SK3', 'SK4', 'SK5', 'SK6', 'SK7', 'SK8', 'SOL', 'MT0', 'MT1', 'MT2', 'BQ0', 'BQ1'], // sky
   ['BQ0', 'BQ1', 'BQ2', 'BQ3', 'BRD', 'VEN', 'MT0', 'MT1', 'MT2', 'SK5', 'SK6', 'SK7', 'SK8', 'SOL', 'K'], // forest and mountains
-  ['G0', 'G1', 'G2', 'G3', 'G4', 'Gh', 'BQ0', 'BQ1', 'BQ2', 'BRD', 'E1', 'E2', 'Fp', 'Fy', 'Fw'], // meadow
+  ['xH0', 'xH1', 'xH2', 'xH3', 'K', 'xFr', 'xFy', 'xFb', 'xFl', 'BQ0', 'BQ1', 'BQ2', 'BQ3', 'BRD', 'SK8'], // meadow
   ['LG0', 'LG1', 'LG2', 'LG3', 'LG4', 'K', 'SH', 'SK0', 'SK1', 'SK2', 'SK3', 'SK4', 'SK5', 'MT0', 'MT1'], // logo
 ];
 
@@ -32,82 +34,97 @@ const HORIZONTE = 150, SOL_X = 150, SOL_Y = 112;
 
 function dibujarTitulo() {
   const l = A.lienzo(ANCHO, ALTO);
-  const n1 = A.ruido(201, 32, 256), n2 = A.ruido(202, 8, 256), n3 = A.ruido(203, 16, 256);
+  const r = A.rng(204);
+  const contornear = (mascara, color = 'K') => { // outline around a shape (x, y) -> bool
+    for (let y = 0; y < ALTO; y++) for (let x = 0; x < ANCHO; x++) {
+      if (mascara(x, y)) continue;
+      if (mascara(x + 1, y) || mascara(x - 1, y) || mascara(x, y + 1) || mascara(x, y - 1)) A.pon(l, x, y, color);
+    }
+  };
 
-  // ---- sky with a gradient and the glow of the sun
+  // ---- sky in flat bands (no dithering), from the night at the top to the sunset
   const CIELO = ['SK0', 'SK1', 'SK2', 'SK3', 'SK4', 'SK5', 'SK6', 'SK7', 'SK8'];
   for (let y = 0; y < ALTO; y++) for (let x = 0; x < ANCHO; x++) {
-    const d = Math.hypot(x - SOL_X, (y - SOL_Y) * 1.6);
-    let v = Math.pow(y / HORIZONTE, 1.15) + Math.max(0, 0.22 - d / 400);
-    let c = tono(CIELO, v, x, y);
-    if (d < 13) c = 'SOL'; else if (d < 17) c = (x + y) % 2 ? 'SOL' : 'SK8';
-    A.pon(l, x, y, c);
+    const banda = Math.min(8, Math.floor(Math.pow(y / HORIZONTE, 1.1) * 9));
+    A.pon(l, x, y, CIELO[banda]);
   }
-  // some stars at the top
-  const r = A.rng(204);
-  for (let k = 0; k < 40; k++) { const x = Math.floor(r() * ANCHO), y = Math.floor(r() * 50); A.pon(l, x, y, r() < 0.3 ? 'SK4' : 'SK3'); }
+  for (let k = 0; k < 30; k++) { const x = Math.floor(r() * ANCHO), y = Math.floor(r() * 44); A.pon(l, x, y, 'SK8'); if (k % 4 === 0) { A.pon(l, x + 1, y, 'SK5'); A.pon(l, x - 1, y, 'SK5'); A.pon(l, x, y + 1, 'SK5'); A.pon(l, x, y - 1, 'SK5'); } }
+  // the sun: a big disc with an outline and a ring of light
+  const sol = (x, y) => Math.hypot(x - SOL_X, y - SOL_Y) < 15;
+  for (let y = SOL_Y - 22; y <= SOL_Y + 22; y++) for (let x = SOL_X - 22; x <= SOL_X + 22; x++) {
+    const d = Math.hypot(x - SOL_X, y - SOL_Y);
+    if (d < 15) A.pon(l, x, y, d < 10 && x - SOL_X + y - SOL_Y < -4 ? 'SOL' : d < 12 ? 'SOL' : 'SK8');
+    else if (d < 20 && (x + y) % 3 === 0) A.pon(l, x, y, 'SK8');
+  }
+  contornear(sol, 'SK6');
 
-  // ---- distant mountains (side facing the sun lit up)
-  const cima = (x) => 104 + n1(x * 1.5, 0) * 36 + n2(x * 2, 3) * 10 + 14 * Math.exp(-(((x - SOL_X) / 26) ** 2));
-  for (let x = 0; x < ANCHO; x++) {
-    const h = cima(x), pendiente = cima(x + 2) - cima(x - 2);
-    for (let y = Math.floor(h); y < ALTO; y++) {
-      let v = 0.35 + (pendiente < 0 ? 0.35 : -0.05) - (y - h) / 90 + (n2(x, y) - 0.5) * 0.2;
-      if (y - h < 1.5) v += 0.3;
-      A.pon(l, x, y, tono(['MT0', 'MT1', 'MT2'], v, x, y));
-    }
-  }
-
-  // ---- hill with the forest, and Brezal on top on the left
-  const colina = (x) => 158 - 30 * Math.exp(-(((x - 62) / 58) ** 2)) + (n3(x, 9) - 0.5) * 6;
-  const copas = new Uint8Array(ANCHO * ALTO);
-  for (let i = 0; i < 70; i++) { // treetops: circles along the hill
-    const cx = (i * 37) % (ANCHO + 20) - 10 + r() * 6, cy = colina(cx) + 3 + r() * 5, rad = 5 + r() * 5;
-    if (cx > 30 && cx < 95) continue; // gap for the village
-    for (let y = Math.floor(cy - rad); y <= cy + rad; y++) for (let x = Math.floor(cx - rad); x <= cx + rad; x++) {
-      if (x < 0 || y < 0 || x >= ANCHO || y >= ALTO) continue;
-      if ((x - cx) ** 2 + (y - cy) ** 2 <= rad * rad) copas[y * ANCHO + x] = 1;
-    }
-  }
-  const tex = A.texturaCopa(32);
-  const enCopa = (x, y) => x >= 0 && y >= 0 && x < ANCHO && y < ALTO && copas[y * ANCHO + x];
+  // ---- distant mountains: rounded, flat, outlined
+  const cima = (x) => 112 + 16 * Math.sin(x / 31) + 9 * Math.sin(x / 13 + 1) + 22 * Math.exp(-(((x - SOL_X) / 30) ** 2)); // lower by the sun
+  const monte = (x, y) => x >= 0 && x < ANCHO && y < ALTO && y >= cima(x);
   for (let y = 0; y < ALTO; y++) for (let x = 0; x < ANCHO; x++) {
-    const enColina = y >= colina(x);
-    if (!enColina && !enCopa(x, y)) continue;
-    // the forest is backlit: dark, with the warm edge on the side facing the sun
-    let c = A.leer(tex, x, y);
-    const i = ['F0', 'F1', 'G1', 'G2', 'G3', 'G4', 'F5', 'F6'].indexOf(c);
-    c = ['BQ0', 'BQ0', 'BQ1', 'BQ1', 'BQ2', 'BQ2', 'BQ3', 'BQ3'][Math.max(0, i)];
-    const borde = !enCopa(x, y - 1) && y - 1 < colina(x);
-    if (borde) c = x > 100 ? 'BRD' : 'BQ3';
-    else if (!enCopa(x + 2, y - 2) && y - 2 < colina(x + 2) && x > 120) c = 'BQ3';
+    if (!monte(x, y)) continue;
+    const lado = cima(x + 2) - cima(x - 2) < 0; // the side facing the sun
+    A.pon(l, x, y, y - cima(x) < 3 ? 'MT2' : lado ? 'MT1' : 'MT0');
+  }
+  contornear(monte);
+
+  // ---- the hill of Brezal with round trees and little houses
+  const colina = (x) => 160 - 32 * Math.exp(-(((x - 62) / 60) ** 2)) + 3 * Math.sin(x / 9);
+  const arboles = [];
+  for (let i = 0; i < 34; i++) {
+    const cx = (i * 29) % (ANCHO + 30) - 10 + r() * 8;
+    if (cx > 28 && cx < 98) continue; // the village
+    arboles.push({ x: cx, y: colina(cx) - 2 - r() * 4, r: 7 + r() * 5 });
+  }
+  const enArbol = (x, y) => arboles.some((t) => (x - t.x) ** 2 + (y - t.y) ** 2 <= t.r * t.r);
+  const enColina = (x, y) => x >= 0 && x < ANCHO && y < ALTO && y >= colina(x);
+  const tierra = (x, y) => enColina(x, y) || enArbol(x, y);
+  for (let y = 0; y < ALTO; y++) for (let x = 0; x < ANCHO; x++) {
+    if (!tierra(x, y)) continue;
+    let c = 'BQ1';
+    const t = arboles.find((t) => (x - t.x) ** 2 + (y - t.y) ** 2 <= t.r * t.r);
+    if (t) { // flat bands, with the warm light of the sunset on the right side
+      const dx = (x - t.x) / t.r, dy = (y - t.y) / t.r;
+      c = dx - dy * 0.3 > 0.72 ? 'BRD' : dy < -0.2 ? 'BQ3' : dy < 0.4 ? 'BQ2' : 'BQ1';
+    } else c = y - colina(x) < 3 ? 'BQ3' : 'BQ2';
     A.pon(l, x, y, c);
   }
-  // houses of Brezal: silhouettes with lit windows
-  for (const [hx, ancho, alto] of [[38, 14, 10], [54, 18, 13], [76, 13, 9]]) {
-    const mitad = Math.floor(ancho / 2); // integer: a fractional row would shift the pixel half a screen
-    const base = Math.floor(colina(hx + mitad)) + 2;
-    for (let y = base - alto - mitad; y < base; y++) for (let x = hx - 1; x <= hx + ancho; x++) {
-      const tejado = y < base - alto && Math.abs(x - (hx + mitad)) > (y - (base - alto - mitad)) + 0.5;
-      if (tejado) continue;
-      A.pon(l, x, y, y < base - alto ? (x < hx + mitad ? 'BRD' : 'BQ1') : 'BQ0');
+  contornear(tierra);
+  for (const t of arboles) { // dark line where a treetop sits on another
+    for (let k = -3; k <= 3; k++) A.pon(l, Math.round(t.x + k), Math.round(t.y + 3 + Math.abs(k) * 0.5), 'BQ0');
+  }
+  for (const [hx, ancho, alto] of [[38, 16, 11], [56, 20, 14], [80, 15, 10]]) { // houses
+    const mitad = Math.floor(ancho / 2);
+    const base = Math.floor(colina(hx + mitad)) + 3;
+    const techo = base - alto;
+    const casa = (x, y) => (y >= techo && y < base && x >= hx && x < hx + ancho) || (y < techo && y >= techo - mitad && Math.abs(x - (hx + mitad - 0.5)) <= y - (techo - mitad) + 0.5 + 1);
+    for (let y = techo - mitad - 1; y < base; y++) for (let x = hx - 2; x < hx + ancho + 2; x++) {
+      if (!casa(x, y)) continue;
+      A.pon(l, x, y, y < techo ? (x < hx + mitad ? 'SK6' : 'SK5') : x > hx + ancho - 4 ? 'BRD' : 'SK8');
     }
-    for (const vx of [hx + 3, hx + ancho - 5]) for (let y = base - alto + 3; y < base - alto + 6; y++) for (let x = vx; x < vx + 2; x++) A.pon(l, x, y, 'VEN');
-    for (let y = base - alto - mitad - 4; y < base - alto - 1; y++) A.pon(l, hx + ancho - 4, y, 'BQ0'); // chimney
+    for (const vx of [hx + 3, hx + ancho - 6]) for (let y = techo + 3; y < techo + 6; y++) for (let x = vx; x < vx + 3; x++) A.pon(l, x, y, 'VEN');
+    for (let y = base - 6; y < base; y++) for (let x = hx + mitad - 1; x < hx + mitad + 2; x++) A.pon(l, x, y, 'BQ0'); // door
+    contornear(casa);
   }
 
-  // ---- meadow in the foreground
-  const hierba = A.texturaHierba(64), suelo = (x) => 186 + n3(x * 2, 40) * 10;
+  // ---- bright meadow in the foreground, with tufts and flowers
+  const suelo = (x) => 188 + 4 * Math.sin(x / 23) + 3 * Math.sin(x / 9 + 2);
+  const prado = (x, y) => x >= 0 && x < ANCHO && y < ALTO && y >= suelo(x);
   for (let y = 0; y < ALTO; y++) for (let x = 0; x < ANCHO; x++) {
-    if (y < suelo(x)) continue;
-    let c = A.leer(hierba, x, y);
-    if (y - suelo(x) < 3) c = x > 120 ? 'Gh' : 'G3'; // edge lit by the sunset
-    if (y > 212) c = A.oscurecer(c);
+    if (!prado(x, y)) continue;
+    let c = y - suelo(x) < 3 ? 'xH3' : 'xH1';
+    const gx = (x + (Math.floor(y / 8) % 2) * 6) % 12, gy = y % 8;
+    if ((gy === 4 && (gx === 3 || gx === 5)) || (gy === 5 && gx === 4)) c = 'xH0';
+    if (gy === 3 && gx === 4) c = 'xH2';
     A.pon(l, x, y, c);
   }
-  for (let k = 0; k < 14; k++) { const x = Math.floor(r() * 250), y = 196 + Math.floor(r() * 20); A.estampar(l, A.flor(r), x, y); }
-  // tall blades in the foreground, in silhouette
-  for (let x = 0; x < ANCHO; x += 2) { const alto = 4 + Math.floor(n2(x * 4, 77) * 14); for (let i = 0; i < alto; i++) A.pon(l, x + (i > alto - 3 ? 1 : 0), ALTO - 1 - i, 'BQ0'); }
+  contornear(prado);
+  for (let k = 0; k < 16; k++) {
+    const x = 6 + Math.floor(r() * 244), y = 198 + Math.floor(r() * 20), c = ['xFr', 'xFy', 'xFb', 'xFl'][k % 4];
+    for (const [dx, dy] of [[0, -1], [-1, 0], [1, 0], [0, 1]]) A.pon(l, x + dx, y + dy, c);
+    A.pon(l, x, y, 'xFy');
+    for (const [dx, dy] of [[0, -2], [-2, 0], [2, 0], [0, 2], [-1, -1], [1, -1], [-1, 1], [1, 1]]) if (A.leer(l, x + dx, y + dy) !== c && A.leer(l, x + dx, y + dy) !== 'xFy') A.pon(l, x + dx, y + dy, 'K');
+  }
 
   // ---- logo
   dibujarLogo(l);
@@ -157,7 +174,7 @@ function textoDorado(l, texto, veces, y0) {
     let c;
     if (!en(x, y - 1)) c = 'LG4';
     else if (!en(x, y + 1) || !en(x + 1, y + 1)) c = 'LG0';
-    else c = tono(['LG3', 'LG2', 'LG1'], (y / alto) * 1.1 + 0.05, x, y, 0.8);
+    else c = (y / alto) < 0.4 ? 'LG3' : (y / alto) < 0.75 ? 'LG2' : 'LG1'; // flat bands of gold
     if (c !== 'LG4' && c !== 'LG0' && !en(x - 1, y)) c = 'LG3';
     A.pon(l, x0 + x, y0 + y, c);
   }

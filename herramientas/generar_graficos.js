@@ -502,15 +502,16 @@ for (const dir of ['abajo', 'arriba', 'lado']) marcos.push(PJ.heroe(dir, 0, true
 marcos.forEach((m, k) => pegar(m, ...celda(k)));
 ['abajo', 'arriba', 'lado'].forEach((dir, n) => pegar(PJ.heroe(dir, 0, 'preparar'), ...celda(12 + n)));
 ['abajo', 'arriba', 'lado'].forEach((dir, n) => pegar(ARTE.tajo(dir), ...celda(16 + n)));
-pegar(ARTE.destello(), 96, 96); pegar(ARTE.corazon(2), 112, 96); pegar(ARTE.corazon(1), 96, 112); pegar(ARTE.corazon(0), 112, 112);
-pegar(ARTE.polvo(true), 96, 128); pegar(ARTE.polvo(false), 112, 128); pegar(ARTE.brillo(true), 96, 144); pegar(ARTE.brillo(false), 112, 144);
+const IC = require('./iconos'); // HUD icons and effects in the childlike style
+pegar(IC.destello(), 96, 96); pegar(IC.corazon(2), 112, 96); pegar(IC.corazon(1), 96, 112); pegar(IC.corazon(0), 112, 112);
+pegar(IC.polvo(true), 96, 128); pegar(IC.polvo(false), 112, 128); pegar(IC.brillo(true), 96, 144); pegar(IC.brillo(false), 112, 144);
 [[0, 160], [16, 160], [0, 176], [16, 176], [32, 160], [48, 160], [32, 176], [48, 176]].forEach(([x, y], a) => pegar(PJ.espadaAngulo(a), x, y));
 [[7, 7, 'W'], [8, 7, 'AM2'], [7, 8, 'AM2'], [8, 8, 'AM'], [6, 7, 'AM'], [9, 8, 'AM'], [7, 6, 'AM'], [8, 9, 'AM']].forEach(([x, y, c]) => ARTE.pon(hoja, 64 + x, 160 + y, c)); // firefly
-pegar(E1.llaveIcono(), 80, 160); pegar(E1.corazonPequeno(), 64, 176); pegar(E1.cristalAmbar(), 80, 176);
+pegar(IC.llave(), 80, 160); pegar(IC.corazonPequeno(), 64, 176); pegar(IC.cristalAmbar(), 80, 176);
 const E2 = require('./arte_episodio2');
-pegar(E2.cristalRocio(), 96, 160); pegar(E2.brazalete(), 112, 160); // 23 small: Dew Light 332, bracelet 334
+pegar(IC.cristalRocio(), 96, 160); pegar(IC.brazalete(), 112, 160); // 23 small: Dew Light 332, bracelet 334
 const MEJ = require('./arte_mejoras');
-pegar(MEJ.moneda(), 96, 176); pegar(MEJ.saquito(), 112, 176); // coin 364, material pouch 366
+pegar(IC.moneda(), 96, 176); pegar(IC.saquito(), 112, 176); // coin 364, material pouch 366
 
 const lienzoPip = ARTE.lienzo(64, 32);
 pegarEn(lienzoPip)(PJ.pip(0), 0, 0);

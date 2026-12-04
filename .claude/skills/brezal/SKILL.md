@@ -26,6 +26,7 @@ Tools outside the repo: PVSnesLib 4.8 `D:\snesdev\pvsneslib`, Mesen 2 `D:\snesde
 Childlike style (approved prototype: `graficos/maqueta_infantil.png`, from `herramientas/maqueta_infantil.js`): saturated colors, thick black outlines, flat shading in 2-3 bands lit from the top left, round shapes, chunky characters about two heads tall with big eyes. Original art only: the style of the 16-bit adventures, never their characters or assets.
 - `estilo.js`: the colors (prefix `x`), helpers (`bola`, `caja`, `contorno`) and the outdoor props and buildings; `avivar()` brightens colors of the older art.
 - `personajes.js`: the hero (all frames), the sword, villagers, NPCs and the beetle (16x24 inside 32x32 frames, feet at y = 29).
+- `iconos.js`: HUD icons, drops and effects (only the UI palette colors). `titulo.js`: the title illustration (flat sky bands, outlined hills and trees).
 - `zona_exterior.js` has its own 7 palettes (`PALETAS_EXTERIOR`); the caves, temple and ruins are flat with outlines; `personaje()` (arte_bosque) no longer dithers.
 - The hero palette is full (15): skin xPi*, browns xO*, tunic xC* (recolored by the armor), headband xG*, blade W/C2/C1/C0 (recolored by the weapon).
 
