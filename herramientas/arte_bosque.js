@@ -245,7 +245,7 @@ function personaje(ancho, alto, partes, opciones = {}) {
       if (d > 1) continue;
       const nz = Math.sqrt(1 - Math.min(d, 1));
       const v = (p.luz ?? 0.5) - dx * 0.32 - dy * 0.28 + nz * 0.25;
-      l.px[y * ancho + x] = tono(p.rampa, v, x, y, opciones.dither ?? 0.5);
+      l.px[y * ancho + x] = tono(p.rampa, v, x, y, opciones.dither ?? 0);
       parte[y * ancho + x] = z;
     }
   });
@@ -377,7 +377,7 @@ function escarabajo(fase = 0) {
 }
 
 // ---------------------------------------------------------------- forest extras
-Object.assign(COLORES, { W0: '#18305a', W1: '#284e86', W2: '#3c72aa', W3: '#78aed8' });
+Object.assign(COLORES, { W0: '#1848b8', W1: '#3078e8', W2: '#70b0ff', W3: '#e0f4ff' });
 PALETAS_BG.push(['G0', 'G1', 'G2', 'G3', 'G4', 'Gh', 'W0', 'W1', 'W2', 'W3', 'E0', 'E1', 'E2', 'Fw', 'K']); // water
 
 // Treetop texture that repeats every P px (to fill continuous woodland)

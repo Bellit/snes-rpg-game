@@ -10,9 +10,9 @@ export ROMNAME := juego
 AUDIOFILES := sonido/efectos.it sonido/titulo.it sonido/bosque.it sonido/aldea.it sonido/cueva.it sonido/jefe.it sonido/lago.it sonido/templo.it
 export SOUNDBANK := sonido/soundbank
 
-# ROM of 512 KB (16 banks of 32 KB)
-ROMBANKS := 16
-ROMSIZE := 09
+# ROM of 1 MB (32 banks of 32 KB)
+ROMBANKS := 32
+ROMSIZE := 0A
 
 # Battery-backed SRAM of 2 KB for the saved game (the inn)
 CARTRIDGETYPE := 02

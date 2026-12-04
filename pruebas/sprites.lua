@@ -14,7 +14,7 @@ emu.addEventCallback(function()
   if not PARTIDA_LISTA then return end
   frame = frame + 1
   emu.write(DIR.invulnerable, 59, W) -- after the decrement it's 58: visible phase of the blink
-  if frame == 30 then a = contar(214, 132, 99); b = contar(33, 90, 49); c = contar(231, 57, 74) end
+  if frame == 30 then a = contar(255, 214, 173); b = contar(132, 49, 181); c = contar(231, 57, 74) end
   if frame == 45 then
     d = contar(255, 255, 255)
     emu.stop(math.min(a, 255) + math.min(b, 255) * 256 + math.min(c, 255) * 65536 + math.min(d, 127) * 16777216)

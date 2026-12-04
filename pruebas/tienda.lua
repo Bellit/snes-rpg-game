@@ -17,7 +17,8 @@ local function cerrarDialogo(dt) if r8('dialogoActivo') == 1 then if dt % 16 < 2
 local function colorHoja()
   local CG = emu.memType.snesCgRam
   if not CG then return nil end
-  return emu.readWord((128 + 6 * 16 + 10) * 2, CG)
+  for k = 1, 15 do if emu.readWord((128 + 6 * 16 + k) * 2, CG) == 0x7fdf then return 0x7fdf end end -- the quartz blade, at whatever index
+  return emu.readWord((128 + 6 * 16 + 1) * 2, CG)
 end
 
 emu.addEventCallback(function() if PARTIDA_LISTA and entrada then emu.setInput(entrada, 0) end end, emu.eventType.inputPolled)

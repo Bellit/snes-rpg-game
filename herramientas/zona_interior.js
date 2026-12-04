@@ -12,7 +12,7 @@ require('./objetos_aldea'); // RT*, WA*
 require('./arte_episodio1'); // GD*
 
 Object.assign(A.COLORES, {
-  MD0: '#2a1a10', MD1: '#4e3220', MD2: '#74502e', MD3: '#9a7040', MD4: '#c09460', // planks
+  MD0: '#4a2410', MD1: '#7a4420', MD2: '#b06a30', MD3: '#d89048', MD4: '#f8c070', // planks
   FG0: '#7a1c08', FG1: '#d0501a', FG2: '#f8a030', FG3: '#fff0a0', // fire
 });
 const PALETAS_INTERIOR = [

@@ -4,14 +4,13 @@
 const A = require('./arte_bosque');
 require('./aldeanos'); // colors of the villagers (skin, hair, clothes)
 require('./arte_episodio1'); // gold (GD*)
+require('./zona_cueva'); // temple stone (TP*, TF*)
 
 Object.assign(A.COLORES, {
   RN0: '#103828', RN1: '#1e5a3a', RN2: '#3a8a4a', RN3: '#7ac060', RNV: '#e8e0b0', // frog
   LC0: '#140c20', LC1: '#2c1c40', LC2: '#4a3060', LC3: '#7a5a90', // owl
   NY0: '#1a1028', NY1: '#2e1c48', NY2: '#4a2e6e', NY3: '#6e4a96', // Nyra's cloak
   AN0: '#0c2a2a', AN1: '#164a42', AN2: '#2a6e5a', AN3: '#4a9a6e', AN4: '#8ac88a', // eel
-  TP0: '#141c24', TP1: '#24323e', TP2: '#3a4e5c', TP3: '#5a7280', TP4: '#8aa2ac', // temple stone
-  TF0: '#1c2a2c', TF1: '#2e4244', TF2: '#46605e', TF3: '#6a8a84', // temple floor
 });
 
 // Frog (side view, looking left). f=0 sitting, f=1 jumping (stretched).

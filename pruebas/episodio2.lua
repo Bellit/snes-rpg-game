@@ -134,7 +134,7 @@ emu.addEventCallback(function()
     if dt == 30 then bit(7, r8('jefeEstado') == 7 and r8('musicaActual') == MOD_JEFE) end
     ponerHeroe(248, 300, 1, 0) -- below the pond
     for n = 0, 5 do if emu.read(DIR.esqVida + n, W) > 0 then vioGota = true end end
-    if dt > 30 then maxAnguila = math.max(maxAnguila, contar(74, 156, 107)) end
+    if dt > 30 then maxAnguila = math.max(maxAnguila, contar(90, 214, 148)) end
     if dt > 450 then bit(8, vioGota); bit(9, maxAnguila > 20); siguiente() end
   elseif fase == 15 then -- head out and one point of health left: one blow from above
     if dt == 1 then

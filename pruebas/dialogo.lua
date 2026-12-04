@@ -10,7 +10,7 @@ local function contar(R, G, B)
   for i = 1, #buf do local c = buf[i]; if cerca((c >> 16) & 255, (c >> 8) & 255, c & 255, R, G, B) then n = n + 1 end end
   return n
 end
-local ORO, LETRA, BARBA = {214, 173, 82}, {255, 247, 239}, {206, 206, 214}
+local ORO, LETRA, BARBA = {214, 173, 82}, {255, 247, 239}, {247, 247, 255}
 
 emu.addEventCallback(function() if PARTIDA_LISTA and modo then emu.setInput({[modo] = true}, 0) end end, emu.eventType.inputPolled)
 emu.addEventCallback(function()

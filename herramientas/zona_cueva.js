@@ -1,4 +1,4 @@
-// Draws the cave (512x448 px) in the detailed style, from its plan of 32x28 blocks.
+// Draws the cave (512x448 px) in the childlike style (flat tones, thick outlines), from its plan of 32x28 blocks.
 // Rock walls with a vertical front (3/4 depth), dirt floor with pebbles,
 // crystals that light up the floor around them, and light coming in from the exit.
 //
@@ -9,21 +9,21 @@
 const A = require('./arte_bosque');
 
 Object.assign(A.COLORES, {
-  CW0: '#1a1420', CW1: '#2e2434', CW2: '#463a4c', CW3: '#625468', CW4: '#82748a',
-  CF0: '#1e160f', CF1: '#33261a', CF2: '#4a3825', CF3: '#644c32',
+  CW0: '#2a1838', CW1: '#4a3068', CW2: '#7050a0', CW3: '#9878c8', CW4: '#c8a8f0', // lilac rock
+  CF0: '#5a3a20', CF1: '#8a5c30', CF2: '#b88048', CF3: '#e0b070', // warm earth
   CR0: '#1e5a78', CR1: '#38a8c8', CR2: '#a0f0ff', LZ0: '#8a7a58', LZ1: '#d8c890',
 });
 const PALETAS_CUEVA = [['K', 'CW0', 'CW1', 'CW2', 'CW3', 'CW4', 'CF0', 'CF1', 'CF2', 'CF3', 'CR0', 'CR1', 'CR2', 'LZ0', 'LZ1']];
 Object.assign(A.COLORES, {
-  TP0: '#141c24', TP1: '#24323e', TP2: '#3a4e5c', TP3: '#5a7280', TP4: '#8aa2ac', // temple stone
-  TF0: '#1c2a2c', TF1: '#2e4244', TF2: '#46605e', TF3: '#6a8a84', // temple floor
+  TP0: '#1c3048', TP1: '#2c5078', TP2: '#4878b0', TP3: '#70a8e0', TP4: '#b0d8ff', // temple stone
+  TF0: '#305858', TF1: '#488880', TF2: '#68b0a0', TF3: '#a0e0c8', // temple floor
 });
 // Temple (episode 2): blue stone and water. It's drawn with the cave's names and repainted at the end.
 const PALETAS_TEMPLO = [['K', 'TP0', 'TP1', 'TP2', 'TP3', 'TP4', 'TF0', 'TF1', 'TF2', 'TF3', 'W0', 'W1', 'W2', 'W3', 'LZ1']];
 // Ruins of the sundial (episode 3): sandstone, drawn like the temple and repainted.
 Object.assign(A.COLORES, {
-  RU0: '#2a1c12', RU1: '#4e3622', RU2: '#7a5a38', RU3: '#a88458', RU4: '#d4b280', // walls
-  RF0: '#3a2a1a', RF1: '#5e4630', RF2: '#806448', RF3: '#a48866', // floor
+  RU0: '#4a2c10', RU1: '#8a5a28', RU2: '#c08848', RU3: '#e8b870', RU4: '#fff0b0', // walls
+  RF0: '#6a4a28', RF1: '#a07848', RF2: '#c8a068', RF3: '#f0d098', // floor
   MU0: '#8a2a14', MU1: '#e0a040', // paint of the murals
 });
 const PALETAS_RUINAS = [['K', 'RU0', 'RU1', 'RU2', 'RU3', 'RU4', 'RF0', 'RF1', 'RF2', 'RF3', 'MU0', 'MU1', 'W2', 'W3', 'LZ1']];
@@ -62,7 +62,6 @@ function dibujarCueva(plano, tema = 'cueva') {
   for (let y = 0; y < P; y++) for (let x = 0; x < P; x++) {
     const xx = x % 16, yy = y % 16, par = ((x >> 4) + (y >> 4)) & 1;
     let col = xx === 15 || yy === 15 ? 'CF0' : xx === 0 || yy === 0 ? 'CF3' : par ? 'CF2' : 'CF1';
-    if (col !== 'CF0' && col !== 'CF3' && rl() < 0.12) col = par ? 'CF1' : 'CF2';
     if ((xx === 14 && yy > 0) || (yy === 14 && xx > 0)) col = 'CF1';
     A.pon(losas, x, y, col);
   }
@@ -75,31 +74,29 @@ function dibujarCueva(plano, tema = 'cueva') {
       for (let i = 1; i <= FRENTE; i++) if (!pared(x, y + i)) { k = i; break; }
       if (k) {
         // lit rock face: texture of blocks + vertical veins, darker towards the foot
-        const base = A.leer(roca, x, y);
-        const v = 0.75 - (FRENTE - k) / (FRENTE * 2.2) + (vetas(x * 3, y) - 0.5) * 0.35;
-        c = base === 'CW0' ? 'CW0' : (['CW1', 'CW2', 'CW3', 'CW4'])[Math.max(0, Math.min(3, Math.floor(v * 4)))];
-        if (templo) { // rows of bricks with mortar
-          const fila = Math.floor((y - (y - k)) / 4), yy = ((FRENTE - k) % 4 + 4) % 4;
-          const junta = yy === 3 || ((x + (Math.floor((FRENTE - k) / 4) % 2) * 4) % 8 === 7);
-          c = junta ? 'CW1' : (['CW2', 'CW3', 'CW4'])[Math.max(0, Math.min(2, Math.floor((0.8 - (FRENTE - k) / (FRENTE * 1.8)) * 3)))];
-        }
-        if (k === FRENTE) c = 'K';
-        else if (k === 1) c = 'CW0';
+        // chunky blocks (rock) or bricks (temple, ruins) in flat tones, lit at the top left
+        const alto = templo ? 5 : 8, ancho = templo ? 10 : 16;
+        const fila = Math.floor((FRENTE - k) / alto), yy = (FRENTE - k) % alto, xx = (x + (fila % 2) * (ancho / 2)) % ancho;
+        c = yy === alto - 1 || xx === ancho - 1 ? 'CW1' : yy === 0 || xx === 0 ? 'CW4' : yy < alto / 2 ? 'CW3' : 'CW2';
+        if (k === FRENTE || k === 1) c = 'K';
       } else {
         // top of the wall: dark, like a void, with some speckles
-        const v = 0.35 + (vetas(x, y) - 0.5) * 0.6;
-        c = v > 0.62 ? 'CW1' : v > 0.3 ? 'CW0' : 'K';
-        if (!pared(x - 1, y) || !pared(x + 1, y) || !pared(x, y - 1)) c = 'CW2'; // lit edge at the top
+        c = (x + y * 2) % 23 === 0 ? 'CW1' : 'CW0';
+        if (!pared(x - 1, y) || !pared(x + 1, y) || !pared(x, y - 1)) c = 'K'; // thick outline
+        else if (!pared(x - 2, y) || !pared(x + 2, y) || !pared(x, y - 2)) c = 'CW2';
       }
     } else {
-      const v = 0.45 + (nSuelo(x, y) - 0.5) * 0.7 + (nFino(x, y) - 0.5) * 0.3;
-      c = SUELO[Math.max(0, Math.min(2, Math.floor(v * 3 + ((x * 5 + y * 3) % 4) / 8 - 0.2)))];
+      c = 'CF2';
+      const gx = (x + (Math.floor(y / 16) % 2) * 8) % 16, gy = y % 16;
+      if ((gx === 4 && gy === 6) || (gx === 11 && gy === 12)) c = 'CF1';
+      if ((gx === 4 && gy === 5) || (gx === 11 && gy === 11)) c = 'CF3';
       if (templo) c = A.leer(losas, x, y);
       else if (guijarros.has((y % P) * P + (x % P))) c = 'CF3';
       if (!templo && guijarros.has(((y - 1 + P) % P) * P + (x % P))) c = 'CF0';
       // shadow at the foot of the walls (above and on the left)
-      if (pared(x, y - 1) || pared(x, y - 2) || pared(x - 1, y)) c = 'CF0';
-      else if (pared(x, y - 3) || pared(x, y - 4) || pared(x - 2, y)) c = 'CF1';
+      if (pared(x - 1, y) || pared(x + 1, y)) c = 'K'; // outline at the sides of the walls
+      else if (pared(x, y - 1) || pared(x, y - 2) || pared(x - 2, y)) c = 'CF0';
+      else if (pared(x, y - 3) || pared(x, y - 4) || pared(x - 3, y)) c = 'CF1';
     }
     A.pon(escena, x, y, c);
   }

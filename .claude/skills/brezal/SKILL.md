@@ -21,6 +21,14 @@ An original action RPG for Super Nintendo (a real ROM, `juego.sfc`, 512 KB). The
 
 Tools outside the repo: PVSnesLib 4.8 `D:\snesdev\pvsneslib`, Mesen 2 `D:\snesdev\mesen`, make in `C:\msys64`. Nothing is drawn by hand: graphics and audio come out of the generators; what's generated isn't uploaded (see `.gitignore`).
 
+## Visual style
+
+Childlike style (approved prototype: `graficos/maqueta_infantil.png`, from `herramientas/maqueta_infantil.js`): saturated colors, thick black outlines, flat shading in 2-3 bands lit from the top left, round shapes, chunky characters about two heads tall with big eyes. Original art only: the style of the 16-bit adventures, never their characters or assets.
+- `estilo.js`: the colors (prefix `x`), helpers (`bola`, `caja`, `contorno`) and the outdoor props and buildings; `avivar()` brightens colors of the older art.
+- `personajes.js`: the hero (all frames), the sword, villagers, NPCs and the beetle (16x24 inside 32x32 frames, feet at y = 29).
+- `zona_exterior.js` has its own 7 palettes (`PALETAS_EXTERIOR`); the caves, temple and ruins are flat with outlines; `personaje()` (arte_bosque) no longer dithers.
+- The hero palette is full (15): skin xPi*, browns xO*, tunic xC* (recolored by the armor), headband xG*, blade W/C2/C1/C0 (recolored by the weapon).
+
 ## Map of the code
 
 | File | What it holds |
@@ -63,7 +71,7 @@ Walkable ones are in `PASABLE` (generator). Collisions come out of the plan (`zo
 - **HUD**: hearts and coin icon are sprites; the coin digits are gold letters on BG3 row 1 (`hudMapa`, uploaded with `hudSubir`). Clear it with `hudBorrar` on title/end screens.
 - **SRAM**: 2 KB (`CARTRIDGETYPE 02`, `SRAMSIZE 01` in the Makefile). `guardarPartida`/`hayPartida`/`cargarPartida`: 20 bytes with "BR", version and checksum.
 - **Sound**: each song + effects ≤ ~58 KB of SPC (`smconv -V` shows it). Effects at 12 kHz (`spcEffect(3, …)`). Music voices 0-4, effects on voice 7.
-- **ROM**: 512 KB (`ROMBANKS := 16` in the Makefile). If it fills up, go up to 1 MB.
+- **ROM**: 1 MB (`ROMBANKS := 32`, `ROMSIZE := 0A`). When it fills up the link fails with "No room for section ... in ROM bank 0": go up to 2 MB.
 
 ## Recipes
 

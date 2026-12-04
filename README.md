@@ -1,6 +1,6 @@
 # Crónicas de Brezal
 
-RPG de acción original para **Super Nintendo**, programado como una ROM real (`.sfc`) que funciona en emuladores y en una consola con cartucho flash. Inspirado en el estilo de los RPG de acción de 16 bits de finales de los 90.
+RPG de acción original para **Super Nintendo**, programado como una ROM real (`.sfc`) que funciona en emuladores y en una consola con cartucho flash. Inspirado en los RPG de acción de 16 bits, con un estilo de dibujo infantil y colorido: contornos gruesos, colores vivos y personajes cabezones (referencia: `graficos/maqueta_infantil.png`).
 
 La historia y el plan por episodios están en [GUION.md](GUION.md).
 

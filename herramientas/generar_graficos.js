@@ -10,7 +10,7 @@ const fs = require('fs');
 const path = require('path');
 const SNES = require('./snes');
 const ARTE = require('./arte_bosque');
-const { dibujarExterior } = require('./zona_exterior');
+const { dibujarExterior, PALETAS_EXTERIOR } = require('./zona_exterior');
 const { dibujarCueva } = require('./zona_cueva');
 const { dibujarTitulo } = require('./titulo');
 const { dibujarInterior } = require('./zona_interior');
@@ -420,27 +420,27 @@ const lienzoBosque = dibujarExterior(bosque);
 // background palettes: the first 5 (ground, foliage, rock, flowers, water) + the ones each zone needs
 const PALETAS_BASE = ARTE.PALETAS_BG.slice(0, 5);
 const PALETA_MUELLE = ['W0', 'W1', 'W2', 'W3', 'T0', 'T1', 'T2', 'K', 'E1', 'E2', 'G0', 'G1', 'G2', 'G3', 'Fw'];
-const rBosque = escribirZona('zona0', bosque, SNES.convertirFondo(lienzoBosque, ARTE.COLORES, PALETAS_BASE, 'G0', 1));
+const rBosque = escribirZona('zona0', bosque, SNES.convertirFondo(lienzoBosque, ARTE.COLORES, PALETAS_EXTERIOR, 'xH1', 1));
 const lienzoAldea = dibujarExterior(aldea);
-const rAldea = escribirZona('zona1', aldea, SNES.convertirFondo(lienzoAldea, ARTE.COLORES, ARTE.PALETAS_BG, 'G0', 1)); // + house and fountain
+const rAldea = escribirZona('zona1', aldea, SNES.convertirFondo(lienzoAldea, ARTE.COLORES, PALETAS_EXTERIOR, 'xH1', 1)); // + house and fountain
 const cuevaDibujada = dibujarCueva(cueva);
 const rCueva = escribirZona('zona2', cueva, SNES.convertirFondo(cuevaDibujada.escena, ARTE.COLORES, cuevaDibujada.paletas, 'K', 1));
 const santuarioDibujado = dibujarCueva(santuario);
 const rSantuario = escribirZona('zona3', santuario, SNES.convertirFondo(santuarioDibujado.escena, ARTE.COLORES, santuarioDibujado.paletas, 'K', 1));
 const lienzoLago = dibujarExterior(lago);
-const rLago = escribirZona('zona4', lago, SNES.convertirFondo(lienzoLago, ARTE.COLORES, [...PALETAS_BASE, PALETA_MUELLE], 'G0', 1));
+const rLago = escribirZona('zona4', lago, SNES.convertirFondo(lienzoLago, ARTE.COLORES, PALETAS_EXTERIOR, 'xH1', 1));
 const temploDibujado = dibujarCueva(templo, 'templo');
 const rTemplo = escribirZona('zona5', templo, SNES.convertirFondo(temploDibujado.escena, ARTE.COLORES, temploDibujado.paletas, 'K', 1));
 const galeriaDibujada = dibujarCueva(galeria);
 const rGaleria = escribirZona('zona7', galeria, SNES.convertirFondo(galeriaDibujada.escena, ARTE.COLORES, galeriaDibujada.paletas, 'K', 1));
 const lienzoJuncal = dibujarExterior(juncal);
-const rJuncal = escribirZona('zona8', juncal, SNES.convertirFondo(lienzoJuncal, ARTE.COLORES, PALETAS_BASE, 'G0', 1));
+const rJuncal = escribirZona('zona8', juncal, SNES.convertirFondo(lienzoJuncal, ARTE.COLORES, PALETAS_EXTERIOR, 'xH1', 1));
 const herreriaDibujada = dibujarInterior(herreria);
 const rHerreria = escribirZona('zona9', herreria, SNES.convertirFondo(herreriaDibujada.escena, ARTE.COLORES, herreriaDibujada.paletas, 'K', 1));
 const hostalDibujado = dibujarInterior(hostalDentro);
 const rHostal = escribirZona('zona10', hostalDentro, SNES.convertirFondo(hostalDibujado.escena, ARTE.COLORES, hostalDibujado.paletas, 'K', 1));
 const lienzoLadera = dibujarExterior(ladera);
-const rLadera = escribirZona('zona11', ladera, SNES.convertirFondo(lienzoLadera, ARTE.COLORES, PALETAS_BASE, 'G0', 1));
+const rLadera = escribirZona('zona11', ladera, SNES.convertirFondo(lienzoLadera, ARTE.COLORES, PALETAS_EXTERIOR, 'xH1', 1));
 const ruinasDibujadas = dibujarCueva(ruinas, 'ruinas');
 const rRuinas = escribirZona('zona12', ruinas, SNES.convertirFondo(ruinasDibujadas.escena, ARTE.COLORES, ruinasDibujadas.paletas, 'K', 1));
 const oscuraDibujada = dibujarCueva(oscura, 'ruinas');
@@ -482,6 +482,7 @@ for (const [nombre, r] of [['bosque', rBosque], ['aldea', rAldea], ['cueva', rCu
 //               26 Pip (5); 27 small: shards 396 398 (3)
 // Sprite palettes: 0 hero, 2 UI and 5 Pip are common; 1, 3 and 4 change in each zone.
 const ALDEANOS = require('./aldeanos');
+const PJ = require('./personajes'); // the characters in the childlike style
 const E1 = require('./arte_episodio1');
 function pegarEn(hoja) {
   return (spr, x0, y0) => { for (let y = 0; y < spr.alto; y++) for (let x = 0; x < spr.ancho; x++) { const c = spr.px[y * spr.ancho + x]; if (c) ARTE.pon(hoja, x0 + x, y0 + y, c); } };
@@ -490,17 +491,20 @@ const celda = (k) => [(k % 4) * 32, Math.floor(k / 4) * 32];
 function coloresDe(hoja, x0, y0, ancho, alto) { const s = new Set(); for (let y = y0; y < y0 + alto; y++) for (let x = x0; x < x0 + ancho; x++) { const c = hoja.px[y * hoja.ancho + x]; if (c) s.add(c); } return [...s]; }
 
 // ---- common sheet
+// the enemies, bosses and objects of the older art, brighter (childlike style)
+require('./arte_mejoras'); require('./arte_episodio2'); require('./arte_episodio3');
+require('./estilo').avivar(['M0', 'M1', 'M2', 'M3', 'M4', 'B0', 'B1', 'B2', 'MB0', 'MB1', 'MB2', 'MB3', 'QZ0', 'QZ1', 'QZ2', 'QZ3', 'QZ4', 'RN0', 'RN1', 'RN2', 'RN3', 'LC0', 'LC1', 'LC2', 'LC3', 'AN0', 'AN1', 'AN2', 'AN3', 'AN4', 'HG0', 'HG1', 'HG2', 'HG3', 'HS0', 'HS1', 'SP0', 'SP1', 'SP2', 'NY0', 'NY1', 'NY2', 'NY3', 'T0', 'T1', 'T2']);
 const hoja = ARTE.lienzo(128, 192);
 const pegar = pegarEn(hoja);
 const marcos = [];
-for (const dir of ['abajo', 'arriba', 'lado']) for (const paso of [0, 1, -1]) marcos.push(ARTE.heroe(dir, paso));
-for (const dir of ['abajo', 'arriba', 'lado']) marcos.push(ARTE.heroe(dir, 0, true));
+for (const dir of ['abajo', 'arriba', 'lado']) for (const paso of [0, 1, -1]) marcos.push(PJ.heroe(dir, paso));
+for (const dir of ['abajo', 'arriba', 'lado']) marcos.push(PJ.heroe(dir, 0, true));
 marcos.forEach((m, k) => pegar(m, ...celda(k)));
-['abajo', 'arriba', 'lado'].forEach((dir, n) => pegar(ARTE.heroe(dir, 0, 'preparar'), ...celda(12 + n)));
+['abajo', 'arriba', 'lado'].forEach((dir, n) => pegar(PJ.heroe(dir, 0, 'preparar'), ...celda(12 + n)));
 ['abajo', 'arriba', 'lado'].forEach((dir, n) => pegar(ARTE.tajo(dir), ...celda(16 + n)));
 pegar(ARTE.destello(), 96, 96); pegar(ARTE.corazon(2), 112, 96); pegar(ARTE.corazon(1), 96, 112); pegar(ARTE.corazon(0), 112, 112);
 pegar(ARTE.polvo(true), 96, 128); pegar(ARTE.polvo(false), 112, 128); pegar(ARTE.brillo(true), 96, 144); pegar(ARTE.brillo(false), 112, 144);
-[[0, 160], [16, 160], [0, 176], [16, 176], [32, 160], [48, 160], [32, 176], [48, 176]].forEach(([x, y], a) => pegar(ARTE.espadaAngulo(a), x, y));
+[[0, 160], [16, 160], [0, 176], [16, 176], [32, 160], [48, 160], [32, 176], [48, 176]].forEach(([x, y], a) => pegar(PJ.espadaAngulo(a), x, y));
 [[7, 7, 'W'], [8, 7, 'AM2'], [7, 8, 'AM2'], [8, 8, 'AM'], [6, 7, 'AM'], [9, 8, 'AM'], [7, 6, 'AM'], [8, 9, 'AM']].forEach(([x, y, c]) => ARTE.pon(hoja, 64 + x, 160 + y, c)); // firefly
 pegar(E1.llaveIcono(), 80, 160); pegar(E1.corazonPequeno(), 64, 176); pegar(E1.cristalAmbar(), 80, 176);
 const E2 = require('./arte_episodio2');
@@ -509,8 +513,8 @@ const MEJ = require('./arte_mejoras');
 pegar(MEJ.moneda(), 96, 176); pegar(MEJ.saquito(), 112, 176); // coin 364, material pouch 366
 
 const lienzoPip = ARTE.lienzo(64, 32);
-pegarEn(lienzoPip)(ALDEANOS.pip(0), 0, 0);
-pegarEn(lienzoPip)(ALDEANOS.pip(1), 32, 0);
+pegarEn(lienzoPip)(PJ.pip(0), 0, 0);
+pegarEn(lienzoPip)(PJ.pip(1), 32, 0);
 const palPip = coloresDe(lienzoPip, 0, 0, 64, 32);
 const palHeroe = [...new Set([...coloresDe(hoja, 0, 0, 128, 96), ...coloresDe(hoja, 0, 96, 96, 32), ...coloresDe(hoja, 0, 160, 64, 32)])];
 const paletasComunes = [palHeroe, [], ARTE.UI_PAL, [], [], palPip, [], []];
@@ -532,13 +536,13 @@ guardar('sprites_comun.pal', rComun.pal);
 const hex555 = (c) => '0x' + SNES.bgr555(c).toString(16).padStart(4, '0');
 const idx = (c) => { const i = palHeroe.indexOf(c); if (i < 0) throw new Error('el héroe no usa ' + c); return i + 1; };
 const HOJAS = [['W', 'C2', 'C1', 'C0'].map((c) => ARTE.COLORES[c]), ['#f0f4f8', '#b8c4d0', '#7888a0', '#3e4a5e'], ['#fff0ff', '#e8b0f8', '#b070e0', '#6a3a98']];
-const TELAS = [['C2', 'C1', 'C0'].map((c) => ARTE.COLORES[c]), ['#d09868', '#985e38', '#5a361e'], ['#90d8b0', '#40957a', '#1c5048']];
+const TELAS = [['xC2', 'xC1', 'xC0'].map((c) => ARTE.COLORES[c]), ['#d09868', '#985e38', '#5a361e'], ['#90d8b0', '#40957a', '#1c5048']];
 const equipoH = [
   '// GENERADO por herramientas/generar_graficos.js: no editar a mano.',
   '// Colors of the equipment (see aplicarEquipo in main.c)',
   `const u8 idxHoja[4] = {${['W', 'C2', 'C1', 'C0'].map(idx).join(', ')}};`,
   `const u16 colorHoja[12] = {${HOJAS.flat().map(hex555).join(', ')}};`,
-  `const u8 idxTela[3] = {${['C2', 'C1', 'C0'].map(idx).join(', ')}};`,
+  `const u8 idxTela[3] = {${['xC2', 'xC1', 'xC0'].map(idx).join(', ')}};`,
   `const u16 colorTela[9] = {${TELAS.flat().map(hex555).join(', ')}};`,
   '',
 ].join('\n');
@@ -562,14 +566,14 @@ function hojaZona(nombre, colocar, regiones) {
   hojasZona.push([nombre, h]);
 }
 const R = (k, paleta, ancho = 32, alto = 32) => { const [x, y] = celda(k - 24); return { x, y, ancho, alto, paleta }; };
-hojaZona('zona0', (c) => { c(24, ARTE.escarabajo(0), 6); c(25, ARTE.escarabajo(1), 6); }, [R(24, 1, 64)]);
+hojaZona('zona0', (c) => { c(24, PJ.escarabajo(0)); c(25, PJ.escarabajo(1)); }, [R(24, 1, 64)]);
 hojaZona('zona1', (c) => {
-  c(24, ALDEANOS.anciano(0)); c(25, ALDEANOS.anciano(1)); c(26, ALDEANOS.marta(0)); c(27, ALDEANOS.marta(1)); c(28, ALDEANOS.pip(0)); c(29, ALDEANOS.pip(1));
-  c(30, MEJ.bram(0)); c(31, MEJ.bram(1));
+  c(24, PJ.anciano(0)); c(25, PJ.anciano(1)); c(26, PJ.marta(0)); c(27, PJ.marta(1)); c(28, PJ.pip(0)); c(29, PJ.pip(1));
+  c(30, PJ.bram(0)); c(31, PJ.bram(1));
 }, [R(24, 3, 64), R(26, 4, 64), R(28, 5, 64), R(30, 3, 64)]);
 hojaZona('zona2', (c) => {
   c(24, E1.murcielago(0)); c(25, E1.murcielago(1)); c(26, E1.cofre(false)); c(27, E1.cofre(true)); c(28, E1.puerta());
-  c(30, ARTE.escarabajo(0), 6); c(31, ARTE.escarabajo(1), 6);
+  c(30, PJ.escarabajo(0)); c(31, PJ.escarabajo(1));
 }, [R(24, 1, 64), R(26, 3, 64), R(28, 3), R(30, 4, 64)]);
 hojaZona('zona3', (c, p) => {
   const cerrado = E1.guardian(false), abierto = E1.guardian(true);
@@ -577,37 +581,37 @@ hojaZona('zona3', (c, p) => {
   const mitadAbajo = ARTE.lienzo(64, 32);
   for (let y = 0; y < 32; y++) for (let x = 0; x < 64; x++) mitadAbajo.px[y * 64 + x] = abierto.px[(y + 32) * 64 + x];
   p(mitadAbajo, 64, 32); // frames 30 31
-  c(26, ALDEANOS.pip(0));
+  c(26, PJ.pip(0));
   p(E1.esquirla(0), 96, 0); p(E1.esquirla(1), 112, 0);
 }, [{ x: 0, y: 0, ancho: 64, alto: 64, paleta: 1 }, { x: 64, y: 32, ancho: 64, alto: 32, paleta: 1 }, R(26, 5), { x: 96, y: 0, ancho: 32, alto: 32, paleta: 3 }]);
 //   lake:     24-25 frog (1), 26-27 Bruno the boatman (3)
 //   temple:   24-25 owl (1), 26-27 chest (3), 28 grille (3), 29 block (3), 30-31 Nyra (4)
 //   pond:     24 eel head closed, 25 open, 28 neck (1); 26 small: drop 392 394, ripple 424 426 (3)
-hojaZona('zona4', (c) => { c(24, E2.rana(0)); c(25, E2.rana(1)); c(26, E2.barquero(0)); c(27, E2.barquero(1)); }, [R(24, 1, 64), R(26, 3, 64)]);
+hojaZona('zona4', (c) => { c(24, E2.rana(0)); c(25, E2.rana(1)); c(26, PJ.barquero(0)); c(27, PJ.barquero(1)); }, [R(24, 1, 64), R(26, 3, 64)]);
 hojaZona('zona5', (c) => {
-  c(24, E2.lechuza(0)); c(25, E2.lechuza(1)); c(26, E1.cofre(false)); c(27, E1.cofre(true)); c(28, E2.reja()); c(29, E2.bloque()); c(30, E2.nyra(0)); c(31, MEJ.estatua());
+  c(24, E2.lechuza(0)); c(25, E2.lechuza(1)); c(26, E1.cofre(false)); c(27, E1.cofre(true)); c(28, E2.reja()); c(29, E2.bloque()); c(30, PJ.nyra(0)); c(31, MEJ.estatua());
 }, [R(24, 1, 64), R(26, 3, 64), R(28, 3, 64), R(30, 4), R(31, 1)]); // 31: stone statue (Nyra has 1 frame)
 //   gallery:  24-25 bat (1), 26-27 chest (3), 28 small: switch off 448, on 450 (1), 29 barrier (1), 30-31 beetle (4)
 //   marsh:    24-25 frog (1), 26-27 mushroom (4), 28-29 Odo (3), 30 small: bramble 456 (1), spore 458 488 (4)
 hojaZona('zona7', (c, p) => {
   c(24, E1.murcielago(0)); c(25, E1.murcielago(1)); c(26, E1.cofre(false)); c(27, E1.cofre(true));
   p(MEJ.interruptor(false), 0, 32); p(MEJ.interruptor(true), 16, 32); c(29, MEJ.barrera());
-  c(30, ARTE.escarabajo(0), 6); c(31, ARTE.escarabajo(1), 6);
+  c(30, PJ.escarabajo(0)); c(31, PJ.escarabajo(1));
 }, [R(24, 1, 64), R(26, 3, 64), R(28, 1, 64), R(30, 4, 64)]);
 hojaZona('zona8', (c, p) => {
-  c(24, E2.rana(0)); c(25, E2.rana(1)); c(26, MEJ.hongo(0)); c(27, MEJ.hongo(1)); c(28, MEJ.odo(0)); c(29, MEJ.odo(1));
+  c(24, E2.rana(0)); c(25, E2.rana(1)); c(26, MEJ.hongo(0)); c(27, MEJ.hongo(1)); c(28, PJ.odo(0)); c(29, PJ.odo(1));
   p(MEJ.zarza(), 64, 32); p(MEJ.espora(0), 80, 32); p(MEJ.espora(1), 64, 48);
 }, [R(24, 1, 64), R(26, 4, 64), R(28, 3, 64), { x: 64, y: 32, ancho: 16, alto: 16, paleta: 1 }, { x: 80, y: 32, ancho: 16, alto: 16, paleta: 4 }, { x: 64, y: 48, ancho: 16, alto: 16, paleta: 4 }]);
 //   forge:    24 small: iron sword 384, leather armor 386 (1); 30-31 Bram (3)
 //   inn:      26-27 Marta (4)
-hojaZona('zona9', (c, p) => { p(MEJ.iconoEspada(), 0, 0); p(MEJ.iconoCota(), 16, 0); c(30, MEJ.bram(0)); c(31, MEJ.bram(1)); }, [{ x: 0, y: 0, ancho: 32, alto: 16, paleta: 1 }, R(30, 3, 64)]);
-hojaZona('zona10', (c) => { c(26, ALDEANOS.marta(0)); c(27, ALDEANOS.marta(1)); }, [R(26, 4, 64)]);
+hojaZona('zona9', (c, p) => { p(MEJ.iconoEspada(), 0, 0); p(MEJ.iconoCota(), 16, 0); c(30, PJ.bram(0)); c(31, PJ.bram(1)); }, [{ x: 0, y: 0, ancho: 32, alto: 16, paleta: 1 }, R(30, 3, 64)]);
+hojaZona('zona10', (c) => { c(26, PJ.marta(0)); c(27, PJ.marta(1)); }, [R(26, 4, 64)]);
 //   slope:    24-25 beetle (1), 31 sandstone statue (3)
 //   ruins:    24 gnomon (1), 25 small: sun stone off 388, lit 390, shadow 420 (1), 26-27 chest (3), 28 sun door (1), 31 statue (1)
 //   dark:     24-25 bat (1), 26-27 chest (3), 28 false wall (4)
 //   gnomon:   Sentinel 64x64 24 25 / 28 29 (1); 26 small: eye 392 (3), orb 394 424 (4), stone 426 (3); 27 Nyra (4)
 const E3 = require('./arte_episodio3');
-hojaZona('zona11', (c) => { c(24, ARTE.escarabajo(0), 6); c(25, ARTE.escarabajo(1), 6); c(31, MEJ.estatua(true)); }, [R(24, 1, 64), R(31, 3)]);
+hojaZona('zona11', (c) => { c(24, PJ.escarabajo(0)); c(25, PJ.escarabajo(1)); c(31, MEJ.estatua(true)); }, [R(24, 1, 64), R(31, 3)]);
 hojaZona('zona12', (c, p) => {
   c(24, E3.gnomon()); p(E3.piedraSol(false), 32, 0); p(E3.piedraSol(true), 48, 0); p(E3.sombra(), 32, 16);
   c(26, E1.cofre(false)); c(27, E1.cofre(true)); c(28, E3.puertaSol()); c(31, MEJ.estatua(true));
@@ -616,7 +620,7 @@ hojaZona('zona13', (c) => { c(24, E1.murcielago(0)); c(25, E1.murcielago(1)); c(
 hojaZona('zona14', (c, p) => {
   p(E3.centinela(), 0, 0); // frames 24 25 / 28 29
   p(E3.ojoCentinela(), 64, 0); p(E3.orbe(0), 80, 0); p(E3.orbe(1), 64, 16); p(E1.esquirla(0), 80, 16);
-  c(27, E2.nyra(0));
+  c(27, PJ.nyra(0));
 }, [{ x: 0, y: 0, ancho: 64, alto: 64, paleta: 1 }, { x: 64, y: 0, ancho: 16, alto: 16, paleta: 3 }, { x: 80, y: 0, ancho: 16, alto: 16, paleta: 4 }, { x: 64, y: 16, ancho: 16, alto: 16, paleta: 4 }, { x: 80, y: 16, ancho: 16, alto: 16, paleta: 3 }, R(27, 4)]);
 hojaZona('zona6', (c, p) => {
   c(24, E2.anguilaCabeza(false)); c(25, E2.anguilaCabeza(true)); c(28, E2.anguilaCuello());

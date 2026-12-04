@@ -92,7 +92,7 @@ emu.addEventCallback(function()
   elseif fase == 9 then -- let it fight for a while: it has to throw shards
     ponerHeroe(380, 330, 0, 0)
     for n = 0, 5 do if emu.read(DIR.esqVida + n, W) > 0 then vioEsquirla = true end end
-    if dt > 60 then maxCuarzo = math.max(maxCuarzo, contar(214, 181, 231)) end
+    if dt > 60 then maxCuarzo = math.max(maxCuarzo, contar(239, 222, 255)) end
     if dt > 260 then bit(4, vioEsquirla); bit(5, maxCuarzo > 100); siguiente() end
   elseif fase == 10 then -- with the chest closed the sword bounces off (it doesn't lose health)
     emu.write(DIR.jefeEstado, 3, W); emu.writeWord(DIR.jefeTiempo, 0, W); emu.write(DIR.jefeInv, 0, W)

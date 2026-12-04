@@ -23,7 +23,7 @@ emu.addEventCallback(function()
     if frame == t + 150 then bit(2, emu.readWord(DIR.camY, W) < 224 and emu.readWord(DIR.camY, W) > 0) end
     if emu.read(DIR.zona, W) == 1 then bit(3, true); fase = 2; t = frame; modo = nil end
   elseif fase == 2 and frame == t + 150 then
-    bit(4, iluminada() and contar(function(r, g, b) return r > 122 and r < 142 and g > 116 and g < 136 and b > 104 and b < 124 end) > 1500)
+    bit(4, iluminada() and contar(function(r, g, b) return r > 146 and r < 166 and g > 146 and g < 166 and b > 171 and b < 191 end) > 1500)
     modo = "down"; fase = 3
   elseif fase == 3 then
     if emu.read(DIR.zona, W) == 0 then bit(5, true); fase = 4; t = frame; modo = nil end
@@ -33,7 +33,7 @@ emu.addEventCallback(function()
   elseif fase == 5 then
     if emu.read(DIR.zona, W) == 2 then bit(6, true); fase = 6; t = frame; modo = nil end
   elseif fase == 6 and frame == t + 150 then
-    bit(7, iluminada() and contar(function(r, g, b) return r > 70 and r < 110 and g > 55 and g < 85 and b > 30 and b < 65 end) > 5000)
+    bit(7, iluminada() and contar(function(r, g, b) return r > 179 and r < 199 and g > 122 and g < 142 and b > 64 and b < 84 end) > 5000)
     bit(8, emu.readWord(DIR.heroeX, W) == 248 and emu.readWord(DIR.heroeY, W) == 400)
     emu.stop(res)
   end
