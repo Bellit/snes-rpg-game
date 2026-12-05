@@ -109,7 +109,7 @@ if (Toca "episodio5") {
 }
 if (Toca "episodio6") {
     "Episodio 6 completo"
-    $total += Mostrar (Ejecutar "episodio6.lua") @("se elige el episodio 6 y empieza en la llanura helada", "sin el manto no se cambia a la noche", "llega a Velaluna", "Nyra da el manto del Ocaso", "de noche el fondo se oscurece", "de noche las zarzas de sombra cierran el paso", "de dia no hay zarzas, pero tampoco puente", "de noche se cruza el puente de sombra", "llega al bosque de cristal", "llega a la guarida del Lobo", "empieza el Lobo del Invierno Largo (6 de vida)", "de dia la espada rebota en el Lobo", "de noche la espada lo hiere", "el Lobo se calma: FIN DEL EPISODIO 6")
+    $total += Mostrar (Ejecutar "episodio6.lua") @("se elige el episodio 6 y empieza en la llanura helada", "sin el manto no se cambia a la noche", "llega a Velaluna", "Nyra da el manto del Ocaso", "de noche el fondo se oscurece", "de noche las zarzas de sombra cierran el paso", "de dia no hay zarzas, pero tampoco puente", "de noche se cruza el puente de sombra", "llega al bosque de cristal", "llega a la guarida del Lobo", "empieza el Lobo del Invierno Largo (6 de vida)", "de dia la espada rebota en el Lobo", "de noche la espada lo hiere", "el Lobo se calma: FIN DEL EPISODIO 6", "la embestida va a 2 pixeles por fotograma", "aturdido contra la roca, la espada entra de dia")
 }
 if (Toca "enemigos") {
     "Enemigos y arboles"

@@ -80,7 +80,14 @@ emu.addEventCallback(function()
   elseif fase == 12 then -- by day the sword bounces off its frost
     if dt == 1 then ponerHeroe(r16('jefeX') - 22, r16('jefeY') + 4, 2, 0) end
     if dt == 3 then entrada = {b = true} end
-    if dt == 40 then bit(11, r8('jefeVida') == 6); siguiente() end
+    if dt == 40 then bit(11, r8('jefeVida') == 6) end
+    -- the charge goes at 2 px per frame (it can be dodged)
+    if dt == 41 then emu.writeWord(DIR.jefeX, 200, W); emu.writeWord(DIR.jefeY, 200, W); ponerHeroe(400, 208, 2, 0); emu.write(DIR.jefeEstado, 18, W); emu.writeWord(DIR.jefeTiempo, 39, W) end
+    if dt == 53 then local d = r16('jefeX') - 200; bit(14, r8('jefeEstado') == 19 and d >= 16 and d <= 24) end
+    -- dazed against the rock, the sword gets in even by day
+    if dt == 60 then emu.write(DIR.jefeEstado, 20, W); emu.writeWord(DIR.jefeTiempo, 0, W); ponerHeroe(r16('jefeX') - 22, r16('jefeY') + 4, 2, 0) end
+    if dt == 63 then entrada = {b = true} end
+    if dt == 95 then bit(15, r8('noche') == 0 and r8('jefeVida') == 5); siguiente() end
   elseif fase == 13 then -- at night it gets in
     if dt == 3 then entrada = {y = true} end
     if dt == 10 then emu.write(DIR.jefeVida, 1, W); ponerHeroe(r16('jefeX') - 22, r16('jefeY') + 4, 2, 0) end

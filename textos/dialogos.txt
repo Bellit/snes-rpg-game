@@ -523,6 +523,8 @@ Su pelaje brilla con la última luz del ocaso, duro como el hielo.
 
 Nyra dijo que solo le teme a la oscuridad... ¿Y si llamas a la noche con el manto?
 
+Cuando aúlla, embiste en línea recta: apártate. Si choca contra la roca se queda aturdido, y entonces la espada entra.
+
 [LOBO_FIN]
 El Lobo del Invierno Largo se tumba en la nieve, cansado. Su escarcha se deshace en copos.
 

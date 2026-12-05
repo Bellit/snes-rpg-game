@@ -54,7 +54,7 @@ La historia y el plan por episodios están en [GUION.md](GUION.md).
 - Al otro lado de la Bruma, un mundo helado en un atardecer que no acaba: la **llanura helada**, **Velaluna** (el pueblo de Nyra y Aren, con la anciana Ilse) y el **bosque de cristales de hielo**.
 - Nyra le cuenta a Aren lo que hizo y le da el **manto del Ocaso**: con **X o Y** se cambia entre el día y la noche fuera del pueblo. De noche aparecen **puentes de sombra** sobre las grietas del hielo, pero también **zarzas de sombra** que cierran el paso; hay que ir alternando.
 - De día cazan los **lobos de escarcha**, que acechan y saltan; de noche duermen y salen los **espíritus de luz robada**, que atraviesan árboles y rocas.
-- El **Lobo del Invierno Largo**: de día su escarcha para la espada; solo de noche se le puede herir. Su aullido devuelve el día y lanza esquirlas de hielo, y embiste hasta chocar con la roca. Detrás de él empiezan las Raíces del Mundo.
+- El **Lobo del Invierno Largo**: de día su escarcha para la espada; solo de noche se le puede herir. Su aullido devuelve el día y lanza esquirlas de hielo, y luego embiste en línea recta: si lo esquivas y choca con la roca se queda aturdido, y entonces la espada entra aunque sea de día. Detrás de él empiezan las Raíces del Mundo.
 
 **En general:**
 

@@ -2656,7 +2656,7 @@ void golpearJefe(u8 danio)
     else if (jefeTipo == JEFE_NYRA)
         vulnerable = jefeEstado == NY_VISIBLE;
     else if (jefeTipo == JEFE_LOBO)
-        vulnerable = noche; // at night its frost goes dull
+        vulnerable = noche || jefeEstado == LB_ATURDIDO; // at night its frost goes dull
     else if (jefeTipo == JEFE_REFLEJO)
     {
         vulnerable = jefeEstado == RF_AGOTADO;
@@ -2697,6 +2697,8 @@ void golpearJefe(u8 danio)
     sfx(SFX_GOLPE);
     if (jefeTipo == JEFE_LOBO && jefeEstado == JEFE_ANDAR && jefeTiempo < 90)
         jefeTiempo = 90; // hurt: it'll howl soon (and bring the day back)
+    if (jefeTipo == JEFE_LOBO && jefeEstado == LB_ATURDIDO && jefeTiempo < 80)
+        jefeTiempo = 80; // a blow shakes it awake sooner
     if (jefeTipo == JEFE_NYRA) // hit: she vanishes into the shadows
     {
         jefeEstado = NY_OCULTA;
@@ -3268,7 +3270,7 @@ void comprobarDanio(void)
         }
     if (jefeTipo != JEFE_REFLEJO && jefeEnCombate() && heroeX + 12 > jefeX && heroeX < jefeX + 28 && heroeY + 12 > jefeY && heroeY < jefeY + 28)
     {
-        herirHeroe(jefeX + 8, jefeY + 8, 2);
+        herirHeroe(jefeX + 8, jefeY + 8, jefeTipo == JEFE_LOBO ? 1 : 2);
         return;
     }
     for (n = 0; n < MAX_ESQUIRLAS; n++)
@@ -3680,7 +3682,9 @@ void actualizarLobo(void)
     if (jefeEstado == JEFE_ANDAR)
     {
         rfVolteado = dx > 0;
-        if (noche || (jefeTiempo & 1))
+        // it stalks slower than you walk (by day every 2nd frame, at night every 3rd), and
+        // while you're still blinking from a hit it holds back
+        if (!invulnerable && (noche ? (jefeTiempo % 3) == 0 : (jefeTiempo & 1)))
         {
             if (dx > 2 && jefeX < 440)
                 jefeX++;
@@ -3716,7 +3720,7 @@ void actualizarLobo(void)
     }
     else if (jefeEstado == LB_CARGA)
     {
-        for (k = 0; k < 3; k++)
+        for (k = 0; k < 2; k++) // 2 px per frame: the howl warns you, step aside
         {
             nx = jefeX + (angX[jefePunto] > 0 ? 1 : angX[jefePunto] < 0 ? -1 : 0);
             ny = jefeY + (angY[jefePunto] > 0 ? 1 : angY[jefePunto] < 0 ? -1 : 0);
@@ -3730,15 +3734,15 @@ void actualizarLobo(void)
             jefeX = nx;
             jefeY = ny;
         }
-        if (jefeTiempo >= 50)
+        if (jefeTiempo >= 40)
         {
             jefeEstado = JEFE_ANDAR;
             jefeTiempo = 0;
         }
     }
-    else if (jefeEstado == LB_ATURDIDO)
+    else if (jefeEstado == LB_ATURDIDO) // dazed against the rock: the sword gets in even by day
     {
-        if (jefeTiempo >= 70)
+        if (jefeTiempo >= 120)
         {
             jefeEstado = JEFE_ANDAR;
             jefeTiempo = 0;
