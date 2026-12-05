@@ -125,11 +125,12 @@ Cada episodio es un capítulo jugable de unos 20-40 minutos: una zona nueva o am
 - **Jefe:** **el Lobo del Invierno Largo**.
 - **Estado:** jugable entero. Zonas 19 (llanura), 20 (Velaluna), 21 (bosque de cristal) y 22 (guarida del Lobo). El manto (X o Y) cambia la paleta del fondo entre el ocaso y la noche. Los puentes de sombra (solo de noche) y las zarzas de sombra (solo de noche) se dibujan con una paleta propia que de día tiene los colores de lo que las rodea, así que aparecen solas al llegar la noche. En la llanura y en el bosque hay que alternar día y noche para cruzar zarzas y grietas. Lobos de día, espíritus de noche. El Lobo es vulnerable de noche o aturdido tras chocar con la roca al embestir; su aullido trae el día de vuelta. Acecha más despacio que Aren y cada roce quita medio corazón.
 
-### Episodio 7: Las raíces del mundo
+### Episodio 7: Las raíces del mundo ✅ *(hecho)*
 - **Historia:** un viaje subterráneo bajo la Bruma hasta los cimientos de la Torre del Alba, que ha surgido en el centro de Brezal. Por el camino, Aren libera a Marta y a otros aldeanos congelados, que se unen para ayudar. Nyra resulta herida protegiendo a Pip, y Aren sigue solo.
 - **Zonas:** cavernas de raíces luminosas y la base de la torre.
 - **Nuevo:** puzles que combinan día y noche con los objetos anteriores (brazalete, linterna y botas).
 - **Jefes:** **los dos últimos Guardianes**, ecos de luz de los compañeros de Tobías.
+- **Estado:** jugable entero. Zonas 23 (raíces luminosas), 24 (sala de Maren), 25 (cimientos) y 26 (base de la torre), todas con día y noche. Raíces dormidas (solo se pasa de noche), Marta congelada (la espada la libera de noche y te cura), bloque por el puente de sombra hasta la placa que abre la reja. Maren se esconde en cuatro pilares: de noche solo brilla el suyo; el pilar equivocado lanza esquirlas. Nyra queda herida protegiendo a Pip. En los cimientos se salta la grieta de noche con las botas sobre una plataforma de sombra; Bram congelado da la espada de cuarzo y tras unas raíces hay un contenedor de corazón. Corvin para la espada con el escudo de día y de noche se gira despacio: se le hiere por la espalda. Los aldeanos liberados se van tras hablar (no caben más colores en las paletas de sprites).
 
 ### Episodio 8: El amanecer compartido
 - **Historia:** la cima de la Torre del Alba. Tobías, fundido con el sol robado, se convierte en el **Custodio del Alba**. Aren no destruye las Luces: con el manto del Ocaso **devuelve su luz al cielo**. La Bruma se disuelve y, por primera vez en trescientos años, amanece en todo el mundo a la vez. Tobías, convertido en luz, le pide perdón a Brezal y se queda en el cielo como el lucero del alba.

@@ -533,3 +533,102 @@ Detrás de él, en la roca, se abre una grieta que baja hacia la oscuridad: las 
 Nyra: Lo conseguiste. Por aquí entraremos al valle por debajo, hasta la Torre del Alba.
 
 Pip: ¿Ahí abajo? ¿A oscuras? ...Vale. Pero yo voy en medio.
+
+# ---------------------------------------------------------------- Episode 7: the roots of the world
+[INTRO_EP7]
+Bajo la Bruma, el mundo tiene raíces. Son enormes y brillan con una luz dorada que sube despacio hacia el valle.
+
+Nyra: Es el sol robado. Corre por las raíces hasta la Torre del Alba, en el centro de Brezal.
+
+Tobías la alzó con las cuatro Luces. Allí arriba está él, y allí tenemos que llegar.
+
+[NYRA_RAICES]
+Nyra: Aquí abajo el manto también funciona. Con X o Y cambias entre el día y la noche.
+
+Esas raíces dormidas huyen de la luz de tu linterna, pero solo cuando todo está oscuro: de noche se apartan.
+
+Tobías tenía compañeros, los Guardianes del Alba. Sus ecos de luz siguen guardando la torre. Ten cuidado.
+
+[PIP_RAICES]
+Pip: Mi madre no estaba en Brezal cuando salimos... ¿Y si Tobías se la llevó?
+
+Si la ves, ¡sácala de ahí, Aren!
+
+[CONGELADO_MARTA7]
+¡Es Marta! Está encerrada en un cristal de luz, como en la fiesta.
+
+De día la luz robada brilla demasiado. Quizá de noche, con el manto, se apague lo justo para romperla.
+
+[MARTA_LIBRE]
+El cristal se rompe en mil chispas. Marta cae de rodillas y respira hondo.
+
+Marta: ¿Aren? ¡Qué frío más raro! Toma, déjame curarte esas heridas.
+
+Hay más gente atrapada aquí abajo. Yo me encargo de sacarlos. ¡Tú sigue!
+
+[REJA_RAICES]
+Una reja de raíces trenzadas cierra el paso al norte.
+
+En el pasillo del este hay una placa en el suelo y un bloque de piedra. Pero entre los dos se abre una grieta...
+
+[PLACA_RAICES]
+El bloque se hunde en la placa con un clic. Al norte, las raíces de la reja se retiran con un crujido.
+
+[MAREN]
+Una mujer hecha de luz te espera entre cuatro pilares de raíz.
+
+Maren: Así que tú eres el niño que trajo Tobías. Yo fui Guardiana del Alba, como él. Ahora solo soy un eco.
+
+Maren: Encuéntrame, si puedes.
+
+Se funde con uno de los pilares. De día todos brillan igual... Quizá de noche solo brille el suyo.
+
+[MAREN_FIN]
+Maren se deshace en chispas. Su último rayo sale disparado hacia Pip.
+
+¡Nyra se pone delante! El rayo la alcanza en el hombro y cae al suelo.
+
+Nyra: Estoy bien... Solo necesito descansar. Sigue tú, Aren. Pip se queda conmigo.
+
+[NYRA_HERIDA]
+Nyra: No te preocupes por mí. Pip me cuida.
+
+Al norte está la grieta de los cimientos. De noche flota en medio una losa de sombra: corre con las botas y salta.
+
+[PIP_HERIDA]
+Pip: Yo cuido de tu hermana. ¡Prometido!
+
+Tú dale una lección a ese Tobías.
+
+[CONGELADO_BRAM7]
+¡Es Bram! Tiene el martillo levantado, atrapado en un cristal de luz.
+
+De día brilla demasiado. De noche quizá se pueda romper.
+
+[BRAM_LIBRE]
+El cristal estalla. Bram sacude la cabeza y se mira las manos.
+
+Bram: ¡Por mis barbas! Aren, chico, me has salvado. Toma: es la espada de cuarzo que estaba forjando.
+
+¡Has conseguido la espada de cuarzo! Golpea más fuerte. Ya la llevas puesta.
+
+[BRAM_LIBRE_MONEDAS]
+El cristal estalla. Bram sacude la cabeza y se mira las manos.
+
+Bram: ¡Por mis barbas! Aren, chico, me has salvado. Toma, para el camino.
+
+¡Has conseguido 50 monedas!
+
+[CORVIN]
+Delante de la puerta de la torre hay un caballero de luz con un escudo enorme.
+
+Corvin: Soy Corvin, Guardián del Alba. Nadie sube a la torre mientras yo la guarde.
+
+Su escudo lo cubre por delante, y a la luz del día no te pierde de vista. A oscuras, quizá le cueste girarse.
+
+[CORVIN_FIN]
+Corvin se arrodilla y su escudo se apaga.
+
+Corvin: Tobías... ya no es el que conocimos. Sube, muchacho. Termina lo que nosotros no supimos parar.
+
+La puerta de la Torre del Alba se abre. Arriba, el sol robado late como un corazón.

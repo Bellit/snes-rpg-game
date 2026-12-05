@@ -1,5 +1,5 @@
 /*---------------------------------------------------------------------------------
-    Crónicas de Brezal - Episodes 1 to 6
+    Crónicas de Brezal - Episodes 1 to 7
     (the story is in GUION.md)
 
     Episode 1, "Awakening in the moss": forest, Brezal, crystal cave and the Quartz Guardian.
@@ -56,6 +56,12 @@ extern char gfx_zona19, gfx_zona19_end, map_zona19, map_zona19_end, pal_zona19, 
 extern char gfx_zona20, gfx_zona20_end, map_zona20, map_zona20_end, pal_zona20, pal_zona20_end, col_zona20;
 extern char gfx_zona21, gfx_zona21_end, map_zona21, map_zona21_end, pal_zona21, pal_zona21_end, col_zona21, pal_zona21n;
 extern char gfx_zona22, gfx_zona22_end, map_zona22, map_zona22_end, pal_zona22, pal_zona22_end, col_zona22, pal_zona22n;
+extern char gfx_spr_zona23, gfx_spr_zona23_end, pal_spr_zona23, gfx_spr_zona24, gfx_spr_zona24_end, pal_spr_zona24;
+extern char gfx_spr_zona25, gfx_spr_zona25_end, pal_spr_zona25, gfx_spr_zona26, gfx_spr_zona26_end, pal_spr_zona26;
+extern char gfx_zona23, gfx_zona23_end, map_zona23, map_zona23_end, pal_zona23, pal_zona23_end, col_zona23, pal_zona23n;
+extern char gfx_zona24, gfx_zona24_end, map_zona24, map_zona24_end, pal_zona24, pal_zona24_end, col_zona24, pal_zona24n;
+extern char gfx_zona25, gfx_zona25_end, map_zona25, map_zona25_end, pal_zona25, pal_zona25_end, col_zona25, pal_zona25n;
+extern char gfx_zona26, gfx_zona26_end, map_zona26, map_zona26_end, pal_zona26, pal_zona26_end, col_zona26, pal_zona26n;
 extern char pal_zona17, pal_zona17_end, pal_zona18, pal_zona18_end; // episode 5: the village and the forest in white light
 
 extern char gfx_zona0, gfx_zona0_end, map_zona0, map_zona0_end, pal_zona0, pal_zona0_end, col_zona0;
@@ -110,9 +116,13 @@ extern char gfx_titulo, gfx_titulo_end, map_titulo, map_titulo_end, pal_titulo, 
 #define ZONA_VELALUNA 20 // the village of the exiles
 #define ZONA_CRISTAL 21 // the forest of ice crystals
 #define ZONA_GUARIDA 22 // the den of the Wolf of the Long Winter
-#define NUM_ZONAS 23
+#define ZONA_RAICES 23 // episode 7: the luminous roots (the block, the plate and Marta)
+#define ZONA_MAREN 24 // the hall of Maren, the first echo
+#define ZONA_CIMIENTOS 25 // the foundations: the platform of shadow over the crack, Bram
+#define ZONA_TORRE 26 // the base of the Tower of Dawn: Corvin
+#define NUM_ZONAS 27
 
-#define ULTIMO_EPISODIO 6
+#define ULTIMO_EPISODIO 7
 
 // Direction the hero faces
 #define DIR_ABAJO 0
@@ -187,6 +197,13 @@ extern char gfx_titulo, gfx_titulo_end, map_titulo, map_titulo_end, pal_titulo, 
 #define FOT_ESPIRITU 26 // spirit of stolen light (2 frames)
 #define FOT_LOBO_GRANDE 24 // den: the Wolf 64x64 (24 25 / 28 29; howling top half 26 27)
 #define TILE_HIELO 456 // ice shard (2nd frame +2)
+#define FOT_MAREN 26 // hall of Maren: Maren (casting +1)
+#define TILE_ESQUIRLA_MAREN 452 // her shards of light (+2)
+#define TILE_RESPLANDOR 484 // the glow of a pillar (+2)
+#define FOT_CORVIN 24 // base of the tower: Corvin (shouting +1)
+#define TILE_ESCUDO 392
+#define TILE_ESQUIRLA_TORRE 448
+#define FOT_BRAM_CONGELADO 30 // foundations
 
 // Sprite palettes: 0 hero, 2 UI and 5 Pip are common; 1, 3 and 4 change in each zone;
 // 6 is the hero's palette with the blade of the equipped sword
@@ -324,6 +341,14 @@ const char *const nombreArmadura[3] = {"TUNICA", "COTA DE CUERO", "COTA CAPARAZO
 #define EV2_EPISODIO5 0x1FFF // everything up to episode 5 (to start directly at episode 6)
 #define EV2_MANTO 0x2000 // the cloak of Dusk: X / Y change between day and night
 #define EV2_LOBO 0x4000 // the Wolf of the Long Winter is calm: the way to the Roots
+#define EV2_EPISODIO6 0x7FFF // everything up to episode 6 (to start directly at episode 7)
+// Episode 7 events: bits of 'eventos3' (the objects of zones 23 onwards use them)
+#define EV3_PLACA 0x0001 // the block is on the plate of the roots: the grille is open
+#define EV3_MARTA 0x0002 // Marta freed
+#define EV3_MAREN 0x0004 // Maren is gone; Nyra is hurt
+#define EV3_BRAM 0x0008 // Bram freed
+#define EV3_CORVIN 0x0010 // Corvin is gone: the door of the tower
+#define EV3_COFRE 0x0020 // chest of the foundations (a heart)
 
 // What happens when a dialogue closes
 #define ACC_NADA 0
@@ -403,6 +428,13 @@ const u8 habPal[3] = {4, 5, 3}; // PAL_ZONA4, PAL_PIP, PAL_ZONA3
 #define LB_CARGA 19 // charges in a straight line
 #define LB_ATURDIDO 20 // crashed against the rock
 #define LOBO_VIDA 6
+#define JEFE_MAREN 6 // Maren, echo of light: she hides in one of four pillars (at night only hers shines)
+#define MR_OCULTA 21 // in her pillar: the sword finds her there
+#define MR_FUERA 22 // knocked out of her pillar: the only moment she takes damage
+#define MAREN_VIDA 4
+#define JEFE_CORVIN 7 // Corvin, echo of light with a shield: by day he always faces you; in the dark he turns slowly
+#define CV_GRITO 23 // a shout of light: the day comes back and shards fly
+#define CORVIN_VIDA 6
 #define NYRA_VIDA 3
 #define NYRA_VIDA_CUMBRE 5
 #define NY_OCULTA 12
@@ -417,17 +449,20 @@ const s16 enemZonaX[NUM_ZONAS * 4] = {96, 384, 128, 416, 0, 0, 0, 0, 128, 352, 8
                                       192, 400, 96, 288, 368, 96, 96, 128, 0, 0, 0, 0, 0, 0, 0, 0,
                                       64, 400, 288, 176, 192, 352, 192, 0, 128, 352, 240, 0, 0, 0, 0, 0,
                                       320, 160, 400, 96, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-                                      96, 400, 160, 352, 0, 0, 0, 0, 64, 416, 240, 400, 0, 0, 0, 0};
+                                      96, 400, 160, 352, 0, 0, 0, 0, 64, 416, 240, 400, 0, 0, 0, 0,
+                                      96, 272, 176, 0, 0, 0, 0, 0, 128, 352, 160, 0, 0, 0, 0, 0};
 const s16 enemZonaY[NUM_ZONAS * 4] = {96, 192, 352, 320, 0, 0, 0, 0, 80, 96, 288, 256, 0, 0, 0, 0, 256, 256, 320, 380, 80, 80, 240, 208, 0, 0, 0, 0,
                                       144, 224, 336, 352, 224, 256, 144, 384, 0, 0, 0, 0, 0, 0, 0, 0,
                                       224, 320, 128, 288, 208, 208, 368, 0, 128, 128, 280, 0, 0, 0, 0, 0,
                                       368, 240, 160, 48, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-                                      360, 300, 260, 400, 0, 0, 0, 0, 280, 280, 160, 64, 0, 0, 0, 0};
+                                      360, 300, 260, 400, 0, 0, 0, 0, 280, 280, 160, 64, 0, 0, 0, 0,
+                                      256, 160, 224, 0, 0, 0, 0, 0, 320, 336, 112, 0, 0, 0, 0, 0};
 const u8 enemZonaTipo[NUM_ZONAS * 4] = {0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 2, 2, 2, 2, 3, 3, TIPO_ESTATUA, TIPO_ESTATUA, 0, 0, 0, 0,
                                         1, 1, 0, 1, TIPO_HONGO, TIPO_HONGO, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0,
                                         0, 0, TIPO_ESTATUA, TIPO_ESTATUA, TIPO_ESTATUA, TIPO_ESTATUA, TIPO_ESTATUA, 0, 1, 1, 1, 0, 0, 0, 0, 0,
                                         TIPO_CABRA, TIPO_CABRA, TIPO_CABRA, TIPO_CABRA, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-                                        TIPO_LOBO, TIPO_LOBO, TIPO_ESPIRITU, TIPO_ESPIRITU, 0, 0, 0, 0, TIPO_ESPIRITU, TIPO_LOBO, TIPO_LOBO, TIPO_ESPIRITU, 0, 0, 0, 0};
+                                        TIPO_LOBO, TIPO_LOBO, TIPO_ESPIRITU, TIPO_ESPIRITU, 0, 0, 0, 0, TIPO_ESPIRITU, TIPO_LOBO, TIPO_LOBO, TIPO_ESPIRITU, 0, 0, 0, 0,
+                                        0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0};
 
 // Objects: type, position (collision box) and event that marks them as used
 const u8 objZonaTipo[NUM_ZONAS * 6] = {
@@ -453,47 +488,56 @@ const u8 objZonaTipo[NUM_ZONAS * 6] = {
     0, 0, 0, 0, 0, 0, // frozen plain
     OBJ_HABITANTE, OBJ_HABITANTE, OBJ_HABITANTE, 0, 0, 0, // Velaluna: Nyra, Pip and Ilse
     0, 0, 0, 0, 0, 0, // crystal forest
-    0, 0, 0, 0, 0, 0}; // den of the Wolf
+    0, 0, 0, 0, 0, 0, // den of the Wolf
+    OBJ_HABITANTE, OBJ_HABITANTE, OBJ_CONGELADO, OBJ_BLOQUE, OBJ_REJA, 0, // roots: Nyra, Pip, Marta, the block and the grille
+    OBJ_REJA, OBJ_HABITANTE, OBJ_HABITANTE, 0, 0, 0, // hall of Maren: the grille; Nyra (hurt) and Pip
+    OBJ_CONGELADO, OBJ_COFRE, 0, 0, 0, 0, // foundations: Bram and the chest
+    0, 0, 0, 0, 0, 0}; // base of the tower
 const s16 objZonaX[NUM_ZONAS * 6] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 416, 240, 0, 0, 0, 0, 240, 192, 0, 0, 0, 0,
                                      200, 0, 0, 0, 0, 0, 448, 240, 0, 0, 0, 240, 240, 0, 0, 0, 0, 0,
                                      64, 432, 48, 256, 248, 432, 176, 272, 272, 16, 0, 0, 160, 192, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
                                      0, 0, 0, 0, 0, 0, 240, 320, 248, 160, 240, 448, 136, 360, 128, 128, 0, 0, 240, 0, 0, 0, 0, 0,
                                      64, 432, 0, 0, 0, 0, 240, 0, 0, 0, 0, 0, 128, 368, 0, 0, 0, 0, 416, 368, 0, 0, 0, 0,
-                                     0, 0, 0, 0, 0, 0, 192, 304, 248, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+                                     0, 0, 0, 0, 0, 0, 192, 304, 248, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                                     208, 288, 80, 384, 240, 0, 240, 208, 288, 0, 0, 0, 128, 384, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
 const s16 objZonaY[NUM_ZONAS * 6] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 224, 192, 0, 0, 0, 0, 96, 112, 0, 0, 0, 0,
                                      128, 0, 0, 0, 0, 0, 208, 160, 0, 0, 0, 64, 80, 0, 0, 0, 0, 0,
                                      48, 48, 384, 112, 48, 384, 96, 336, 192, 288, 0, 0, 144, 144, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
                                      0, 0, 0, 0, 0, 0, 272, 272, 352, 272, 176, 272, 64, 64, 320, 384, 0, 0, 96, 0, 0, 0, 0, 0,
                                      352, 176, 0, 0, 0, 0, 96, 0, 0, 0, 0, 0, 216, 216, 0, 0, 0, 0, 128, 128, 0, 0, 0, 0,
-                                     0, 0, 0, 0, 0, 0, 224, 224, 176, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+                                     0, 0, 0, 0, 0, 0, 224, 224, 176, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                                     368, 368, 176, 256, 64, 0, 48, 352, 352, 0, 0, 0, 112, 96, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
 const u16 objZonaEvento[NUM_ZONAS * 6] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, EV_COFRE_CORAZON, EV_PUERTA, 0, 0, 0, 0, EV_LUZ_AMBAR, EV_PIP, 0, 0, 0, 0,
                                           0, 0, 0, 0, 0, 0, EV_BRAZALETE, EV_PLACA, 0, 0, 0, EV_NYRA, EV_LUZ_ROCIO, 0, 0, 0, 0, 0,
                                           0, 0, 0, EV_BARRERA, EV_COFRE_LLAVE, EV_COFRE_GALERIA, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
                                           0, 0, 0, 0, 0, 0, 0, 0, 1, 2, EV2_RELOJ, EV2_LINTERNA, 1, 2, 0, EV2_COFRE_OSCURO, 0, 0, EV2_LUZ_PIEDRA, 0, 0, 0, 0, 0,
                                           EV2_BOTAS, EV2_COFRE_SENDERO, 0, 0, 0, 0, EV2_LUZ_VIENTO, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-                                          0, 0, 0, 0, 0, 0, 0, 1, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+                                          0, 0, 0, 0, 0, 0, 0, 1, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                                          0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, EV3_COFRE, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
 
 // Exits: if the hero's feet step into the block rectangle (x1,y1)-(x2,y2)
 // of zone 'salZona', they travel to zone 'salDestino' at position (salDestX, salDestY)
-#define NUM_SALIDAS 39
+#define NUM_SALIDAS 47
 const u8 salZona[NUM_SALIDAS] = {ZONA_BOSQUE, ZONA_BOSQUE, ZONA_ALDEA, ZONA_CUEVA, ZONA_CUEVA, ZONA_SANTUARIO, ZONA_ALDEA,
                                  ZONA_LAGO, ZONA_TEMPLO, ZONA_TEMPLO, ZONA_ESTANQUE, ZONA_CUEVA, ZONA_GALERIA, ZONA_JUNCAL, ZONA_JUNCAL,
                                  ZONA_ALDEA, ZONA_ALDEA, ZONA_HOSTAL, ZONA_HERRERIA,
                                  ZONA_ALDEA, ZONA_LADERA, ZONA_LADERA, ZONA_RUINAS, ZONA_RUINAS, ZONA_OSCURA, ZONA_RUINAS, ZONA_GNOMON,
                                  ZONA_LADERA, ZONA_SENDERO, ZONA_SENDERO, ZONA_CUMBRE, ZONA_CONGELADA, ZONA_BOSQUE_BLANCO,
-                                 ZONA_LLANURA, ZONA_CRISTAL, ZONA_LLANURA, ZONA_VELALUNA, ZONA_CRISTAL, ZONA_GUARIDA};
-const u8 salX1[NUM_SALIDAS] = {15, 26, 15, 15, 15, 15, 0, 31, 15, 15, 15, 0, 31, 31, 0, 15, 4, 15, 15, 31, 0, 20, 15, 0, 31, 15, 15, 31, 0, 15, 15, 15, 15, 15, 15, 31, 0, 15, 15};
-const u8 salY1[NUM_SALIDAS] = {0, 6, 27, 27, 1, 27, 24, 22, 27, 1, 27, 17, 17, 24, 22, 6, 14, 19, 19, 7, 7, 6, 27, 17, 17, 1, 27, 17, 23, 0, 27, 27, 0, 0, 27, 21, 21, 0, 27};
-const u8 salX2[NUM_SALIDAS] = {16, 26, 16, 16, 16, 16, 0, 31, 16, 16, 16, 0, 31, 31, 0, 16, 4, 16, 16, 31, 0, 20, 16, 0, 31, 16, 16, 31, 0, 16, 16, 16, 16, 16, 16, 31, 0, 16, 16};
-const u8 salY2[NUM_SALIDAS] = {0, 6, 27, 27, 1, 27, 25, 23, 27, 1, 27, 18, 18, 25, 23, 6, 14, 19, 19, 8, 8, 6, 27, 18, 18, 1, 27, 18, 24, 0, 27, 27, 0, 0, 27, 22, 22, 0, 27};
+                                 ZONA_LLANURA, ZONA_CRISTAL, ZONA_LLANURA, ZONA_VELALUNA, ZONA_CRISTAL, ZONA_GUARIDA,
+                                 ZONA_GUARIDA, ZONA_RAICES, ZONA_RAICES, ZONA_MAREN, ZONA_MAREN, ZONA_CIMIENTOS, ZONA_CIMIENTOS, ZONA_TORRE};
+const u8 salX1[NUM_SALIDAS] = {15, 26, 15, 15, 15, 15, 0, 31, 15, 15, 15, 0, 31, 31, 0, 15, 4, 15, 15, 31, 0, 20, 15, 0, 31, 15, 15, 31, 0, 15, 15, 15, 15, 15, 15, 31, 0, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15};
+const u8 salY1[NUM_SALIDAS] = {0, 6, 27, 27, 1, 27, 24, 22, 27, 1, 27, 17, 17, 24, 22, 6, 14, 19, 19, 7, 7, 6, 27, 17, 17, 1, 27, 17, 23, 0, 27, 27, 0, 0, 27, 21, 21, 0, 27, 2, 27, 0, 27, 0, 27, 0, 27};
+const u8 salX2[NUM_SALIDAS] = {16, 26, 16, 16, 16, 16, 0, 31, 16, 16, 16, 0, 31, 31, 0, 16, 4, 16, 16, 31, 0, 20, 16, 0, 31, 16, 16, 31, 0, 16, 16, 16, 16, 16, 16, 31, 0, 16, 16, 15, 16, 16, 16, 16, 16, 16, 16};
+const u8 salY2[NUM_SALIDAS] = {0, 6, 27, 27, 1, 27, 25, 23, 27, 1, 27, 18, 18, 25, 23, 6, 14, 19, 19, 8, 8, 6, 27, 18, 18, 1, 27, 18, 24, 0, 27, 27, 0, 0, 27, 22, 22, 0, 27, 2, 27, 0, 27, 0, 27, 0, 27};
 const u8 salDestino[NUM_SALIDAS] = {ZONA_ALDEA, ZONA_CUEVA, ZONA_BOSQUE, ZONA_BOSQUE, ZONA_SANTUARIO, ZONA_CUEVA, ZONA_JUNCAL,
                                     ZONA_JUNCAL, ZONA_LAGO, ZONA_ESTANQUE, ZONA_TEMPLO, ZONA_GALERIA, ZONA_CUEVA, ZONA_ALDEA, ZONA_LAGO,
                                     ZONA_HOSTAL, ZONA_HERRERIA, ZONA_ALDEA, ZONA_ALDEA,
                                     ZONA_LADERA, ZONA_ALDEA, ZONA_RUINAS, ZONA_LADERA, ZONA_OSCURA, ZONA_RUINAS, ZONA_GNOMON, ZONA_RUINAS,
                                     ZONA_SENDERO, ZONA_LADERA, ZONA_CUMBRE, ZONA_SENDERO, ZONA_BOSQUE_BLANCO, ZONA_CONGELADA,
-                                    ZONA_CRISTAL, ZONA_LLANURA, ZONA_VELALUNA, ZONA_LLANURA, ZONA_GUARIDA, ZONA_CRISTAL};
-const s16 salDestX[NUM_SALIDAS] = {248, 248, 248, 416, 248, 248, 472, 24, 200, 248, 248, 456, 40, 24, 472, 248, 248, 248, 64, 24, 472, 248, 320, 456, 24, 248, 248, 24, 472, 248, 248, 248, 248, 248, 248, 24, 472, 248, 248};
-const s16 salDestY[NUM_SALIDAS] = {400, 400, 24, 112, 392, 44, 388, 356, 176, 392, 44, 276, 276, 388, 352, 284, 284, 116, 244, 116, 116, 400, 116, 276, 276, 392, 44, 372, 276, 392, 40, 24, 400, 400, 24, 340, 340, 392, 24};
+                                    ZONA_CRISTAL, ZONA_LLANURA, ZONA_VELALUNA, ZONA_LLANURA, ZONA_GUARIDA, ZONA_CRISTAL,
+                                    ZONA_RAICES, ZONA_GUARIDA, ZONA_MAREN, ZONA_RAICES, ZONA_CIMIENTOS, ZONA_MAREN, ZONA_TORRE, ZONA_CIMIENTOS};
+const s16 salDestX[NUM_SALIDAS] = {248, 248, 248, 416, 248, 248, 472, 24, 200, 248, 248, 456, 40, 24, 472, 248, 248, 248, 64, 24, 472, 248, 320, 456, 24, 248, 248, 24, 472, 248, 248, 248, 248, 248, 248, 24, 472, 248, 248, 248, 248, 248, 248, 248, 248, 248, 248};
+const s16 salDestY[NUM_SALIDAS] = {400, 400, 24, 112, 392, 44, 388, 356, 176, 392, 44, 276, 276, 388, 352, 284, 284, 116, 244, 116, 116, 400, 116, 276, 276, 392, 44, 372, 276, 392, 40, 24, 400, 400, 24, 340, 340, 392, 24, 400, 64, 392, 24, 392, 24, 392, 24};
 
 // ---- villagers: Tobías and Pip in the village; Marta inside her inn and Bram inside his forge,
 // behind their counters
@@ -540,7 +584,7 @@ u8 i;
 u8 zona;
 u8 *colZona; // collision map of the current zone (1 byte per block)
 s16 camX, camY;
-u16 eventos, eventos2;
+u16 eventos, eventos2, eventos3;
 u8 llaves, accionPendiente, finEpisodio;
 u8 episodio, episodioElegido;
 u8 inicioZona;
@@ -634,6 +678,19 @@ void ponerNoche(u8 n)
     paletaSucia = 1;
     prepararColNoche();
 }
+// Zones where the cloak works (outside Velaluna)
+u8 zonaConNoche(void)
+{
+    return zona == ZONA_LLANURA || zona == ZONA_CRISTAL || zona >= ZONA_GUARIDA;
+}
+// The four pillars of the hall of Maren
+const s16 pilarX[4] = {128, 368, 128, 368};
+const s16 pilarY[4] = {144, 144, 304, 304};
+// Where Corvin's shield goes: in front of him (0 down, 1 left, 2 up, 3 right)
+const s8 escudoDX[4] = {0, -9, 0, 9};
+const s8 escudoDY[4] = {4, -2, -12, -2};
+#define PLACA_RAICES_X 384 // the plate of the roots
+#define PLACA_RAICES_Y 160
 u8 rfDir, rfVolteado, rfAngulo, rfPista; // the Reflection: where it faces, its sword (255: none), hint already shown
 
 // ---------------------------------------------------------------- helpers
@@ -711,12 +768,16 @@ u8 tieneItem(u8 item);
 // Has the event of an object happened? The objects of episode 3 (zone 11 onwards) use eventos2.
 u8 tieneEv(u16 ev)
 {
+    if (zona >= ZONA_RAICES) // episode 7: eventos3
+        return (eventos3 & ev) != 0;
     return zona >= ZONA_LADERA ? (eventos2 & ev) != 0 : (eventos & ev) != 0;
 }
 
 void ponerEv(u16 ev)
 {
-    if (zona >= ZONA_LADERA)
+    if (zona >= ZONA_RAICES)
+        eventos3 |= ev;
+    else if (zona >= ZONA_LADERA)
         eventos2 |= ev;
     else
         eventos |= ev;
@@ -741,6 +802,18 @@ u8 objetoActivo(u8 n)
         if (objEvento[n] == EV_LUZ_AMBAR)
             return (eventos & EV_JEFE) && !(eventos & EV_LUZ_AMBAR);
         return (eventos & EV_JEFE2) && !(eventos & EV_LUZ_ROCIO);
+    }
+    if (zona >= ZONA_RAICES) // episode 7
+    {
+        if (tipo == OBJ_REJA) // the grille of the roots (the plate) and of the hall of Maren (when she falls)
+            return !(eventos3 & (zona == ZONA_RAICES ? EV3_PLACA : EV3_MAREN));
+        if (tipo == OBJ_HABITANTE) // Nyra and Pip: at the entrance of the roots; then, hurt, in the hall of Maren
+            return zona == ZONA_RAICES ? !(eventos3 & EV3_MAREN) : (eventos3 & EV3_MAREN) != 0;
+        if (tipo == OBJ_CONGELADO) // Marta and Bram, until you free them
+            return !(eventos3 & (objEvento[n] ? EV3_BRAM : EV3_MARTA));
+        if (tipo == OBJ_COFRE)
+            return 1;
+        return tipo != OBJ_NINGUNO;
     }
     if (zona == ZONA_BOSQUE_BLANCO) // Pip at the cave mouth; Nyra when she opens the Mist
         return tipo == OBJ_PIP || (eventos2 & EV2_FIN5);
@@ -1163,7 +1236,7 @@ void subirEquipo(void)
 }
 
 // Saved game in the battery SRAM (only at Marta's inn)
-#define PARTIDA_TAM 22
+#define PARTIDA_TAM 24 // format 3 (format 2, without eventos3, had 22)
 u8 partida[PARTIDA_TAM];
 
 void guardarPartida(void)
@@ -1171,7 +1244,7 @@ void guardarPartida(void)
     u8 k, suma;
     partida[0] = 'B';
     partida[1] = 'R';
-    partida[2] = 2; // format version
+    partida[2] = 3; // format version
     partida[3] = episodio;
     partida[4] = eventos & 255;
     partida[5] = eventos >> 8;
@@ -1188,6 +1261,8 @@ void guardarPartida(void)
     partida[18] = llaves;
     partida[19] = eventos2 & 255;
     partida[20] = eventos2 >> 8;
+    partida[21] = eventos3 & 255;
+    partida[22] = eventos3 >> 8;
     suma = 0;
     for (k = 0; k < PARTIDA_TAM - 1; k++)
         suma += partida[k];
@@ -1198,14 +1273,15 @@ void guardarPartida(void)
 // Is there a valid saved game? (it's left in 'partida')
 u8 hayPartida(void)
 {
-    u8 k, suma;
+    u8 k, suma, tam;
     consoleLoadSram(partida, PARTIDA_TAM);
-    if (partida[0] != 'B' || partida[1] != 'R' || partida[2] != 2)
+    if (partida[0] != 'B' || partida[1] != 'R' || (partida[2] != 2 && partida[2] != 3))
         return 0;
+    tam = partida[2] == 2 ? 22 : PARTIDA_TAM;
     suma = 0;
-    for (k = 0; k < PARTIDA_TAM - 1; k++)
+    for (k = 0; k < tam - 1; k++)
         suma += partida[k];
-    return suma == partida[PARTIDA_TAM - 1] && partida[3] >= 1 && partida[3] <= ULTIMO_EPISODIO;
+    return suma == partida[tam - 1] && partida[3] >= 1 && partida[3] <= ULTIMO_EPISODIO;
 }
 
 void cargarPartida(void)
@@ -1224,6 +1300,7 @@ void cargarPartida(void)
     ranas = partida[17];
     llaves = partida[18];
     eventos2 = partida[19] | (partida[20] << 8);
+    eventos3 = partida[2] >= 3 ? partida[21] | (partida[22] << 8) : 0;
 }
 
 void ganarMonedas(u16 n)
@@ -1564,7 +1641,12 @@ void prepararZona(void)
         objEvento[n] = objZonaEvento[base + n];
         // brambles grow back; the switches stay lit once the barrier is open
         objFlag[n] = (objTipo[n] == OBJ_INTERRUPTOR && (eventos & EV_BARRERA)) ? 1 : 0;
-        if (objTipo[n] == OBJ_BLOQUE) // blocks 2, 3, 4: at the start or, if it's solved, on the plates
+        if (objTipo[n] == OBJ_BLOQUE && zona == ZONA_RAICES)
+        {
+            if (eventos3 & EV3_PLACA)
+                objY[n] = PLACA_RAICES_Y; // the block of the roots stays on its plate
+        }
+        else if (objTipo[n] == OBJ_BLOQUE) // blocks 2, 3, 4: at the start or, if it's solved, on the plates
         {
             objX[n] = (eventos & EV_PLACA) ? placaX[n - 2] : bloqueIniX[n - 2];
             objY[n] = (eventos & EV_PLACA) ? placaY[n - 2] : bloqueIniY[n - 2];
@@ -1581,6 +1663,8 @@ void prepararZona(void)
     empujeCont = 0;
     fotEscarabajo = FOT_ESCARABAJO_BOSQUE;
     palEscarabajo = PAL_ZONA1;
+    if (zona == ZONA_RAICES) // beetles of the roots
+        fotEscarabajo = FOT_ESCARABAJO_CUEVA;
     if (zona == ZONA_CUEVA || zona == ZONA_GALERIA)
     {
         fotEscarabajo = zona == ZONA_CUEVA ? FOT_ESCARABAJO_CUEVA : FOT_ESCARABAJO_GALERIA;
@@ -1594,6 +1678,12 @@ void prepararZona(void)
     {
         tileProyectil = TILE_PIEDRA;
         pasoProyectil = 0;
+    }
+    if (zona == ZONA_MAREN || zona == ZONA_TORRE) // shards of light
+    {
+        tileProyectil = zona == ZONA_MAREN ? TILE_ESQUIRLA_MAREN : TILE_ESQUIRLA_TORRE;
+        palProyectil = PAL_ZONA3;
+        pasoProyectil = 2;
     }
 
     // the Quartz Guardian waits in the sanctuary until you beat it
@@ -1639,6 +1729,24 @@ void prepararZona(void)
         tileProyectil = TILE_HIELO;
         palProyectil = PAL_ZONA3;
         pasoProyectil = 2;
+    }
+    else if (zona == ZONA_MAREN && !(eventos3 & EV3_MAREN))
+    {
+        jefeTipo = JEFE_MAREN; // she waits in front of the first pillar
+        jefeEstado = JEFE_ESPERA;
+        jefePunto = 0;
+        jefeX = pilarX[0] - 8;
+        jefeY = pilarY[0];
+        jefeVida = MAREN_VIDA;
+    }
+    else if (zona == ZONA_TORRE && !(eventos3 & EV3_CORVIN))
+    {
+        jefeTipo = JEFE_CORVIN;
+        jefeEstado = JEFE_ESPERA;
+        jefeX = 240;
+        jefeY = 176;
+        jefeDir = 0;
+        jefeVida = CORVIN_VIDA;
     }
     else if (zona == ZONA_CONGELADA && !(eventos2 & EV2_REFLEJO))
     {
@@ -1802,6 +1910,46 @@ void cargarDatosZona(void)
         palNoche = (u8 *)&pal_zona22n;
         palTam = &pal_zona22_end - &pal_zona22;
     }
+    else if (zona == ZONA_RAICES)
+    {
+        cargarFondo(&gfx_zona23, (&gfx_zona23_end - &gfx_zona23), &pal_zona23, (&pal_zona23_end - &pal_zona23), &map_zona23, (&map_zona23_end - &map_zona23));
+        cargarSpritesZona(&gfx_spr_zona23, (&gfx_spr_zona23_end - &gfx_spr_zona23), &pal_spr_zona23);
+        colOrigen = (u8 *)&col_zona23;
+        colZona = colNoche;
+        palDia = (u8 *)&pal_zona23;
+        palNoche = (u8 *)&pal_zona23n;
+        palTam = &pal_zona23_end - &pal_zona23;
+    }
+    else if (zona == ZONA_MAREN)
+    {
+        cargarFondo(&gfx_zona24, (&gfx_zona24_end - &gfx_zona24), &pal_zona24, (&pal_zona24_end - &pal_zona24), &map_zona24, (&map_zona24_end - &map_zona24));
+        cargarSpritesZona(&gfx_spr_zona24, (&gfx_spr_zona24_end - &gfx_spr_zona24), &pal_spr_zona24);
+        colOrigen = (u8 *)&col_zona24;
+        colZona = colNoche;
+        palDia = (u8 *)&pal_zona24;
+        palNoche = (u8 *)&pal_zona24n;
+        palTam = &pal_zona24_end - &pal_zona24;
+    }
+    else if (zona == ZONA_CIMIENTOS)
+    {
+        cargarFondo(&gfx_zona25, (&gfx_zona25_end - &gfx_zona25), &pal_zona25, (&pal_zona25_end - &pal_zona25), &map_zona25, (&map_zona25_end - &map_zona25));
+        cargarSpritesZona(&gfx_spr_zona25, (&gfx_spr_zona25_end - &gfx_spr_zona25), &pal_spr_zona25);
+        colOrigen = (u8 *)&col_zona25;
+        colZona = colNoche;
+        palDia = (u8 *)&pal_zona25;
+        palNoche = (u8 *)&pal_zona25n;
+        palTam = &pal_zona25_end - &pal_zona25;
+    }
+    else if (zona == ZONA_TORRE)
+    {
+        cargarFondo(&gfx_zona26, (&gfx_zona26_end - &gfx_zona26), &pal_zona26, (&pal_zona26_end - &pal_zona26), &map_zona26, (&map_zona26_end - &map_zona26));
+        cargarSpritesZona(&gfx_spr_zona26, (&gfx_spr_zona26_end - &gfx_spr_zona26), &pal_spr_zona26);
+        colOrigen = (u8 *)&col_zona26;
+        colZona = colNoche;
+        palDia = (u8 *)&pal_zona26;
+        palNoche = (u8 *)&pal_zona26n;
+        palTam = &pal_zona26_end - &pal_zona26;
+    }
     else if (zona == ZONA_CONGELADA) // the village, in white light
     {
         cargarFondo(&gfx_zona1, (&gfx_zona1_end - &gfx_zona1), &pal_zona17, (&pal_zona17_end - &pal_zona17), &map_zona1, (&map_zona1_end - &map_zona1));
@@ -1847,7 +1995,8 @@ void cambiarZona(u8 nueva, s16 x, s16 y)
     // in the sanctuary, if the Guardian is still alive, its music is already playing
     if ((zona == ZONA_SANTUARIO && !(eventos & EV_JEFE)) || (zona == ZONA_ESTANQUE && !(eventos & EV_JEFE2)) ||
         (zona == ZONA_GNOMON && !(eventos2 & EV2_NYRA2)) || (zona == ZONA_CUMBRE && !(eventos2 & EV2_NYRA4)) ||
-        (zona == ZONA_CONGELADA && !(eventos2 & EV2_REFLEJO)) || (zona == ZONA_GUARIDA && !(eventos2 & EV2_LOBO)))
+        (zona == ZONA_CONGELADA && !(eventos2 & EV2_REFLEJO)) || (zona == ZONA_GUARIDA && !(eventos2 & EV2_LOBO)) ||
+        (zona == ZONA_MAREN && !(eventos3 & EV3_MAREN)) || (zona == ZONA_TORRE && !(eventos3 & EV3_CORVIN)))
         ponerMusica(MOD_JEFE);
     else if (zona == ZONA_LLANURA)
         ponerMusica(MOD_LAGO);
@@ -1912,6 +2061,8 @@ void comprobarSalidas(void)
             continue;
         if (bx < salX1[n] || bx > salX2[n] || by < salY1[n] || by > salY2[n])
             continue;
+        if (salDestino[n] == ZONA_RAICES && zona == ZONA_GUARIDA && !(eventos2 & EV2_LOBO))
+            continue;
         cambiarZona(salDestino[n], salDestX[n], salDestY[n]);
         return;
     }
@@ -1936,6 +2087,12 @@ void fijarInicio(u8 ep)
         inicioZona = ZONA_BOSQUE;
         inicioX = 248;
         inicioY = 336;
+    }
+    else if (ep == 7) // the roots, just down the crack behind the Wolf
+    {
+        inicioZona = ZONA_RAICES;
+        inicioX = 248;
+        inicioY = 400;
     }
     else if (ep == 6) // the frozen plain, just out of the Mist
     {
@@ -1978,6 +2135,7 @@ void empezarEpisodio(u8 ep, u8 desdeCero)
         armadura = ARMADURA_TUNICA;
         ranas = 0;
         eventos2 = 0;
+        eventos3 = 0;
         if (ep >= 2)
         {
             eventos = EV_EPISODIO1; // as if you had played episode 1
@@ -2004,10 +2162,15 @@ void empezarEpisodio(u8 ep, u8 desdeCero)
             eventos2 = EV2_EPISODIO5; // and episode 5
             monedas = 150;
         }
+        if (ep >= 7)
+        {
+            eventos2 = EV2_EPISODIO6; // and episode 6
+            monedas = 180;
+        }
     }
     fijarInicio(ep);
     reiniciarPartida();
-    abrirDialogo(ep == 1 ? DIALOGO_INTRO : ep == 2 ? DIALOGO_INTRO_EP2 : ep == 3 ? DIALOGO_INTRO_EP3 : ep == 4 ? DIALOGO_INTRO_EP4 : ep == 5 ? DIALOGO_INTRO_EP5 : DIALOGO_INTRO_EP6, ACC_NADA);
+    abrirDialogo(ep == 1 ? DIALOGO_INTRO : ep == 2 ? DIALOGO_INTRO_EP2 : ep == 3 ? DIALOGO_INTRO_EP3 : ep == 4 ? DIALOGO_INTRO_EP4 : ep == 5 ? DIALOGO_INTRO_EP5 : ep == 6 ? DIALOGO_INTRO_EP6 : DIALOGO_INTRO_EP7, ACC_NADA);
 }
 
 // Continue the saved game: at the door of the inn, with full health
@@ -2112,7 +2275,14 @@ void usarObjeto(u8 n)
         sfx(SFX_COFRE);
         // the chests of episode 3 first: their events are bits of eventos2 and would be
         // mistaken for the ones of episode 1 (the lantern's bit is the same as the key's)
-        if (zona == ZONA_SENDERO && objEvento[n] == EV2_BOTAS)
+        if (zona >= ZONA_RAICES) // the chest of the foundations: a heart
+        {
+            if (vidaMax < VIDA_CONTENEDORES)
+                vidaMax += 2;
+            vida = vidaTotal();
+            abrirDialogo(DIALOGO_CORAZON, ACC_NADA);
+        }
+        else if (zona == ZONA_SENDERO && objEvento[n] == EV2_BOTAS)
             abrirDialogo(DIALOGO_BOTAS, ACC_NADA);
         else if (zona == ZONA_SENDERO)
         {
@@ -2150,15 +2320,21 @@ void usarObjeto(u8 n)
     {
         if (objEvento[n] == 0 && !(eventos2 & EV2_MANTO))
             abrirDialogo(DIALOGO_NYRA_MANTO, ACC_MANTO);
+        else if (zona == ZONA_RAICES)
+            abrirDialogo(objEvento[n] ? DIALOGO_PIP_RAICES : DIALOGO_NYRA_RAICES, ACC_NADA);
+        else if (zona == ZONA_MAREN)
+            abrirDialogo(objEvento[n] ? DIALOGO_PIP_HERIDA : DIALOGO_NYRA_HERIDA, ACC_NADA);
         else
             abrirDialogo(objEvento[n] == 0 ? DIALOGO_NYRA_EP6 : objEvento[n] == 1 ? DIALOGO_PIP_EP6 : DIALOGO_ILSE, ACC_NADA);
     }
+    else if (objTipo[n] == OBJ_CONGELADO && zona >= ZONA_RAICES)
+        abrirDialogo(objEvento[n] ? DIALOGO_CONGELADO_BRAM7 : DIALOGO_CONGELADO_MARTA7, ACC_NADA);
     else if (objTipo[n] == OBJ_CONGELADO)
         abrirDialogo(objEvento[n] ? DIALOGO_CONGELADO_BRAM : DIALOGO_CONGELADO_MARTA, ACC_NADA);
     else if (objTipo[n] == OBJ_BARRERA)
         abrirDialogo(DIALOGO_BARRERA, ACC_NADA);
     else if (objTipo[n] == OBJ_REJA)
-        abrirDialogo(DIALOGO_REJA_CERRADA, ACC_NADA);
+        abrirDialogo(zona == ZONA_RAICES ? DIALOGO_REJA_RAICES : DIALOGO_REJA_CERRADA, ACC_NADA);
     else if (objTipo[n] == OBJ_MURAL) // only with the lantern you can see what it shows
         abrirDialogo(!(eventos2 & EV2_LINTERNA) ? DIALOGO_OSCURO : objEvento[n] == 1 ? DIALOGO_MURAL_1 : DIALOGO_MURAL_2, ACC_NADA);
     else if (objTipo[n] == OBJ_GNOMON || objTipo[n] == OBJ_PIEDRA_SOL)
@@ -2253,7 +2429,7 @@ void ejecutarAccion(void)
     accionPendiente = ACC_NADA;
     if (accion == ACC_EMPEZAR_JEFE)
     {
-        jefeEstado = jefeTipo == JEFE_ANGUILA ? ANG_SUMERGIDA : jefeTipo == JEFE_NYRA ? NY_OCULTA : JEFE_ANDAR;
+        jefeEstado = jefeTipo == JEFE_ANGUILA ? ANG_SUMERGIDA : jefeTipo == JEFE_NYRA ? NY_OCULTA : jefeTipo == JEFE_MAREN ? MR_OCULTA : JEFE_ANDAR;
         jefeTiempo = 0;
     }
     else if (accion == ACC_BARCA)
@@ -2343,6 +2519,13 @@ void actualizarBloque(void)
     objX[n] += bloqueMovDX;
     objY[n] += bloqueMovDY;
     bloqueMovPasos--;
+    if (!bloqueMovPasos && zona == ZONA_RAICES && !(eventos3 & EV3_PLACA) && objX[n] == PLACA_RAICES_X && objY[n] == PLACA_RAICES_Y)
+    {
+        eventos3 |= EV3_PLACA;
+        sfx(SFX_PUERTA);
+        abrirDialogo(DIALOGO_PLACA_RAICES, ACC_NADA);
+        return;
+    }
     if (bloqueMovPasos || zona != ZONA_TEMPLO || (eventos & EV_PLACA))
         return;
     if (objX[n] == placaX[0] && objY[n] == placaY[0] || objX[n] == placaX[1] && objY[n] == placaY[1] || objX[n] == placaX[2] && objY[n] == placaY[2])
@@ -2621,6 +2804,10 @@ u8 jefeEnCombate(void)
         return jefeEstado == JEFE_ANDAR || (jefeEstado >= RF_TAJO && jefeEstado <= RF_AGOTADO);
     if (jefeTipo == JEFE_LOBO)
         return jefeEstado == JEFE_ANDAR || (jefeEstado >= LB_AULLA && jefeEstado <= LB_ATURDIDO);
+    if (jefeTipo == JEFE_MAREN)
+        return jefeEstado == MR_OCULTA || jefeEstado == MR_FUERA;
+    if (jefeTipo == JEFE_CORVIN)
+        return jefeEstado == JEFE_ANDAR || jefeEstado == CV_GRITO;
     return jefeEstado == JEFE_ANDAR || jefeEstado == JEFE_CARGAR || jefeEstado == JEFE_ABIERTO;
 }
 
@@ -2635,6 +2822,32 @@ u8 ladoDelHeroe(void)
     if (absoluto(dx) > absoluto(dy))
         return dx > 0 ? 3 : 1;
     return dy > 0 ? 0 : 2;
+}
+
+// Where the hero is seen from Corvin (as big as the hero): 0 below, 1 left, 2 above, 3 right
+u8 ladoCorvin(void)
+{
+    s16 dx, dy;
+    dx = heroeX - jefeX;
+    dy = heroeY - jefeY;
+    if (absoluto(dx) > absoluto(dy))
+        return dx > 0 ? 3 : 1;
+    return dy > 0 ? 0 : 2;
+}
+
+void lanzarEsquirlas(void);
+
+// Maren slips into another pillar, and her light calls the day back
+void marenHuye(void)
+{
+    jefePunto = (jefePunto + 1 + (aleatorio() % 3)) & 3;
+    jefeX = pilarX[jefePunto] - 8;
+    jefeY = pilarY[jefePunto];
+    jefeEstado = MR_OCULTA;
+    jefeTiempo = 0;
+    if (noche)
+        ponerNoche(0);
+    sfx(SFX_CARGA);
 }
 
 void golpearJefe(u8 danio)
@@ -2657,6 +2870,20 @@ void golpearJefe(u8 danio)
         vulnerable = jefeEstado == NY_VISIBLE;
     else if (jefeTipo == JEFE_LOBO)
         vulnerable = noche || jefeEstado == LB_ATURDIDO; // at night its frost goes dull
+    else if (jefeTipo == JEFE_MAREN)
+    {
+        if (jefeEstado == MR_OCULTA) // found: the blow knocks her out of the pillar
+        {
+            jefeEstado = MR_FUERA;
+            jefeTiempo = 0;
+            jefeInv = 16;
+            sfx(SFX_GOLPE);
+            return;
+        }
+        vulnerable = jefeEstado == MR_FUERA;
+    }
+    else if (jefeTipo == JEFE_CORVIN)
+        vulnerable = ladoCorvin() != jefeDir; // the shield covers his front
     else if (jefeTipo == JEFE_REFLEJO)
     {
         vulnerable = jefeEstado == RF_AGOTADO;
@@ -2704,6 +2931,10 @@ void golpearJefe(u8 danio)
         jefeEstado = NY_OCULTA;
         jefeTiempo = 0;
     }
+    if (jefeTipo == JEFE_MAREN) // hurt: she flees into another pillar
+        marenHuye();
+    if (jefeTipo == JEFE_CORVIN) // hurt: he turns to face you
+        jefeDir = ladoCorvin();
 }
 
 // The sword cuts brambles and lights the crystal switches of the gallery
@@ -2739,6 +2970,35 @@ void tocarObjeto(u8 n)
             abrirDialogo(DIALOGO_RELOJ_ABIERTO, ACC_NADA);
         }
     }
+    else if (objTipo[n] == OBJ_CONGELADO && zona >= ZONA_RAICES && objActivo[n])
+    {
+        if (!noche) // by day the stolen light shines too strong: the sword bounces off
+        {
+            sfx(SFX_TINTINEO);
+            return;
+        }
+        // at night the light that froze them goes dull, and the sword breaks it
+        objActivo[n] = 0;
+        ponerEv(objEvento[n] ? EV3_BRAM : EV3_MARTA);
+        sfx(SFX_INICIO);
+        if (!objEvento[n]) // Marta heals you
+        {
+            vida = vidaTotal();
+            abrirDialogo(DIALOGO_MARTA_LIBRE, ACC_NADA);
+        }
+        else if (!(armas & (1 << ARMA_CUARZO))) // Bram gives you the quartz sword
+        {
+            armas |= 1 << ARMA_CUARZO;
+            arma = ARMA_CUARZO;
+            prepararEquipo();
+            abrirDialogo(DIALOGO_BRAM_LIBRE, ACC_NADA);
+        }
+        else
+        {
+            ganarMonedas(50);
+            abrirDialogo(DIALOGO_BRAM_LIBRE_MONEDAS, ACC_NADA);
+        }
+    }
     else if (objTipo[n] == OBJ_INTERRUPTOR && !objFlag[n] && !(eventos & EV_BARRERA))
     {
         objFlag[n] = 1;
@@ -2764,7 +3024,7 @@ void golpearObjetos(s16 x1, s16 y1, s16 x2, s16 y2)
 {
     u8 n;
     for (n = 0; n < MAX_OBJETOS; n++)
-        if ((objTipo[n] == OBJ_ZARZA || objTipo[n] == OBJ_INTERRUPTOR || objTipo[n] == OBJ_PIEDRA_SOL) && x2 > objX[n] && x1 < objX[n] + 16 && y2 > objY[n] && y1 < objY[n] + 16)
+        if ((objTipo[n] == OBJ_ZARZA || objTipo[n] == OBJ_INTERRUPTOR || objTipo[n] == OBJ_PIEDRA_SOL || objTipo[n] == OBJ_CONGELADO) && x2 > objX[n] && x1 < objX[n] + 16 && y2 > objY[n] && y1 < objY[n] + 16)
             tocarObjeto(n);
 }
 
@@ -2777,7 +3037,30 @@ void golpearConEspada(u8 danio)
     for (n = 0; n < MAX_ENEMIGOS; n++)
         if (enemEstado[n] == EN_VIVO && !enemInv[n] && !enemDormido(n) && seTocan(espadaX, espadaY, enemX[n], enemY[n], 1))
             golpearDesdeHeroe(n, danio, 3);
-    if (jefeTipo == JEFE_REFLEJO) // as big as the hero
+    if (jefeTipo == JEFE_MAREN) // she's in one of the pillars (or out, in front of hers)
+    {
+        if (jefeEnCombate())
+            for (n = 0; n < 4; n++)
+            {
+                if (jefeEstado == MR_FUERA)
+                {
+                    if (n == jefePunto && seTocan(espadaX, espadaY, pilarX[n], pilarY[n] + 18, 1))
+                        golpearJefe(danio);
+                }
+                else if (seTocan(espadaX, espadaY, pilarX[n], pilarY[n], 1))
+                {
+                    if (n == jefePunto)
+                        golpearJefe(danio);
+                    else if (!jefeInv) // the wrong pillar: she laughs and throws her shards
+                    {
+                        jefeInv = 30;
+                        sfx(SFX_TINTINEO);
+                        lanzarEsquirlas();
+                    }
+                }
+            }
+    }
+    else if (jefeTipo == JEFE_REFLEJO || jefeTipo == JEFE_CORVIN) // as big as the hero
     {
         if (jefeEnCombate() && seTocan(espadaX, espadaY, jefeX, jefeY, 1))
             golpearJefe(danio);
@@ -3268,7 +3551,15 @@ void comprobarDanio(void)
             herirHeroe(enemX[n], enemY[n], danioDe[enemTipo[n]]);
             return;
         }
-    if (jefeTipo != JEFE_REFLEJO && jefeEnCombate() && heroeX + 12 > jefeX && heroeX < jefeX + 28 && heroeY + 12 > jefeY && heroeY < jefeY + 28)
+    if (jefeTipo == JEFE_CORVIN)
+    {
+        if (jefeEnCombate() && seTocan(heroeX, heroeY, jefeX, jefeY, 3))
+        {
+            herirHeroe(jefeX, jefeY, 1);
+            return;
+        }
+    }
+    else if (jefeTipo != JEFE_REFLEJO && jefeTipo != JEFE_MAREN && jefeEnCombate() && heroeX + 12 > jefeX && heroeX < jefeX + 28 && heroeY + 12 > jefeY && heroeY < jefeY + 28)
     {
         herirHeroe(jefeX + 8, jefeY + 8, jefeTipo == JEFE_LOBO ? 1 : 2);
         return;
@@ -3312,9 +3603,14 @@ void lanzarEsquirlas(void)
 {
     u8 n, k, a;
     s16 cx, cy;
-    cx = jefeX + 16;
+    cx = jefeX + (jefeTipo == JEFE_CORVIN ? 8 : 16);
     cy = jefeY + 8;
     a = anguloHacia(heroeX + 8 - cx, heroeY + 8 - cy);
+    if (jefeTipo == JEFE_MAREN) // out of the pillar (inside it they would break at once)
+    {
+        cx += angX[a];
+        cy += angY[a];
+    }
     k = 0;
     for (n = 0; n < MAX_ESQUIRLAS && k < 3; n++)
     {
@@ -3759,6 +4055,108 @@ void actualizarLobo(void)
     }
 }
 
+// Maren, echo of light: she hides in one of the four pillars. By day they all shine; at night
+// only hers. A blow on her pillar knocks her out (the only moment she takes damage); a blow on
+// another one makes her throw her shards. After a while, or when hurt, she flees into another
+// pillar and calls the day back.
+void actualizarMaren(void)
+{
+    if (jefeEstado == JEFE_ESPERA)
+    {
+        jefeEstado = JEFE_PRESENTA;
+        abrirDialogo(DIALOGO_MAREN, ACC_EMPEZAR_JEFE);
+    }
+    else if (jefeEstado == MR_OCULTA)
+    {
+        if (jefeTiempo % 150 == 120)
+            lanzarEsquirlas();
+        if (jefeTiempo >= 600)
+            marenHuye();
+    }
+    else if (jefeEstado == MR_FUERA)
+    {
+        if (jefeTiempo >= 150)
+            marenHuye();
+    }
+    else if (jefeEstado == JEFE_MUERE)
+    {
+        if (jefeTiempo >= 100)
+        {
+            jefeEstado = JEFE_INACTIVO;
+            eventos3 |= EV3_MAREN; // her last ray goes for Pip, and Nyra stands in the way
+            abrirDialogo(DIALOGO_MAREN_FIN, ACC_NADA);
+        }
+    }
+}
+
+// Corvin, echo of light with a shield: he walks towards you and the shield covers his front.
+// By day he always faces you; in the dark of the cloak he can barely see and turns slowly, so
+// you can get round him. Now and then he shouts: the day comes back and his shards fly.
+void actualizarCorvin(void)
+{
+    s16 dx, dy, nx, ny;
+    u8 lado, vuelta;
+    if (jefeEstado == JEFE_ESPERA)
+    {
+        jefeEstado = JEFE_PRESENTA;
+        abrirDialogo(DIALOGO_CORVIN, ACC_EMPEZAR_JEFE);
+    }
+    else if (jefeEstado == JEFE_ANDAR)
+    {
+        if (jefeTiempo % (noche ? 80 : 12) == 0)
+        {
+            lado = ladoCorvin();
+            vuelta = (lado - jefeDir) & 3;
+            if (!noche)
+                jefeDir = lado;
+            else if (vuelta == 1 || vuelta == 2)
+                jefeDir = (jefeDir + 1) & 3;
+            else if (vuelta == 3)
+                jefeDir = (jefeDir + 3) & 3;
+        }
+        if (!invulnerable && (noche ? (jefeTiempo % 3) == 0 : (jefeTiempo & 1)))
+        {
+            dx = heroeX - jefeX;
+            dy = heroeY - jefeY;
+            nx = jefeX + (dx > 2 ? 1 : dx < -2 ? -1 : 0);
+            ny = jefeY + (dy > 2 ? 1 : dy < -2 ? -1 : 0);
+            if (nx >= 64 && nx <= 432 && puedeIrEnemigo(nx, jefeY))
+                jefeX = nx;
+            if (ny >= 80 && ny <= 384 && puedeIrEnemigo(jefeX, ny))
+                jefeY = ny;
+        }
+        if (jefeTiempo >= 260)
+        {
+            jefeEstado = CV_GRITO;
+            jefeTiempo = 0;
+            sfx(SFX_CARGA);
+        }
+    }
+    else if (jefeEstado == CV_GRITO)
+    {
+        if (jefeTiempo == 24)
+        {
+            if (noche)
+                ponerNoche(0);
+            lanzarEsquirlas();
+        }
+        if (jefeTiempo >= 48)
+        {
+            jefeEstado = JEFE_ANDAR;
+            jefeTiempo = 0;
+        }
+    }
+    else if (jefeEstado == JEFE_MUERE)
+    {
+        if (jefeTiempo >= 100)
+        {
+            jefeEstado = JEFE_INACTIVO;
+            eventos3 |= EV3_CORVIN; // the door of the tower opens
+            abrirDialogo(DIALOGO_CORVIN_FIN, ACC_FIN_EPISODIO);
+        }
+    }
+}
+
 void actualizarJefe(void)
 {
     s16 dx, dy;
@@ -3790,6 +4188,16 @@ void actualizarJefe(void)
     if (jefeTipo == JEFE_LOBO)
     {
         actualizarLobo();
+        return;
+    }
+    if (jefeTipo == JEFE_MAREN)
+    {
+        actualizarMaren();
+        return;
+    }
+    if (jefeTipo == JEFE_CORVIN)
+    {
+        actualizarCorvin();
         return;
     }
 
@@ -3991,6 +4399,41 @@ void dibujarJefe(void)
             ponerSprite(SPR_JEFE + 12, abierto ? x : x + 32, y + 32, abierto, tileDe(FOT_LOBO_GRANDE + 5), PAL_ZONA1, OBJ_LARGE);
         }
     }
+    else if (jefeTipo == JEFE_MAREN)
+    {
+        // the glow of the pillars (by day all of them; at night only hers); Maren when she's out
+        for (n = 0; n < 4; n++)
+        {
+            if (n == jefePunto && (jefeEstado == MR_FUERA || jefeEstado == JEFE_PRESENTA || jefeEstado == JEFE_ESPERA || (jefeEstado == JEFE_MUERE && !(jefeTiempo & 4))))
+            {
+                if (jefeInv & 2)
+                    ocultar(SPR_JEFE + n * 4);
+                else
+                    ponerSprite(SPR_JEFE + n * 4, pilarX[n] - DESFASE_X, pilarY[n] + 18 - DESFASE_Y + ((reloj >> 4) & 1), 0,
+                                tileDe(jefeEstado == MR_FUERA ? FOT_MAREN : FOT_MAREN + 1), PAL_ZONA1, OBJ_LARGE);
+            }
+            else if (jefeEstado == MR_OCULTA && (!noche || n == jefePunto))
+                ponerSprite(SPR_JEFE + n * 4, pilarX[n], pilarY[n] - 10, 0, TILE_RESPLANDOR + ((reloj & 8) ? 2 : 0), PAL_ZONA1, OBJ_SMALL);
+            else
+                ocultar(SPR_JEFE + n * 4);
+        }
+    }
+    else if (jefeTipo == JEFE_CORVIN)
+    {
+        if (jefeEstado == JEFE_INACTIVO || (jefeInv & 2) || (jefeEstado == JEFE_MUERE && (jefeTiempo & 4)))
+        {
+            for (n = 0; n < 4; n++)
+                ocultar(SPR_JEFE + n * 4);
+        }
+        else
+        {
+            // the shield in front of him (behind him when he looks up)
+            ponerSprite(SPR_JEFE + 4, jefeX - DESFASE_X, jefeY - DESFASE_Y, 0, tileDe(jefeEstado == CV_GRITO ? FOT_CORVIN + 1 : FOT_CORVIN), PAL_ZONA1, OBJ_LARGE);
+            ponerSprite(jefeDir == 2 ? SPR_JEFE + 8 : SPR_JEFE, jefeX + escudoDX[jefeDir], jefeY + escudoDY[jefeDir], 0, TILE_ESCUDO, PAL_ZONA1, OBJ_SMALL);
+            ocultar(jefeDir == 2 ? SPR_JEFE : SPR_JEFE + 8);
+            ocultar(SPR_JEFE + 12);
+        }
+    }
     else if (jefeTipo == JEFE_REFLEJO)
     {
         if (jefeEstado == JEFE_INACTIVO || (jefeInv & 2) || (jefeEstado == JEFE_MUERE && (jefeTiempo & 4)))
@@ -4109,7 +4552,7 @@ void dibujarObjetos(void)
         }
         if (tipo == OBJ_CONGELADO) // a villager frozen in the light
         {
-            ponerSprite(id, objX[n] - DESFASE_X, objY[n] - DESFASE_Y, 0, tileDe(FOT_CONGELADO + objEvento[n]), PAL_ZONA4, OBJ_LARGE);
+            ponerSprite(id, objX[n] - DESFASE_X, objY[n] - DESFASE_Y, 0, tileDe(zona == ZONA_CIMIENTOS ? FOT_BRAM_CONGELADO : FOT_CONGELADO + objEvento[n]), PAL_ZONA4, OBJ_LARGE);
             continue;
         }
         tile = objTile[tipo];
@@ -4532,6 +4975,8 @@ void tarjetaEpisodio(u8 ep)
         escribirTexto(9, 23, "EL ALBA ETERNA");
     else if (ep == 6)
         escribirTexto(3, 23, "LAS TIERRAS DEL CREPUSCULO");
+    else if (ep == 7)
+        escribirTexto(6, 23, "LAS RAICES DEL MUNDO");
     cajaSubir();
     setBrightness(0);
     WaitForVBlank();
@@ -4602,7 +5047,7 @@ void bucleJuego(void)
 
         calcularSolidos();
         // the cloak of Dusk: X / Y call the night (or the dusk back), outside Velaluna
-        if ((padPulsado & (KEY_X | KEY_Y)) && (eventos2 & EV2_MANTO) && (zona == ZONA_LLANURA || zona == ZONA_CRISTAL || zona == ZONA_GUARIDA) &&
+        if ((padPulsado & (KEY_X | KEY_Y)) && (eventos2 & EV2_MANTO) && zonaConNoche() &&
             !ataque && !giro && !salto && !empuje)
         {
             ponerNoche(!noche);

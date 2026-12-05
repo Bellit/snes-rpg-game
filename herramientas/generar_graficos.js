@@ -427,6 +427,67 @@ rect(guarida, 15, 25, 16, 27, '='); // from the forest (south)
 varios(guarida, [[6, 6], [25, 6], [6, 21], [25, 21]], 'o');
 varios(guarida, [[10, 10], [21, 17], [12, 22], [19, 6]], '*');
 
+// ---------------------------------------------------------------- EPISODE 7: the roots of the world
+// 'R' = sleeping roots (they recoil from the lantern at night: floor only at night), 'P' = plate.
+// See arte_episodio7.js. Every zone has day and night.
+
+// ZONE 23: the luminous roots. A wall of sleeping roots closes the way (night), a line of shadow
+// brambles (night) the upper hall; a block has to be pushed over a shadow bridge (night) onto the
+// plate to open the grille of the north passage. Marta, frozen, at the west of the middle cavern.
+const raices = plano('A');
+rect(raices, 8, 20, 23, 26, '.'); // lower room (Nyra and Pip)
+rect(raices, 15, 20, 16, 27, '='); // from the den of the Wolf (south)
+rect(raices, 15, 19, 16, 19, 'R'); // the sleeping roots
+rect(raices, 3, 9, 20, 18, '.'); // middle cavern
+rect(raices, 15, 9, 16, 18, '=');
+rect(raices, 21, 17, 24, 18, '.'); // to the corridor of the block
+rect(raices, 22, 13, 26, 14, 'h'); rect(raices, 24, 10, 24, 17, '.'); // the corridor, over a crack
+rect(raices, 24, 13, 24, 14, 'Y'); // shadow bridge
+raices[10][24] = 'P'; // the plate
+rect(raices, 7, 8, 24, 8, 'Z'); // shadow brambles
+rect(raices, 7, 5, 24, 7, '.'); // upper hall
+rect(raices, 15, 0, 16, 7, '='); // north passage (the grille at row 4)
+varios(raices, [[6, 15], [11, 10], [19, 13], [10, 24], [21, 22], [9, 6], [22, 6]], 'T');
+varios(raices, [[4, 17], [18, 10], [12, 25], [20, 6]], 'o');
+varios(raices, [[4, 10], [13, 16], [19, 17], [9, 21], [22, 25], [12, 6], [19, 5]], '*');
+
+// ZONE 24: the hall of Maren. Four pillars of root; she hides in one of them. North: a grille
+// (open when she falls) to the foundations of the tower.
+const salaMaren = plano('A');
+rect(salaMaren, 4, 4, 27, 24, '.');
+for (const [x1, y1, x2, y2] of [[4, 4, 6, 5], [25, 4, 27, 5], [4, 23, 6, 24], [25, 23, 27, 24]]) rect(salaMaren, x1, y1, x2, y2, 'A');
+rect(salaMaren, 15, 25, 16, 27, '='); // from the roots (south)
+rect(salaMaren, 15, 0, 16, 3, '='); // north (grille at row 3)
+rect(salaMaren, 15, 4, 16, 24, '='); rect(salaMaren, 5, 14, 26, 14, '=');
+varios(salaMaren, [[8, 9], [23, 9], [8, 19], [23, 19]], 'T'); // the pillars
+varios(salaMaren, [[5, 7], [26, 7], [5, 21], [26, 21], [11, 5], [20, 5], [11, 23], [20, 23]], '*');
+
+// ZONE 25: the foundations. A wide crack: at night a platform of shadow floats in the middle, and
+// with the wind boots you jump onto it and then to the other side. Bram, frozen, up north; a chest
+// behind a wall of sleeping roots.
+const cimientos = plano('A');
+rect(cimientos, 4, 17, 27, 25, '.'); // lower hall
+rect(cimientos, 15, 17, 16, 27, '='); // from the hall of Maren (south)
+rect(cimientos, 4, 15, 27, 16, 'h'); rect(cimientos, 4, 11, 27, 12, 'h'); // the crack...
+rect(cimientos, 4, 13, 27, 14, 'h'); rect(cimientos, 11, 13, 20, 14, 'Y'); // ...and the platform of shadow
+rect(cimientos, 4, 4, 20, 10, '.'); // upper hall
+rect(cimientos, 15, 0, 16, 10, '='); // north: the base of the tower
+rect(cimientos, 22, 4, 26, 8, '.'); rect(cimientos, 21, 6, 21, 7, 'R'); // alcove behind the roots (chest)
+varios(cimientos, [[6, 20], [25, 20], [10, 23], [21, 24], [6, 9], [12, 5]], 'T');
+varios(cimientos, [[8, 18], [23, 18], [18, 6]], 'o');
+varios(cimientos, [[5, 24], [26, 24], [12, 21], [19, 19], [5, 5], [24, 5], [10, 9]], '*');
+
+// ZONE 26: the base of the Tower of Dawn: Corvin guards its door.
+const baseTorre = plano('A');
+rect(baseTorre, 4, 5, 27, 25, '.');
+for (const [x1, y1, x2, y2] of [[4, 5, 6, 6], [25, 5, 27, 6], [4, 24, 6, 25], [25, 24, 27, 25]]) rect(baseTorre, x1, y1, x2, y2, 'A');
+rect(baseTorre, 15, 26, 16, 27, '='); // from the foundations (south)
+rect(baseTorre, 9, 9, 22, 21, 'p'); // the old flagstones in front of the tower
+baseTorre[4][15] = 'c'; baseTorre[4][16] = 'c'; // the door of the tower
+rect(baseTorre, 15, 5, 16, 8, '=');
+varios(baseTorre, [[7, 8], [24, 8], [7, 22], [24, 22]], 'T');
+varios(baseTorre, [[5, 12], [26, 12], [5, 18], [26, 18], [11, 24], [20, 24]], '*');
+
 // Blocks you can walk on (the rest are solid)
 const PASABLE = new Set(['.', '*', '=', 'c', 'p', ':', 'C', 'N', 'd', 'b', 'P', 'W', 'E', 'D', 'r']);
 
@@ -434,7 +495,7 @@ function colisiones(z) {
   const solidos = [];
   z.forEach((fila, by) => {
     if (fila.length !== ANCHO) throw new Error(`fila ${by} mide ${fila.length}`);
-    fila.forEach((ch) => solidos.push(PASABLE.has(ch) ? 0 : ch === 'n' ? 2 : ch === 'T' ? 3 : ch === 'h' ? 4 : ch === 'Y' ? 5 : ch === 'Z' ? 6 : 1)); // 5 = shadow bridge, 6 = shadow brambles (night only) // 2 = counter (you talk across it), 3 = tree
+    fila.forEach((ch) => solidos.push(PASABLE.has(ch) ? 0 : ch === 'n' ? 2 : ch === 'T' ? 3 : ch === 'h' ? 4 : ch === 'Y' || ch === 'R' ? 5 : ch === 'Z' ? 6 : 1)); // 'R' (sleeping roots) is floor only at night, like a bridge // 5 = shadow bridge, 6 = shadow brambles (night only) // 2 = counter (you talk across it), 3 = tree
   });
   return Buffer.from(solidos);
 }
@@ -497,6 +558,23 @@ comprobarAlcance('cumbre', cumbre, [15, 26], [[15, 6, 'la Luz de Viento']]);
 }
 comprobarAlcance('velaluna', velaluna, [1, 21], [[12, 15, 'Nyra'], [19, 15, 'Pip'], [15, 12, 'Ilse']]);
 comprobarAlcance('guarida', guarida, [15, 26], [[15, 4, 'el fondo de la guarida']]);
+{ // episode 7: day and night anywhere (bridges, brambles and roots count as floor)
+  const sinSombras = (z) => z.map((f) => f.map((c) => (c === 'Y' || c === 'Z' || c === 'R' ? '.' : c)));
+  const deDia = (z) => z.map((f) => f.map((c) => (c === 'Z' ? '.' : c))); // by day only the brambles are gone
+  const cerrado = (n, z, ini, obj, cer = []) => { try { comprobarAlcance(n, z, ini, [[...obj, '']], cer); } catch (e) { return; } throw new Error(n + ': se llega sin cambiar a la noche'); };
+  const REJA_RAICES = [[15, 4], [16, 4]];
+  comprobarAlcance('raices', sinSombras(raices), [15, 26], [[5, 11, 'Marta'], [24, 17, 'el bloque'], [24, 11, 'el borde de la placa'], [15, 5, 'la reja']], REJA_RAICES);
+  comprobarAlcance('raices', sinSombras(raices), [15, 26], [[15, 0, 'la sala de Maren']]);
+  cerrado('raices', deDia(raices), [15, 26], [15, 18]); // the sleeping roots close the way by day
+  comprobarAlcance('salaMaren', salaMaren, [15, 26], [[8, 10, 'el pilar noroeste'], [23, 20, 'el pilar sureste'], [15, 4, 'la reja']], [[15, 3], [16, 3]]);
+  comprobarAlcance('salaMaren', salaMaren, [15, 26], [[15, 0, 'los cimientos']]);
+  comprobarAlcance('cimientos', cimientos, [15, 26], [[15, 17, 'el borde de la grieta']]);
+  cerrado('cimientos', sinSombras(cimientos), [15, 26], [15, 10]); // the platform is in the middle of the crack: only jumping
+  const saltando = cimientos.map((f) => f.map((c) => (c === 'h' || c === 'Y' ? '.' : c)));
+  comprobarAlcance('cimientos', sinSombras(saltando), [15, 26], [[8, 7, 'Bram'], [24, 6, 'el cofre'], [15, 0, 'la base de la torre']]);
+  cerrado('cimientos', deDia(saltando), [15, 26], [24, 6]); // the chest is behind the sleeping roots
+  comprobarAlcance('baseTorre', baseTorre, [15, 26], [[15, 6, 'la puerta de la torre']]);
+}
 comprobarAlcance('hostal', hostalDentro, [15, 18], [[15, 13, 'el mostrador de Marta'], [15, 19, 'la salida']]);
 const BARRERA = [[16, 7], [17, 7]];
 comprobarAlcance('galeria', galeria, [30, 17], [[4, 3, 'el cristal noroeste'], [27, 3, 'el cristal noreste'], [3, 24, 'el cristal suroeste'], [16, 8, 'la barrera'], [27, 24, 'el cofre de monedas']], BARRERA);
@@ -573,6 +651,23 @@ zonaInvierno('zona19', llanura, false, true);
 zonaInvierno('zona20', velaluna, false, false);
 zonaInvierno('zona21', cristal, true, true);
 zonaInvierno('zona22', guarida, false, true);
+// EPISODE 7: the caverns of the roots (every one with day and night)
+const E7 = require('./arte_episodio7');
+const PALETAS_RAICES = [...PALETAS_EXTERIOR.slice(0, 5), PALETAS_EXTERIOR[6], E7.PALETA_SOMBRA];
+function zonaRaices(nombre, z) {
+  const lienzo = dibujarExterior(z);
+  E7.raices(lienzo, z);
+  const r = escribirZona(nombre, z, SNES.convertirFondo(lienzo, E7.colores('dia'), PALETAS_RAICES, 'xH1', 1));
+  SNES.guardarPNG(path.join(SALIDA, `vista_${nombre}.png`), lienzo, E7.colores('dia'), 0, 0, 512, 448, 1);
+  guardar(nombre + 'n.pal', SNES.convertirFondo(lienzo, E7.colores('noche'), PALETAS_RAICES, 'xH1', 1).pal);
+  SNES.guardarPNG(path.join(SALIDA, `vista_${nombre}_noche.png`), lienzo, E7.colores('noche'), 0, 0, 512, 448, 1);
+  if (r.numTiles > 1000) throw new Error(`La zona ${nombre} no cabe en la memoria de vídeo`);
+  return r;
+}
+zonaRaices('zona23', raices);
+zonaRaices('zona24', salaMaren);
+zonaRaices('zona25', cimientos);
+zonaRaices('zona26', baseTorre);
 // EPISODE 5: Brezal frozen in white light. Zones 17 (village) and 18 (forest) use the graphics,
 // map and collisions of zones 1 and 0; only the palette changes (burnt white).
 function blanquearPal(buf, f = 0.62) {
@@ -781,6 +876,29 @@ hojaZona('zona22', (c, p) => {
   p(mitad, 64, 0);
   p(E1.esquirla(0), 64, 32); p(E1.esquirla(1), 80, 32);
 }, [{ x: 0, y: 0, ancho: 128, alto: 32, paleta: 1 }, { x: 0, y: 32, ancho: 64, alto: 32, paleta: 1 }, { x: 64, y: 32, ancho: 32, alto: 16, paleta: 3 }]);
+//   roots:        24 Nyra (4), 25 Pip (5), 26 Marta frozen (4), 27 Marta (3), 28 grille, 29 block (3), 30-31 beetle (1)
+//   hall of Maren: 24 Nyra (4), 25 Pip (5), 26-27 Maren (1), 28 grille (3), 29 small: shards 452 454 (3), glow 484 486 (1)
+//   foundations:  24-25 bat (1), 26-27 chest (3), 30 Bram frozen (4), 31 Bram (3)
+//   base of the tower: 24-25 Corvin (1), 26 small: shield 392 (1), 28 small: shards 448 450 (3)
+{
+  const E7 = require('./arte_episodio7');
+  hojaZona('zona23', (c) => {
+    c(24, PJ.nyra(0)); c(25, PJ.pip(0)); c(26, congelar(PJ.marta(0)));
+    c(28, E2.reja()); c(29, E2.bloque()); c(30, PJ.escarabajo(0)); c(31, PJ.escarabajo(1));
+  }, [R(24, 4), R(25, 5), R(26, 4), R(28, 3, 64), R(30, 1, 64)]);
+  hojaZona('zona24', (c, p) => {
+    c(24, PJ.nyra(0)); c(25, PJ.pip(0)); c(26, E7.maren(0)); c(27, E7.maren(1)); c(28, E2.reja());
+    p(E1.esquirla(0), 32, 32); p(E1.esquirla(1), 48, 32); p(E7.resplandor(0), 32, 48); p(E7.resplandor(1), 48, 48);
+  }, [R(24, 4), R(25, 5), R(26, 1, 64), R(28, 3), { x: 32, y: 32, ancho: 32, alto: 16, paleta: 3 }, { x: 32, y: 48, ancho: 32, alto: 16, paleta: 1 }]);
+  hojaZona('zona25', (c) => {
+    c(24, E1.murcielago(0)); c(25, E1.murcielago(1)); c(26, E1.cofre(false)); c(27, E1.cofre(true));
+    c(30, congelar(PJ.bram(0)));
+  }, [R(24, 1, 64), R(26, 3, 64), R(30, 4)]);
+  hojaZona('zona26', (c, p) => {
+    c(24, E7.corvin(0)); c(25, E7.corvin(1)); p(E7.escudo(), 64, 0);
+    p(E1.esquirla(0), 0, 32); p(E1.esquirla(1), 16, 32);
+  }, [R(24, 1, 64), { x: 64, y: 0, ancho: 16, alto: 16, paleta: 1 }, { x: 0, y: 32, ancho: 32, alto: 16, paleta: 3 }]);
+}
 hojaZona('zona11', (c) => { c(24, PJ.escarabajo(0)); c(25, PJ.escarabajo(1)); c(31, MEJ.estatua(true)); }, [R(24, 1, 64), R(31, 3)]);
 hojaZona('zona12', (c, p) => {
   c(24, E3.gnomon()); p(E3.piedraSol(false), 32, 0); p(E3.piedraSol(true), 48, 0); p(E3.sombra(), 32, 16);

@@ -709,3 +709,131 @@ col_zona22:
 pal_zona22n:
 .incbin "graficos/zona22n.pal"
 .ends
+
+;--------------------------------------------------------------- zone 23 (episode 7)
+.section ".rodata_sprites_zona23" superfree
+gfx_spr_zona23:
+.incbin "graficos/sprites_zona23.pic"
+gfx_spr_zona23_end:
+.db 0 ; (so the label never falls just past the end of a ROM bank: $10000 does not fit in 16 bits)
+pal_spr_zona23:
+.incbin "graficos/sprites_zona23.pal"
+.ends
+
+.section ".rodata_z23_gfx" superfree
+gfx_zona23:
+.incbin "graficos/zona23.pic"
+gfx_zona23_end:
+.db 0 ; (so the label never falls just past the end of a ROM bank: $10000 does not fit in 16 bits)
+.ends
+
+.section ".rodata_z23_map" superfree
+map_zona23:
+.incbin "graficos/zona23.map"
+map_zona23_end:
+.db 0 ; (so the label never falls just past the end of a ROM bank: $10000 does not fit in 16 bits)
+pal_zona23:
+.incbin "graficos/zona23.pal"
+pal_zona23_end:
+.db 0 ; (so the label never falls just past the end of a ROM bank: $10000 does not fit in 16 bits)
+col_zona23:
+.incbin "graficos/zona23.col"
+pal_zona23n:
+.incbin "graficos/zona23n.pal"
+.ends
+
+;--------------------------------------------------------------- zone 24 (episode 7)
+.section ".rodata_sprites_zona24" superfree
+gfx_spr_zona24:
+.incbin "graficos/sprites_zona24.pic"
+gfx_spr_zona24_end:
+.db 0 ; (so the label never falls just past the end of a ROM bank: $10000 does not fit in 16 bits)
+pal_spr_zona24:
+.incbin "graficos/sprites_zona24.pal"
+.ends
+
+.section ".rodata_z24_gfx" superfree
+gfx_zona24:
+.incbin "graficos/zona24.pic"
+gfx_zona24_end:
+.db 0 ; (so the label never falls just past the end of a ROM bank: $10000 does not fit in 16 bits)
+.ends
+
+.section ".rodata_z24_map" superfree
+map_zona24:
+.incbin "graficos/zona24.map"
+map_zona24_end:
+.db 0 ; (so the label never falls just past the end of a ROM bank: $10000 does not fit in 16 bits)
+pal_zona24:
+.incbin "graficos/zona24.pal"
+pal_zona24_end:
+.db 0 ; (so the label never falls just past the end of a ROM bank: $10000 does not fit in 16 bits)
+col_zona24:
+.incbin "graficos/zona24.col"
+pal_zona24n:
+.incbin "graficos/zona24n.pal"
+.ends
+
+;--------------------------------------------------------------- zone 25 (episode 7)
+.section ".rodata_sprites_zona25" superfree
+gfx_spr_zona25:
+.incbin "graficos/sprites_zona25.pic"
+gfx_spr_zona25_end:
+.db 0 ; (so the label never falls just past the end of a ROM bank: $10000 does not fit in 16 bits)
+pal_spr_zona25:
+.incbin "graficos/sprites_zona25.pal"
+.ends
+
+.section ".rodata_z25_gfx" superfree
+gfx_zona25:
+.incbin "graficos/zona25.pic"
+gfx_zona25_end:
+.db 0 ; (so the label never falls just past the end of a ROM bank: $10000 does not fit in 16 bits)
+.ends
+
+.section ".rodata_z25_map" superfree
+map_zona25:
+.incbin "graficos/zona25.map"
+map_zona25_end:
+.db 0 ; (so the label never falls just past the end of a ROM bank: $10000 does not fit in 16 bits)
+pal_zona25:
+.incbin "graficos/zona25.pal"
+pal_zona25_end:
+.db 0 ; (so the label never falls just past the end of a ROM bank: $10000 does not fit in 16 bits)
+col_zona25:
+.incbin "graficos/zona25.col"
+pal_zona25n:
+.incbin "graficos/zona25n.pal"
+.ends
+
+;--------------------------------------------------------------- zone 26 (episode 7)
+.section ".rodata_sprites_zona26" superfree
+gfx_spr_zona26:
+.incbin "graficos/sprites_zona26.pic"
+gfx_spr_zona26_end:
+.db 0 ; (so the label never falls just past the end of a ROM bank: $10000 does not fit in 16 bits)
+pal_spr_zona26:
+.incbin "graficos/sprites_zona26.pal"
+.ends
+
+.section ".rodata_z26_gfx" superfree
+gfx_zona26:
+.incbin "graficos/zona26.pic"
+gfx_zona26_end:
+.db 0 ; (so the label never falls just past the end of a ROM bank: $10000 does not fit in 16 bits)
+.ends
+
+.section ".rodata_z26_map" superfree
+map_zona26:
+.incbin "graficos/zona26.map"
+map_zona26_end:
+.db 0 ; (so the label never falls just past the end of a ROM bank: $10000 does not fit in 16 bits)
+pal_zona26:
+.incbin "graficos/zona26.pal"
+pal_zona26_end:
+.db 0 ; (so the label never falls just past the end of a ROM bank: $10000 does not fit in 16 bits)
+col_zona26:
+.incbin "graficos/zona26.col"
+pal_zona26n:
+.incbin "graficos/zona26n.pal"
+.ends

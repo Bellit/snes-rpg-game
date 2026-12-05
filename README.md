@@ -6,7 +6,7 @@ La historia y el plan por episodios están en [GUION.md](GUION.md).
 
 ## Estado actual
 
-**Episodios 1 a 6 jugables de principio a fin.** En el título se elige el episodio con izquierda y derecha; al terminar uno se sigue directamente con el siguiente.
+**Episodios 1 a 7 jugables de principio a fin.** En el título se elige el episodio con izquierda y derecha; al terminar uno se sigue directamente con el siguiente.
 
 **Episodio 1, «El despertar en el musgo»:**
 
@@ -55,6 +55,14 @@ La historia y el plan por episodios están en [GUION.md](GUION.md).
 - Nyra le cuenta a Aren lo que hizo y le da el **manto del Ocaso**: con **X o Y** se cambia entre el día y la noche fuera del pueblo. De noche aparecen **puentes de sombra** sobre las grietas del hielo, pero también **zarzas de sombra** que cierran el paso; hay que ir alternando.
 - De día cazan los **lobos de escarcha**, que acechan y saltan; de noche duermen y salen los **espíritus de luz robada**, que atraviesan árboles y rocas.
 - El **Lobo del Invierno Largo**: de día su escarcha para la espada; solo de noche se le puede herir. Su aullido devuelve el día y lanza esquirlas de hielo, y luego embiste en línea recta: si lo esquivas y choca con la roca se queda aturdido, y entonces la espada entra aunque sea de día. Detrás de él empiezan las Raíces del Mundo.
+
+**Episodio 7, «Las raíces del mundo»:**
+
+- Bajo la Bruma, unas cavernas iluminadas por las raíces del mundo antiguo llevan hasta los cimientos de la Torre del Alba. Todas tienen día y noche: de día las raíces brillan doradas; de noche, con el manto, todo se vuelve azul.
+- **Raíces dormidas** que cierran el paso de día y se apartan de noche, **Marta congelada** (de día la espada rebota en su cristal; de noche se rompe y te cura), y un **bloque** que hay que empujar con el brazalete de noche por un puente de sombra hasta una placa, para abrir la reja.
+- **Maren**, eco de luz de una compañera de Tobías, se esconde en cuatro pilares. De día brillan todos; de noche solo el suyo. Si golpeas el pilar equivocado lanza esquirlas; si aciertas, sale aturdida y se le puede herir, y huye a otro pilar trayendo el día. Al caer, Nyra queda herida protegiendo a Pip y Aren sigue solo.
+- En los cimientos, una grieta que solo se cruza **de noche, corriendo con las botas**, saltando a una plataforma de sombra. **Bram congelado** te da la espada de cuarzo, y detrás de unas raíces dormidas hay un cofre con un corazón.
+- **Corvin**, caballero de luz con escudo: de día te encara y el escudo para la espada; de noche se gira despacio y hay que herirle por la espalda. Su grito trae el día y lanza esquirlas. Al caer se abre la puerta de la torre.
 
 **En general:**
 
@@ -109,4 +117,4 @@ Los gráficos y el audio no se dibujan a mano: se generan con código, así que 
 powershell -ExecutionPolicy Bypass -File pruebas\ejecutar_pruebas.ps1
 ```
 
-Ejecuta la ROM en Mesen sin ventana y comprueba el título, las zonas, los diálogos, el combate, el sonido, los sprites, la tienda, el equipo y el hostal (con CONTINUAR) y **los episodios 1 a 6 completos**, de principio a fin. Las direcciones de memoria se leen solas de `juego.sym`. Para lanzar una sola prueba: `ejecutar_pruebas.ps1 episodio1`.
+Ejecuta la ROM en Mesen sin ventana y comprueba el título, las zonas, los diálogos, el combate, el sonido, los sprites, la tienda, el equipo y el hostal (con CONTINUAR) y **los episodios 1 a 7 completos**, de principio a fin. Las direcciones de memoria se leen solas de `juego.sym`. Para lanzar una sola prueba: `ejecutar_pruebas.ps1 episodio1`.

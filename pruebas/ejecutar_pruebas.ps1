@@ -111,6 +111,10 @@ if (Toca "episodio6") {
     "Episodio 6 completo"
     $total += Mostrar (Ejecutar "episodio6.lua") @("se elige el episodio 6 y empieza en la llanura helada", "sin el manto no se cambia a la noche", "llega a Velaluna", "Nyra da el manto del Ocaso", "de noche el fondo se oscurece", "de noche las zarzas de sombra cierran el paso", "de dia no hay zarzas, pero tampoco puente", "de noche se cruza el puente de sombra", "llega al bosque de cristal", "llega a la guarida del Lobo", "empieza el Lobo del Invierno Largo (6 de vida)", "de dia la espada rebota en el Lobo", "de noche la espada lo hiere", "el Lobo se calma: FIN DEL EPISODIO 6", "la embestida va a 2 pixeles por fotograma", "aturdido contra la roca, la espada entra de dia")
 }
+if (Toca "episodio7") {
+    "Episodio 7 completo"
+    $total += Mostrar (Ejecutar "episodio7.lua") @("se elige el episodio 7 y empieza en las raices", "de dia las raices dormidas cierran el paso", "de noche las raices se apartan", "de dia la espada rebota en el cristal de Marta", "de noche se rompe: Marta libre y te cura", "de dia el bloque se para en la grieta", "de noche el bloque cruza el puente hasta la placa", "la reja se abre: llega a la sala de Maren", "empieza Maren (4 de vida)", "el pilar equivocado lanza esquirlas", "de noche su pilar la delata: sale aturdida", "fuera del pilar recibe el golpe y huye trayendo el dia", "Maren cae y Nyra queda herida", "llega a los cimientos", "de dia no hay plataforma a la que saltar", "de noche se salta a la plataforma de sombra y al otro lado", "Bram libre: espada de cuarzo", "de dia las raices cierran el cofre", "de noche se abre el cofre (corazon)", "empieza Corvin (6 de vida)", "de dia te encara: el escudo para la espada", "de noche se gira despacio: por detras la espada entra", "Corvin cae: FIN DEL EPISODIO 7")
+}
 if (Toca "enemigos") {
     "Enemigos y arboles"
     $total += Mostrar (Ejecutar "enemigos.lua") @("dos enemigos que persiguen no se montan uno encima del otro", "un enemigo vencido no reaparece mientras sigues en la zona", "al volver a entrar en la zona los enemigos estan otra vez", "bajando hacia un arbol los pies se paran antes de la copa")
