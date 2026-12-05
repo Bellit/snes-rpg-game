@@ -107,6 +107,10 @@ if (Toca "episodio5") {
     "Episodio 5 completo"
     $total += Mostrar (Ejecutar "episodio5.lua") @("se elige el episodio 5 y Brezal esta congelado en luz blanca", "Tobias crea el Reflejo (6 de vida)", "el Reflejo se mueve como tu reflejo en la plaza", "la espada rebota en el Reflejo (y sale la pista)", "el Reflejo copia tu tajo", "el Reflejo copia tu giro y se queda agotado", "agotado recibe el golpe y se rompe", "Tobias se va", "el bosque tambien esta congelado", "Pip sale de la cueva", "Nyra abre la Bruma: FIN DEL EPISODIO 5")
 }
+if (Toca "episodio6") {
+    "Episodio 6 completo"
+    $total += Mostrar (Ejecutar "episodio6.lua") @("se elige el episodio 6 y empieza en la llanura helada", "sin el manto no se cambia a la noche", "llega a Velaluna", "Nyra da el manto del Ocaso", "de noche el fondo se oscurece", "de noche las zarzas de sombra cierran el paso", "de dia no hay zarzas, pero tampoco puente", "de noche se cruza el puente de sombra", "llega al bosque de cristal", "llega a la guarida del Lobo", "empieza el Lobo del Invierno Largo (6 de vida)", "de dia la espada rebota en el Lobo", "de noche la espada lo hiere", "el Lobo se calma: FIN DEL EPISODIO 6")
+}
 if (Toca "enemigos") {
     "Enemigos y arboles"
     $total += Mostrar (Ejecutar "enemigos.lua") @("dos enemigos que persiguen no se montan uno encima del otro", "un enemigo vencido no reaparece mientras sigues en la zona", "al volver a entrar en la zona los enemigos estan otra vez", "bajando hacia un arbol los pies se paran antes de la copa")

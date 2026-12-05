@@ -477,3 +477,57 @@ Una casa en un mundo sin sol. Una niña que te ataba una cinta en la muñeca. Su
 Nyra. Tu hermana. Viniste al valle a buscar la luz para tu gente... y la Bruma te borró la memoria.
 
 Nyra: Por fin me miras como antes, hermanito. Bienvenido a casa.
+
+# ---------------------------------------------------------------- EPISODE 6: the lands of dusk
+[INTRO_EP6]
+Al otro lado de la Bruma, el mundo está helado. El sol cuelga en el horizonte, rojo y quieto, como un atardecer que nunca acaba.
+
+Nyra: Bienvenidos a las tierras del crepúsculo. Aquí el sol no sale desde hace trescientos años.
+
+Velaluna, nuestro pueblo, está al este. Os espero allí. Cuidado con los lobos de escarcha.
+
+[NYRA_MANTO]
+Nyra: Aren, tú te fuiste de Velaluna para traer la luz. Para cruzar la Bruma, le diste tus recuerdos.
+
+Por eso no me reconocías. Lo que hiciste fue muy valiente... y muy tonto, hermanito.
+
+Toma. Es el manto del Ocaso, el de mamá. Con él puedes llamar a la noche, y la noche abre caminos.
+
+Pulsa X o Y fuera del pueblo para cambiar entre el día y la noche. De noche aparecen puentes de sombra... y zarzas de sombra que cierran el paso.
+
+Tobías está en una torre en el centro del valle. Para volver sin que nos vea hay que bajar por las Raíces del Mundo.
+
+La entrada está en la guarida del Lobo del Invierno Largo, al norte, pasado el bosque de cristal.
+
+[NYRA_EP6]
+Nyra: De noche los lobos duermen, pero salen los espíritus de luz robada. De día, al revés.
+
+El Lobo del Invierno Largo no tiene miedo a nada... salvo a la oscuridad.
+
+[PIP_EP6]
+Pip: ¡Aquí hace un frío que pela! Pero la gente es muy amable. Me han dado sopa de nabos.
+
+¿Tú vivías aquí, Aren? ¿Y Nyra es tu hermana de verdad? ¡Qué suerte tener una hermana que lanza lechuzas!
+
+[ILSE]
+Anciana Ilse: Aren, niño... Has vuelto. Yo te enseñé a leer las estrellas, aunque no lo recuerdes.
+
+Cuando robaron el amanecer, el mundo se quedó parado en este atardecer. Las cosechas no crecen y el hielo avanza.
+
+Los espíritus que ves de noche son pedazos de luz robada que se escapan del valle. Vagan perdidos.
+
+[LOBO]
+Un aullido helado sacude la guarida. El Lobo del Invierno Largo se alza entre la nieve.
+
+Su pelaje brilla con la última luz del ocaso, duro como el hielo.
+
+Nyra dijo que solo le teme a la oscuridad... ¿Y si llamas a la noche con el manto?
+
+[LOBO_FIN]
+El Lobo del Invierno Largo se tumba en la nieve, cansado. Su escarcha se deshace en copos.
+
+Detrás de él, en la roca, se abre una grieta que baja hacia la oscuridad: las Raíces del Mundo.
+
+Nyra: Lo conseguiste. Por aquí entraremos al valle por debajo, hasta la Torre del Alba.
+
+Pip: ¿Ahí abajo? ¿A oscuras? ...Vale. Pero yo voy en medio.

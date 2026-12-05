@@ -373,6 +373,60 @@ rect(cumbre, 15, 20, 16, 27, '='); // the way down (south)
 varios(cumbre, [[14, 5], [17, 5], [8, 8], [23, 8], [8, 20], [23, 20]], 'o');
 varios(cumbre, [[10, 12], [21, 12], [12, 17], [19, 17], [15, 9]], '*');
 
+// ---------------------------------------------------------------- EPISODE 6: the lands of dusk
+// 'Y' = shadow bridge (only there at night), 'Z' = shadow brambles (only there at night): see arte_episodio6.js
+
+// ZONE 19: the frozen plain, beyond the Mist. A crack in the ice crosses it: only the shadow bridge
+// (night) goes over it, and two lines of shadow brambles (night) close the way on each side.
+const llanura = plano('.');
+marco(llanura, 'T');
+rect(llanura, 15, 9, 16, 26, '='); // from the Mist (south) to the crack
+rect(llanura, 16, 21, 31, 22, '='); // east: Velaluna
+rect(llanura, 1, 10, 30, 11, 'h'); // the crack in the ice
+rect(llanura, 15, 10, 16, 11, 'Y'); // shadow bridge
+rect(llanura, 1, 13, 30, 13, 'Z'); rect(llanura, 1, 8, 30, 8, 'Z'); // shadow brambles
+rect(llanura, 15, 0, 16, 7, '='); // north: the crystal forest
+rect(llanura, 3, 17, 7, 19, 'w'); // a frozen pond
+varios(llanura, [[4, 24], [25, 25], [10, 17], [22, 4], [8, 3], [27, 17], [12, 5], [20, 18]], 'T');
+varios(llanura, [[22, 16], [9, 24], [26, 5], [5, 4]], 'o');
+varios(llanura, [[20, 24], [6, 15], [24, 19], [11, 2], [19, 5], [28, 24]], '*');
+
+// ZONE 20: Velaluna, the village of the exiles (Nyra, Pip and Ilse in the plaza)
+const velaluna = plano('.');
+marco(velaluna, 'T');
+rect(velaluna, 0, 21, 15, 22, '='); // from the plain (west)
+rect(velaluna, 14, 17, 15, 22, '=');
+rect(velaluna, 3, 8, 28, 9, '='); // street under the northern houses
+rect(velaluna, 10, 10, 21, 17, 'p'); // plaza
+objeto(velaluna, 15, 13, 2, 2, 'F'); // the frozen fountain
+objeto(velaluna, 3, 3, 5, 5, 'H'); objeto(velaluna, 13, 3, 5, 5, 'H'); objeto(velaluna, 23, 3, 5, 5, 'H');
+objeto(velaluna, 24, 12, 5, 5, 'H'); objeto(velaluna, 3, 11, 5, 5, 'H');
+varios(velaluna, [[9, 24], [22, 24], [27, 20], [3, 19], [20, 2], [10, 2]], 'T');
+varios(velaluna, [[18, 20], [6, 23], [25, 23], [12, 19]], '*');
+
+// ZONE 21: the forest of ice crystals. Two cracks (bridges at opposite sides) and two lines of brambles.
+const cristal = plano('.');
+marco(cristal, 'T');
+rect(cristal, 15, 22, 16, 27, '='); // from the plain (south)
+rect(cristal, 1, 20, 30, 21, 'h');
+rect(cristal, 5, 20, 6, 21, 'Y'); // bridge west
+rect(cristal, 1, 16, 30, 16, 'Z');
+rect(cristal, 1, 11, 30, 12, 'h');
+rect(cristal, 24, 11, 25, 12, 'Y'); // bridge east
+rect(cristal, 1, 8, 30, 8, 'Z');
+rect(cristal, 15, 0, 16, 7, '='); // north: the den of the Wolf
+varios(cristal, [[3, 24], [8, 25], [22, 24], [27, 25], [10, 23], [3, 14], [9, 14], [20, 14], [27, 14], [10, 19], [20, 18], [26, 19], [4, 5], [9, 3], [21, 4], [26, 6], [12, 6], [19, 2]], 'T');
+varios(cristal, [[8, 18], [18, 24], [24, 14], [13, 4], [28, 3]], '*');
+
+// ZONE 22: the den of the Wolf of the Long Winter. To the north, the way down to the Roots of the World.
+const guarida = plano('.');
+marco(guarida, 'A');
+rect(guarida, 0, 0, 31, 2, 'A');
+guarida[2][15] = 'c';
+rect(guarida, 15, 25, 16, 27, '='); // from the forest (south)
+varios(guarida, [[6, 6], [25, 6], [6, 21], [25, 21]], 'o');
+varios(guarida, [[10, 10], [21, 17], [12, 22], [19, 6]], '*');
+
 // Blocks you can walk on (the rest are solid)
 const PASABLE = new Set(['.', '*', '=', 'c', 'p', ':', 'C', 'N', 'd', 'b', 'P', 'W', 'E', 'D', 'r']);
 
@@ -380,7 +434,7 @@ function colisiones(z) {
   const solidos = [];
   z.forEach((fila, by) => {
     if (fila.length !== ANCHO) throw new Error(`fila ${by} mide ${fila.length}`);
-    fila.forEach((ch) => solidos.push(PASABLE.has(ch) ? 0 : ch === 'n' ? 2 : ch === 'T' ? 3 : ch === 'h' ? 4 : 1)); // 2 = counter (you talk across it), 3 = tree
+    fila.forEach((ch) => solidos.push(PASABLE.has(ch) ? 0 : ch === 'n' ? 2 : ch === 'T' ? 3 : ch === 'h' ? 4 : ch === 'Y' ? 5 : ch === 'Z' ? 6 : 1)); // 5 = shadow bridge, 6 = shadow brambles (night only) // 2 = counter (you talk across it), 3 = tree
   });
   return Buffer.from(solidos);
 }
@@ -431,6 +485,18 @@ comprobarAlcance('sendero', sendero, [1, 23], [[4, 22, 'el cofre de las botas'],
   comprobarAlcance('sendero', saltando, [1, 23], [[27, 11, 'el cofre de monedas'], [15, 0, 'la salida a la cumbre']]);
 }
 comprobarAlcance('cumbre', cumbre, [15, 26], [[15, 6, 'la Luz de Viento']]);
+{ // you can change between day and night anywhere: bridges and brambles count as floor
+  const sinSombras = (z) => z.map((f) => f.map((c) => (c === 'Y' || c === 'Z' ? '.' : c)));
+  comprobarAlcance('llanura', sinSombras(llanura), [15, 25], [[31, 21, 'Velaluna'], [15, 0, 'el bosque de cristal']]);
+  comprobarAlcance('cristal', sinSombras(cristal), [15, 26], [[15, 0, 'la guarida del Lobo']]);
+  for (const [n, z] of [['llanura', llanura], ['cristal', cristal]]) { // without the bridges there's no way through
+    let cerrado = true;
+    try { comprobarAlcance(n, z.map((f) => f.map((c) => (c === 'Z' ? '.' : c))), [15, 25], [[15, 0, '']]); cerrado = false; } catch (e) { /* ok */ }
+    if (!cerrado) throw new Error(n + ': se cruza la grieta sin el puente de sombra');
+  }
+}
+comprobarAlcance('velaluna', velaluna, [1, 21], [[12, 15, 'Nyra'], [19, 15, 'Pip'], [15, 12, 'Ilse']]);
+comprobarAlcance('guarida', guarida, [15, 26], [[15, 4, 'el fondo de la guarida']]);
 comprobarAlcance('hostal', hostalDentro, [15, 18], [[15, 13, 'el mostrador de Marta'], [15, 19, 'la salida']]);
 const BARRERA = [[16, 7], [17, 7]];
 comprobarAlcance('galeria', galeria, [30, 17], [[4, 3, 'el cristal noroeste'], [27, 3, 'el cristal noreste'], [3, 24, 'el cristal suroeste'], [16, 8, 'la barrera'], [27, 24, 'el cofre de monedas']], BARRERA);
@@ -487,6 +553,26 @@ const lienzoCumbre = dibujarExterior(cumbre);
 const rCumbre = escribirZona('zona16', cumbre, SNES.convertirFondo(lienzoCumbre, ARTE.COLORES, PALETAS_EXTERIOR, 'xH1', 1));
 const estanqueDibujado = dibujarCueva(estanque, 'templo');
 const rEstanque = escribirZona('zona6', estanque, SNES.convertirFondo(estanqueDibujado.escena, ARTE.COLORES, estanqueDibujado.paletas, 'K', 1));
+// EPISODE 6: winter zones (dusk colors; the plain, the forest and the den also have a night palette)
+const E6 = require('./arte_episodio6');
+const PALETAS_INVIERNO = [...PALETAS_EXTERIOR.slice(0, 5), PALETAS_EXTERIOR[6], E6.PALETA_SOMBRA];
+function zonaInvierno(nombre, z, hielo, conNoche) {
+  const lienzo = dibujarExterior(z);
+  E6.sombras(lienzo, z);
+  const pals = conNoche ? PALETAS_INVIERNO : PALETAS_EXTERIOR;
+  const r = escribirZona(nombre, z, SNES.convertirFondo(lienzo, E6.colores('dia', hielo), pals, 'xH1', 1));
+  SNES.guardarPNG(path.join(SALIDA, `vista_${nombre}.png`), lienzo, E6.colores('dia', hielo), 0, 0, 512, 448, 1);
+  if (conNoche) {
+    guardar(nombre + 'n.pal', SNES.convertirFondo(lienzo, E6.colores('noche', hielo), pals, 'xH1', 1).pal);
+    SNES.guardarPNG(path.join(SALIDA, `vista_${nombre}_noche.png`), lienzo, E6.colores('noche', hielo), 0, 0, 512, 448, 1);
+  }
+  if (r.numTiles > 1000) throw new Error(`La zona ${nombre} no cabe en la memoria de vídeo`);
+  return r;
+}
+zonaInvierno('zona19', llanura, false, true);
+zonaInvierno('zona20', velaluna, false, false);
+zonaInvierno('zona21', cristal, true, true);
+zonaInvierno('zona22', guarida, false, true);
 // EPISODE 5: Brezal frozen in white light. Zones 17 (village) and 18 (forest) use the graphics,
 // map and collisions of zones 1 and 0; only the palette changes (burnt white).
 function blanquearPal(buf, f = 0.62) {
@@ -683,6 +769,18 @@ hojaZona('zona17', (c) => { c(24, PJ.anciano(0)); c(25, PJ.anciano(1)); c(26, co
   fs.writeFileSync(f, pal);
 }
 hojaZona('zona18', (c) => { c(26, PJ.pip(0)); c(30, PJ.nyra(0)); }, [R(26, 5), R(30, 4)]);
+//   plain and crystal forest: 24-25 frost wolf (1), 26-27 spirit of stolen light (4)
+//   Velaluna: 24 Nyra (4), 25 Pip (5), 26-27 Ilse (3)
+//   den: the Wolf 64x64 24 25 / 28 29, howling top half 26 27 (1); 30 small: ice shards 456 458 (3)
+for (const z of ['zona19', 'zona21']) hojaZona(z, (c) => { c(24, E6.lobo(0)); c(25, E6.lobo(1)); c(26, E6.espiritu(0)); c(27, E6.espiritu(1)); }, [R(24, 1, 64), R(26, 4, 64)]);
+hojaZona('zona20', (c) => { c(24, PJ.nyra(0)); c(25, PJ.pip(0)); c(26, E6.ilse(PJ.marta(0))); c(27, E6.ilse(PJ.marta(1))); }, [R(24, 4), R(25, 5), R(26, 3, 64)]);
+hojaZona('zona22', (c, p) => {
+  p(E6.loboGrande(false), 0, 0);
+  const aullido = E6.loboGrande(true), mitad = ARTE.lienzo(64, 32);
+  for (let y = 0; y < 32; y++) for (let x = 0; x < 64; x++) mitad.px[y * 64 + x] = aullido.px[y * 64 + x];
+  p(mitad, 64, 0);
+  p(E1.esquirla(0), 64, 32); p(E1.esquirla(1), 80, 32);
+}, [{ x: 0, y: 0, ancho: 128, alto: 32, paleta: 1 }, { x: 0, y: 32, ancho: 64, alto: 32, paleta: 1 }, { x: 64, y: 32, ancho: 32, alto: 16, paleta: 3 }]);
 hojaZona('zona11', (c) => { c(24, PJ.escarabajo(0)); c(25, PJ.escarabajo(1)); c(31, MEJ.estatua(true)); }, [R(24, 1, 64), R(31, 3)]);
 hojaZona('zona12', (c, p) => {
   c(24, E3.gnomon()); p(E3.piedraSol(false), 32, 0); p(E3.piedraSol(true), 48, 0); p(E3.sombra(), 32, 16);

@@ -117,12 +117,13 @@ Cada episodio es un capítulo jugable de unos 20-40 minutos: una zona nueva o am
 - **Episodio corto e intenso.** Es el momento emocional central del juego.
 - **Estado:** jugable entero. Brezal congelado (zona 17) y el bosque congelado (zona 18) usan el mapa de la aldea y del bosque con una paleta de blanco quemado, sin música. El Reflejo te imita en espejo al otro lado de la fuente, devuelve cada tajo un instante después y copia el giro; tras su giro se queda agotado y es el único momento en que se le hiere (la primera vez que rebota la espada sale una pista). Tobías se eleva con las Luces y desaparece. En la boca de la cueva aparece Pip y después Nyra, que abre la Bruma; Aren recupera la memoria.
 
-### Episodio 6: Las tierras del crepúsculo
+### Episodio 6: Las tierras del crepúsculo ✅ *(hecho)*
 - **Historia:** al otro lado de la Bruma, un mundo helado en un atardecer perpetuo. Velaluna, el pueblo de los exiliados. Aren entiende lo que hizo y lo que sacrificó al venir. Nyra le enseña a usar el **manto del Ocaso**. Para volver a la Torre del Alba tienen que entrar al valle por debajo, por las Raíces del Mundo.
 - **Zonas:** llanura helada, Velaluna y un bosque de cristales de hielo.
 - **Nuevo:** el **manto del Ocaso**, para **cambiar entre día y noche** en ciertas zonas. De noche aparecen caminos, puentes de sombra y criaturas distintas. Esta es la mecánica principal de la segunda mitad.
 - **Enemigos:** lobos de escarcha y espíritus de luz robada.
 - **Jefe:** **el Lobo del Invierno Largo**.
+- **Estado:** jugable entero. Zonas 19 (llanura), 20 (Velaluna), 21 (bosque de cristal) y 22 (guarida del Lobo). El manto (X o Y) cambia la paleta del fondo entre el ocaso y la noche. Los puentes de sombra (solo de noche) y las zarzas de sombra (solo de noche) se dibujan con una paleta propia que de día tiene los colores de lo que las rodea, así que aparecen solas al llegar la noche. En la llanura y en el bosque hay que alternar día y noche para cruzar zarzas y grietas. Lobos de día, espíritus de noche. El Lobo solo es vulnerable de noche, y su aullido trae el día de vuelta.
 
 ### Episodio 7: Las raíces del mundo
 - **Historia:** un viaje subterráneo bajo la Bruma hasta los cimientos de la Torre del Alba, que ha surgido en el centro de Brezal. Por el camino, Aren libera a Marta y a otros aldeanos congelados, que se unen para ayudar. Nyra resulta herida protegiendo a Pip, y Aren sigue solo.
