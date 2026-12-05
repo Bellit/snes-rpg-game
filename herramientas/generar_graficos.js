@@ -487,6 +487,29 @@ baseTorre[4][15] = 'c'; baseTorre[4][16] = 'c'; // the door of the tower
 rect(baseTorre, 15, 5, 16, 8, '=');
 varios(baseTorre, [[7, 8], [24, 8], [7, 22], [24, 22]], 'T');
 varios(baseTorre, [[5, 12], [26, 12], [5, 18], [26, 18], [11, 24], [20, 24]], '*');
+// EPISODE 8: inside the Tower of Dawn (the climb) and its summit
+const subida = plano('A');
+rect(subida, 15, 22, 16, 27, '='); // from the door of the tower (south)
+rect(subida, 4, 22, 27, 25, '.'); // lower hall
+rect(subida, 4, 20, 27, 21, 'h'); // a crack across the whole tower: with the boots, running
+rect(subida, 4, 15, 27, 19, '.'); // middle hall
+rect(subida, 6, 8, 6, 14, '.'); // the narrow passage of the west...
+rect(subida, 6, 12, 6, 13, 'Y'); // ...over a shadow bridge (night)...
+subida[9][6] = 'Z'; // ...and through shadow brambles (day)
+rect(subida, 4, 3, 27, 7, '.'); // upper hall
+subida[5][6] = 'P'; // the plate
+rect(subida, 15, 0, 16, 2, '='); // the stairs to the summit (the grille at row 2)
+rect(subida, 15, 3, 16, 7, '=');
+varios(subida, [[10, 23], [21, 23], [10, 17], [21, 17], [25, 17], [10, 5], [21, 5]], 'T'); // columns of stolen light
+varios(subida, [[5, 24], [26, 24], [13, 16], [18, 18], [24, 4], [12, 6], [4, 3]], '*');
+const cima = plano('w'); // the sky all around
+for (let y = 0; y < 28; y++) for (let x = 0; x < 32; x++) {
+  const dx = (x + 0.5 - 16) / 11.5, dy = (y + 0.5 - 14) / 10;
+  if (dx * dx + dy * dy < 1) cima[y][x] = dx * dx + dy * dy < 0.42 ? 'p' : '.';
+}
+rect(cima, 15, 22, 16, 27, '='); // the last stairs
+varios(cima, [[8, 9], [23, 9], [8, 19], [23, 19]], 'o'); // the four empty pedestals of the Lights
+varios(cima, [[6, 14], [25, 14], [12, 6], [19, 6], [11, 21], [20, 21]], '*');
 
 // Blocks you can walk on (the rest are solid)
 const PASABLE = new Set(['.', '*', '=', 'c', 'p', ':', 'C', 'N', 'd', 'b', 'P', 'W', 'E', 'D', 'r']);
@@ -574,6 +597,15 @@ comprobarAlcance('guarida', guarida, [15, 26], [[15, 4, 'el fondo de la guarida'
   comprobarAlcance('cimientos', sinSombras(saltando), [15, 26], [[8, 7, 'Bram'], [24, 6, 'el cofre'], [15, 0, 'la base de la torre']]);
   cerrado('cimientos', deDia(saltando), [15, 26], [24, 6]); // the chest is behind the sleeping roots
   comprobarAlcance('baseTorre', baseTorre, [15, 26], [[15, 6, 'la puerta de la torre']]);
+  // the tower: the crack only with the boots; then the passage needs the night (bridge) and the day (brambles)
+  cerrado('subida', sinSombras(subida), [15, 26], [15, 18]);
+  const saltandoT = subida.map((f) => f.map((c) => (c === 'h' ? '.' : c)));
+  comprobarAlcance('subida', saltandoT, [15, 26], [[6, 17, 'el bloque'], [6, 18, 'detrás del bloque']]);
+  comprobarAlcance('subida', sinSombras(saltandoT), [15, 26], [[6, 6, 'la placa'], [15, 3, 'la reja']], [[6, 17]]);
+  cerrado('subida', deDia(saltandoT), [15, 26], [6, 7], [[6, 17]]);
+  cerrado('subida', saltandoT.map((f) => f.map((c) => (c === 'Y' ? '.' : c))), [15, 26], [6, 7], [[6, 17]]);
+  comprobarAlcance('subida', sinSombras(saltandoT), [15, 26], [[15, 0, 'la cima']]);
+  comprobarAlcance('cima', cima, [15, 26], [[15, 14, 'el centro de la cima'], [8, 14, 'el oeste'], [23, 14, 'el este']]);
 }
 comprobarAlcance('hostal', hostalDentro, [15, 18], [[15, 13, 'el mostrador de Marta'], [15, 19, 'la salida']]);
 const BARRERA = [[16, 7], [17, 7]];
@@ -668,6 +700,23 @@ zonaRaices('zona23', raices);
 zonaRaices('zona24', salaMaren);
 zonaRaices('zona25', cimientos);
 zonaRaices('zona26', baseTorre);
+const E8 = require('./arte_episodio8');
+function zonaTorre(nombre, z, alba) {
+  const lienzo = dibujarExterior(z);
+  E7.raices(lienzo, z);
+  const r = escribirZona(nombre, z, SNES.convertirFondo(lienzo, E8.colores('dia'), PALETAS_RAICES, 'xH1', 1));
+  SNES.guardarPNG(path.join(SALIDA, `vista_${nombre}.png`), lienzo, E8.colores('dia'), 0, 0, 512, 448, 1);
+  guardar(nombre + 'n.pal', SNES.convertirFondo(lienzo, E8.colores('noche'), PALETAS_RAICES, 'xH1', 1).pal);
+  SNES.guardarPNG(path.join(SALIDA, `vista_${nombre}_noche.png`), lienzo, E8.colores('noche'), 0, 0, 512, 448, 1);
+  if (alba) { // the real dawn, at the end
+    guardar(nombre + 'a.pal', SNES.convertirFondo(lienzo, E8.colores('alba'), PALETAS_RAICES, 'xH1', 1).pal);
+    SNES.guardarPNG(path.join(SALIDA, `vista_${nombre}_alba.png`), lienzo, E8.colores('alba'), 0, 0, 512, 448, 1);
+  }
+  if (r.numTiles > 1000) throw new Error(`La zona ${nombre} no cabe en la memoria de vídeo`);
+  return r;
+}
+zonaTorre('zona27', subida);
+zonaTorre('zona28', cima, true);
 // EPISODE 5: Brezal frozen in white light. Zones 17 (village) and 18 (forest) use the graphics,
 // map and collisions of zones 1 and 0; only the palette changes (burnt white).
 function blanquearPal(buf, f = 0.62) {
@@ -681,6 +730,17 @@ function blanquearPal(buf, f = 0.62) {
 }
 guardar('zona17.pal', blanquearPal(rAldea.pal));
 guardar('zona18.pal', blanquearPal(rBosque.pal));
+// EPISODE 8, the epilogue: Brezal (zone 29 = the village again) at the first real dawn
+function albaPal(buf) {
+  const b = Buffer.from(buf);
+  for (let k = 0; k < b.length; k += 2) {
+    const v = b.readUInt16LE(k);
+    const r = Math.min(31, Math.round((v & 31) * 0.86 + 4)), g = Math.min(31, Math.round(((v >> 5) & 31) * 0.82 + 3)), bl = Math.min(31, Math.round(((v >> 10) & 31) * 0.8 + 6));
+    b.writeUInt16LE(r | (g << 5) | (bl << 10), k);
+  }
+  return b;
+}
+guardar('zona29.pal', albaPal(rAldea.pal));
 // title screen: one static illustration (256x224) on BG1
 const titulo = dibujarTitulo();
 const rTitulo = SNES.convertirFondo(titulo.lienzo, ARTE.COLORES, titulo.paletas, 'SK0', 1);
@@ -898,6 +958,21 @@ hojaZona('zona22', (c, p) => {
     c(24, E7.corvin(0)); c(25, E7.corvin(1)); p(E7.escudo(), 64, 0);
     p(E1.esquirla(0), 0, 32); p(E1.esquirla(1), 16, 32);
   }, [R(24, 1, 64), { x: 64, y: 0, ancho: 16, alto: 16, paleta: 1 }, { x: 0, y: 32, ancho: 32, alto: 16, paleta: 3 }]);
+}
+//   tower:    26-27 spirit (4), 28 grille (3), 29 block (3)
+//   summit:   24 25 / 28 29 the Custodian (1), 26 Tobías (3), 27 small: shards 396 398 (3), 30 small: the Lights 456 458 488 490 (4)
+//   epilogue: 24 Nyra (4), 25 Pip (5), 26-27 Marta (1), 28-29 Bram (3)
+{
+  const E8 = require('./arte_episodio8');
+  hojaZona('zona27', (c) => { c(26, E6.espiritu(0)); c(27, E6.espiritu(1)); c(28, E2.reja()); c(29, E2.bloque()); }, [R(26, 4, 64), R(28, 3, 64)]);
+  hojaZona('zona28', (c, p) => {
+    p(E8.custodio(0), 0, 0); c(26, E8.tobiasRendido());
+    p(E1.esquirla(0), 96, 0); p(E1.esquirla(1), 112, 0);
+    p(E8.luz(0), 64, 32); p(E8.luz(1), 80, 32); p(E8.luz(2), 64, 48); p(E8.luz(3), 80, 48);
+  }, [{ x: 0, y: 0, ancho: 64, alto: 64, paleta: 1 }, R(26, 3), { x: 96, y: 0, ancho: 32, alto: 16, paleta: 3 }, { x: 64, y: 32, ancho: 32, alto: 32, paleta: 4 }]);
+  hojaZona('zona29', (c) => {
+    c(24, PJ.nyra(0)); c(25, PJ.pip(0)); c(26, PJ.marta(0)); c(27, PJ.marta(1)); c(28, PJ.bram(0)); c(29, PJ.bram(1));
+  }, [R(24, 4), R(25, 5), R(26, 1, 64), R(28, 3, 64)]);
 }
 hojaZona('zona11', (c) => { c(24, PJ.escarabajo(0)); c(25, PJ.escarabajo(1)); c(31, MEJ.estatua(true)); }, [R(24, 1, 64), R(31, 3)]);
 hojaZona('zona12', (c, p) => {

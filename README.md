@@ -6,7 +6,7 @@ La historia y el plan por episodios están en [GUION.md](GUION.md).
 
 ## Estado actual
 
-**Episodios 1 a 7 jugables de principio a fin.** En el título se elige el episodio con izquierda y derecha; al terminar uno se sigue directamente con el siguiente.
+**Los 8 episodios, la historia completa, jugables de principio a fin.** En el título se elige el episodio con izquierda y derecha; al terminar uno se sigue directamente con el siguiente.
 
 **Episodio 1, «El despertar en el musgo»:**
 
@@ -64,6 +64,15 @@ La historia y el plan por episodios están en [GUION.md](GUION.md).
 - En los cimientos, una grieta que solo se cruza **de noche, corriendo con las botas**, saltando a una plataforma de sombra. **Bram congelado** te da la espada de cuarzo, y detrás de unas raíces dormidas hay un cofre con un corazón.
 - **Corvin**, caballero de luz con escudo: de día te encara y el escudo para la espada; de noche se gira despacio y hay que herirle por la espalda. Su grito trae el día y lanza esquirlas. Al caer se abre la puerta de la torre.
 
+**Episodio 8, «El amanecer compartido»:**
+
+- Dentro de la **Torre del Alba**, todo es luz robada. Una grieta cruza la torre y solo se salta corriendo con las botas. Después hay que subir un bloque por un pasillo estrecho: el puente de sombra solo está de noche y las zarzas solo se apartan de día, así que se empuja de noche, se cambia al día y se sigue empujando hasta la placa que abre la escalera de la cima.
+- En la cima espera el **Custodio del Alba**, Tobías fundido con el sol robado, en tres fases:
+  1. De día (su sol no deja hacer de noche): lanza esquirlas y se abalanza sobre ti; después se queda apagado un momento y la espada entra.
+  2. El sol se hincha y solo la noche del manto lo apaga; cuando estalla vuelve el día.
+  3. Tobías, sin fuerzas: no se le ataca, se le habla. Con el manto, las cuatro Luces vuelven al cielo.
+- La Bruma se deshace y amanece en todo el mundo a la vez. **Epílogo** en Brezal al amanecer, con Nyra, Pip, Marta y Bram en la plaza.
+
 **En general:**
 
 - El héroe anda, **corre** (doble toque) y ataca: ataque normal en tres fases y **ataque giratorio cargado**.
@@ -117,4 +126,4 @@ Los gráficos y el audio no se dibujan a mano: se generan con código, así que 
 powershell -ExecutionPolicy Bypass -File pruebas\ejecutar_pruebas.ps1
 ```
 
-Ejecuta la ROM en Mesen sin ventana y comprueba el título, las zonas, los diálogos, el combate, el sonido, los sprites, la tienda, el equipo y el hostal (con CONTINUAR) y **los episodios 1 a 7 completos**, de principio a fin. Las direcciones de memoria se leen solas de `juego.sym`. Para lanzar una sola prueba: `ejecutar_pruebas.ps1 episodio1`.
+Ejecuta la ROM en Mesen sin ventana y comprueba el título, las zonas, los diálogos, el combate, el sonido, los sprites, la tienda, el equipo y el hostal (con CONTINUAR) y **los episodios 1 a 8 completos**, de principio a fin. Las direcciones de memoria se leen solas de `juego.sym`. Para lanzar una sola prueba: `ejecutar_pruebas.ps1 episodio1`.

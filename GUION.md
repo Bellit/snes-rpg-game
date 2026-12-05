@@ -132,7 +132,7 @@ Cada episodio es un capítulo jugable de unos 20-40 minutos: una zona nueva o am
 - **Jefes:** **los dos últimos Guardianes**, ecos de luz de los compañeros de Tobías.
 - **Estado:** jugable entero. Zonas 23 (raíces luminosas), 24 (sala de Maren), 25 (cimientos) y 26 (base de la torre), todas con día y noche. Raíces dormidas (solo se pasa de noche), Marta congelada (la espada la libera de noche y te cura), bloque por el puente de sombra hasta la placa que abre la reja. Maren se esconde en cuatro pilares: de noche solo brilla el suyo; el pilar equivocado lanza esquirlas. Nyra queda herida protegiendo a Pip. En los cimientos se salta la grieta de noche con las botas sobre una plataforma de sombra; Bram congelado da la espada de cuarzo y tras unas raíces hay un contenedor de corazón. Corvin para la espada con el escudo de día y de noche se gira despacio: se le hiere por la espalda. Los aldeanos liberados se van tras hablar (no caben más colores en las paletas de sprites).
 
-### Episodio 8: El amanecer compartido
+### Episodio 8: El amanecer compartido ✅ *(hecho)*
 - **Historia:** la cima de la Torre del Alba. Tobías, fundido con el sol robado, se convierte en el **Custodio del Alba**. Aren no destruye las Luces: con el manto del Ocaso **devuelve su luz al cielo**. La Bruma se disuelve y, por primera vez en trescientos años, amanece en todo el mundo a la vez. Tobías, convertido en luz, le pide perdón a Brezal y se queda en el cielo como el lucero del alba.
 - **Zonas:** la torre (subida vertical) y la cima.
 - **Jefe final en tres fases:**
@@ -140,6 +140,7 @@ Cada episodio es un capítulo jugable de unos 20-40 minutos: una zona nueva o am
   2. El Custodio de noche, combatiendo con el manto.
   3. Tobías ya sin fuerzas: no se le ataca, se le habla.
 - **Final:** Brezal y Velaluna se encuentran. Epílogo con Aren, Nyra, Pip y Marta viendo amanecer.
+- **Estado:** jugable entero. Zonas 27 (dentro de la torre), 28 (la cima) y 29 (Brezal al amanecer, con el mapa de la aldea y una paleta de alba). En la torre: una grieta que se salta con las botas y un bloque que se sube por un pasillo con un puente de sombra (de noche) y zarzas de sombra (de día) hasta la placa que abre la escalera. El Custodio: en la fase 1 su sol no deja hacer de noche y solo se le hiere cuando se queda apagado tras embestir; en la fase 2 solo de noche, y su destello trae el día; en la fase 3 queda Tobías de rodillas, se habla con él y con el manto las cuatro Luces suben al cielo (la cima cambia a la paleta del alba). En Brezal esperan Nyra, Pip, Marta y Bram; al hablar con Nyra aparece FIN y GRACIAS POR JUGAR. Ilse no sale en el epílogo: sus colores no caben con los de los demás en las paletas de sprites.
 
 ## Progresión de habilidades
 

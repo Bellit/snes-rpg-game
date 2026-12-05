@@ -632,3 +632,79 @@ Corvin se arrodilla y su escudo se apaga.
 Corvin: Tobías... ya no es el que conocimos. Sube, muchacho. Termina lo que nosotros no supimos parar.
 
 La puerta de la Torre del Alba se abre. Arriba, el sol robado late como un corazón.
+
+[INTRO_EP8]
+Dentro de la Torre del Alba todo es luz robada: paredes doradas, columnas que arden sin fuego y un calor que no es de ningún día.
+
+Aren va solo. Nyra se ha quedado abajo cuidando de Pip, y los aldeanos liberados esperan al pie de la torre.
+
+Arriba, en la cima, Tobías guarda el sol que les quitó a todos.
+
+[REJA_TORRE]
+Una reja de luz cierra la escalera de la cima.
+
+Al oeste, un pasillo estrecho sube hasta una placa. Para llegar con el bloque habrá que cruzar un puente de sombra... y unas zarzas.
+
+[PLACA_TORRE]
+El bloque se hunde en la placa. La reja de luz se apaga y la escalera de la cima queda libre.
+
+[CUSTODIO]
+En la cima, el sol robado flota sobre el suelo. Dentro de él, con los brazos abiertos, está Tobías.
+
+Custodio: Aren. Te di un hogar y un día que no se acababa nunca. ¿Y vienes a quitármelo?
+
+Custodio: Esta luz es mía. Mientras brille, Brezal no volverá a tener miedo. ¡Ni tu noche podrá apagarla!
+
+[CUSTODIO_2]
+El sol se hincha y arde todavía más fuerte.
+
+Custodio: ¿Aún sigues en pie? Entonces que no sea de día para nadie... ¡ni de noche tampoco!
+
+(Ahora solo la noche del manto lo apaga un poco. Cuando estalla, vuelve el día.)
+
+[CUSTODIO_CAE]
+La luz se escapa del sol a chorros. En el suelo solo queda un anciano de rodillas, sin fuerzas.
+
+Es Tobías. Ya no lucha.
+
+[TOBIAS_PERDON]
+Tobías: Tenía tanto miedo de perderos... que os lo quité todo. El sol, la noche, la memoria de tu hermana.
+
+Tobías: No rompas las Luces, muchacho. No tienen la culpa. Solo hay que devolverlas a su sitio.
+
+Tobías: Tienes el manto del Ocaso. Úsalo aquí, junto a mí, y la luz volverá al cielo.
+
+[TOBIAS_MANTO]
+Tobías: Usa el manto, Aren. Con X o con Y.
+
+[AMANECER]
+Las cuatro Luces suben despacio, cada una por su lado, hasta perderse en el cielo.
+
+La Bruma se deshace como el humo. Y por primera vez en trescientos años amanece en todo el mundo a la vez.
+
+Tobías: Gracias, muchacho. Me quedaré ahí arriba un rato... mirando cómo amanece.
+
+Tobías se vuelve luz y sube detrás de las demás. Antes de que salga el sol, aún brilla en el cielo: el lucero del alba.
+
+[EPILOGO]
+Brezal despierta con un amanecer de verdad. Por el camino del bosque bajan las gentes de Velaluna, y los vecinos salen a recibirlas.
+
+En la plaza te esperan.
+
+[NYRA_FIN]
+Nyra: Lo has conseguido, hermano. Brezal y Velaluna vuelven a ser un solo valle.
+
+Nyra: Mira el cielo. Ese lucero que todavía brilla... es él.
+
+Aren, Nyra, Pip y Marta se sientan en el borde de la fuente y se quedan mirando cómo sale el sol.
+
+[PIP_FIN]
+Pip: ¡Ya lo sabía yo! Aunque esta vez casi me da algo, ¿eh?
+
+Pip: Nyra dice que de noche me enseñará a ver las estrellas. ¡Hay un montón!
+
+[MARTA_FIN]
+Marta: Hoy el desayuno es gratis para todos. Para ti y para tu hermana, todos los días.
+
+[BRAM_FIN]
+Bram: Una espada que ha devuelto el sol. Esa no la vuelvo a forjar, muchacho: esa se cuelga en la herrería.

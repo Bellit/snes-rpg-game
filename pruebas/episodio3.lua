@@ -60,7 +60,7 @@ emu.addEventCallback(function()
     if dt > 165 and r8('zona') == 12 then bit(2, luzOscura < luzRuinas * 0.5); siguiente() end
   elseif fase == 6 and dt > 150 then -- the lantern, in the east room
     if dt == 151 then ponerHeroe(448, 292, 1, 0) end
-    if dt == 153 then entrada = {a = true} end
+    if dt >= 153 and dt <= 154 then entrada = {a = true} end -- (two frames: the first one after the teleport can be slow)
     if dt > 155 and cerrarDialogo(dt) then bit(3, (r16('eventos2') & EV2_LINTERNA) ~= 0 and r8('llaves') == 0); siguiente() end -- the lantern, not a key
   elseif fase == 7 then -- sundial: the sunset stone first is wrong: they all go out
     golpearPiedra(3, dt)
