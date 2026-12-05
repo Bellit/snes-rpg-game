@@ -44,6 +44,8 @@ extern char gfx_spr_zona11, gfx_spr_zona11_end, pal_spr_zona11;
 extern char gfx_spr_zona12, gfx_spr_zona12_end, pal_spr_zona12;
 extern char gfx_spr_zona13, gfx_spr_zona13_end, pal_spr_zona13;
 extern char gfx_spr_zona14, gfx_spr_zona14_end, pal_spr_zona14;
+extern char gfx_spr_zona15, gfx_spr_zona15_end, pal_spr_zona15;
+extern char gfx_spr_zona16, gfx_spr_zona16_end, pal_spr_zona16;
 
 extern char gfx_zona0, gfx_zona0_end, map_zona0, map_zona0_end, pal_zona0, pal_zona0_end, col_zona0;
 extern char gfx_zona1, gfx_zona1_end, map_zona1, map_zona1_end, pal_zona1, pal_zona1_end, col_zona1;
@@ -60,6 +62,8 @@ extern char gfx_zona11, gfx_zona11_end, map_zona11, map_zona11_end, pal_zona11, 
 extern char gfx_zona12, gfx_zona12_end, map_zona12, map_zona12_end, pal_zona12, pal_zona12_end, col_zona12;
 extern char gfx_zona13, gfx_zona13_end, map_zona13, map_zona13_end, pal_zona13, pal_zona13_end, col_zona13;
 extern char gfx_zona14, gfx_zona14_end, map_zona14, map_zona14_end, pal_zona14, pal_zona14_end, col_zona14;
+extern char gfx_zona15, gfx_zona15_end, map_zona15, map_zona15_end, pal_zona15, pal_zona15_end, col_zona15;
+extern char gfx_zona16, gfx_zona16_end, map_zona16, map_zona16_end, pal_zona16, pal_zona16_end, col_zona16;
 extern char gfx_texto, gfx_texto_end, pal_texto, pal_texto_end, dialogos;
 extern char gfx_titulo, gfx_titulo_end, map_titulo, map_titulo_end, pal_titulo, pal_titulo_end;
 
@@ -87,9 +91,11 @@ extern char gfx_titulo, gfx_titulo_end, map_titulo, map_titulo_end, pal_titulo, 
 #define ZONA_RUINAS 12 // the ruins of the sundial
 #define ZONA_OSCURA 13 // the dark gallery (the lantern lights it)
 #define ZONA_GNOMON 14 // hall of the Gnomon: the Sentinel and Nyra
-#define NUM_ZONAS 15
+#define ZONA_SENDERO 15 // episode 4: the mountain path (chasms, goats, wind)
+#define ZONA_CUMBRE 16 // the summit of the winds: Nyra
+#define NUM_ZONAS 17
 
-#define ULTIMO_EPISODIO 3
+#define ULTIMO_EPISODIO 4
 
 // Direction the hero faces
 #define DIR_ABAJO 0
@@ -156,7 +162,9 @@ extern char gfx_titulo, gfx_titulo_end, map_titulo, map_titulo_end, pal_titulo, 
 #define TILE_OJO 392 // hall of the Gnomon: the Sentinel's eye
 #define TILE_ORBE 394 // Nyra's orb (2nd frame: 424)
 #define TILE_PIEDRA 426 // stone shard of the Sentinel; also the Stone Light
-#define FOT_NYRA_GNOMON 27
+#define FOT_NYRA_GNOMON 27 // (also on the summit)
+#define FOT_CABRA 24 // mountain path: grazing, charging (+1)
+#define TILE_RACHA 448 // gust of wind (2 frames: +2)
 
 // Sprite palettes: 0 hero, 2 UI and 5 Pip are common; 1, 3 and 4 change in each zone;
 // 6 is the hero's palette with the blade of the equipped sword
@@ -216,6 +224,7 @@ extern char gfx_titulo, gfx_titulo_end, map_titulo, map_titulo_end, pal_titulo, 
 #define TIPO_LECHUZA 3 // only appear after Nyra leaves
 #define TIPO_HONGO 4 // spitting mushroom: doesn't move, throws spores
 #define TIPO_ESTATUA 5 // stone statue: it only moves when you're not looking at it; the sword bounces off
+#define TIPO_CABRA 6 // rock goat: if you line up with it, it charges until it hits something and gets dizzy
 
 #define EN_MUERTO 0
 #define EN_VIVO 1
@@ -237,9 +246,9 @@ extern char gfx_titulo, gfx_titulo_end, map_titulo, map_titulo_end, pal_titulo, 
 #define MAT_ESPORA 3 // mushrooms
 #define NUM_MATERIALES 4
 #define MAT_NINGUNO 255
-const u8 materialDe[6] = {MAT_CAPARAZON, MAT_CRISTAL, MAT_PIEL, MAT_NINGUNO, MAT_ESPORA, MAT_NINGUNO};
+const u8 materialDe[7] = {MAT_CAPARAZON, MAT_CRISTAL, MAT_PIEL, MAT_NINGUNO, MAT_ESPORA, MAT_NINGUNO, MAT_NINGUNO};
 // Damage of the contact with each enemy type (half hearts)
-const u8 danioDe[6] = {1, 1, 1, 2, 2, 2};
+const u8 danioDe[7] = {1, 1, 1, 2, 2, 2, 2};
 
 // ---- equipment: 3 weapons and 3 armors (bits of 'armas' / 'armaduras' = what you own)
 #define ARMA_CORTA 0
@@ -279,6 +288,11 @@ const char *const nombreArmadura[3] = {"TUNICA", "COTA DE CUERO", "COTA CAPARAZO
 #define EV2_NYRA2 0x0008 // duel with Nyra over
 #define EV2_LUZ_PIEDRA 0x0010
 #define EV2_COFRE_OSCURO 0x0020
+#define EV2_EPISODIO3 0x003F // everything from episode 3 (to start directly at episode 4)
+#define EV2_BOTAS 0x0040 // the wind boots: jump chasms while running
+#define EV2_NYRA4 0x0080 // the duel on the summit is over
+#define EV2_LUZ_VIENTO 0x0100
+#define EV2_COFRE_SENDERO 0x0200
 
 // What happens when a dialogue closes
 #define ACC_NADA 0
@@ -343,6 +357,7 @@ const char *const nombreArmadura[3] = {"TUNICA", "COTA DE CUERO", "COTA CAPARAZO
 #define CENTINELA_CIEGO 180 // a blow in the eye blinds it for 3 seconds
 #define CENTINELA_GIRO 72 // frames between quarter turns
 #define NYRA_VIDA 3
+#define NYRA_VIDA_CUMBRE 5
 #define NY_OCULTA 12
 #define NY_VISIBLE 13
 #define MAX_ESQUIRLAS 6
@@ -353,13 +368,16 @@ const u8 cicloPasos[4] = {0, 1, 0, 2};
 // Enemies: position in pixels (x = 0: no enemy) and type
 const s16 enemZonaX[NUM_ZONAS * 4] = {96, 384, 128, 416, 0, 0, 0, 0, 128, 352, 80, 400, 0, 0, 0, 0, 64, 320, 420, 96, 120, 380, 400, 128, 0, 0, 0, 0,
                                       192, 400, 96, 288, 368, 96, 96, 128, 0, 0, 0, 0, 0, 0, 0, 0,
-                                      64, 400, 288, 176, 192, 352, 192, 0, 128, 352, 240, 0, 0, 0, 0, 0};
+                                      64, 400, 288, 176, 192, 352, 192, 0, 128, 352, 240, 0, 0, 0, 0, 0,
+                                      320, 160, 400, 96, 0, 0, 0, 0};
 const s16 enemZonaY[NUM_ZONAS * 4] = {96, 192, 352, 320, 0, 0, 0, 0, 80, 96, 288, 256, 0, 0, 0, 0, 256, 256, 320, 380, 80, 80, 240, 208, 0, 0, 0, 0,
                                       144, 224, 336, 352, 224, 256, 144, 384, 0, 0, 0, 0, 0, 0, 0, 0,
-                                      224, 320, 128, 288, 208, 208, 368, 0, 128, 128, 280, 0, 0, 0, 0, 0};
+                                      224, 320, 128, 288, 208, 208, 368, 0, 128, 128, 280, 0, 0, 0, 0, 0,
+                                      368, 240, 160, 48, 0, 0, 0, 0};
 const u8 enemZonaTipo[NUM_ZONAS * 4] = {0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 2, 2, 2, 2, 3, 3, TIPO_ESTATUA, TIPO_ESTATUA, 0, 0, 0, 0,
                                         1, 1, 0, 1, TIPO_HONGO, TIPO_HONGO, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0,
-                                        0, 0, TIPO_ESTATUA, TIPO_ESTATUA, TIPO_ESTATUA, TIPO_ESTATUA, TIPO_ESTATUA, 0, 1, 1, 1, 0, 0, 0, 0, 0};
+                                        0, 0, TIPO_ESTATUA, TIPO_ESTATUA, TIPO_ESTATUA, TIPO_ESTATUA, TIPO_ESTATUA, 0, 1, 1, 1, 0, 0, 0, 0, 0,
+                                        TIPO_CABRA, TIPO_CABRA, TIPO_CABRA, TIPO_CABRA, 0, 0, 0, 0};
 
 // Objects: type, position (collision box) and event that marks them as used
 const u8 objZonaTipo[NUM_ZONAS * 6] = {
@@ -377,37 +395,44 @@ const u8 objZonaTipo[NUM_ZONAS * 6] = {
     0, 0, 0, 0, 0, 0, // slope
     OBJ_GNOMON, OBJ_PIEDRA_SOL, OBJ_PIEDRA_SOL, OBJ_PIEDRA_SOL, OBJ_PUERTA_SOL, OBJ_COFRE, // ruins
     OBJ_MURAL, OBJ_MURAL, OBJ_MURO_FALSO, OBJ_COFRE, 0, 0, // dark gallery
-    OBJ_CRISTAL, 0, 0, 0, 0, 0}; // hall of the Gnomon
+    OBJ_CRISTAL, 0, 0, 0, 0, 0, // hall of the Gnomon
+    OBJ_COFRE, OBJ_COFRE, 0, 0, 0, 0, // mountain path: the wind boots and coins
+    OBJ_CRISTAL, 0, 0, 0, 0, 0}; // summit: the Wind Light
 const s16 objZonaX[NUM_ZONAS * 6] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 416, 240, 0, 0, 0, 0, 240, 192, 0, 0, 0, 0,
                                      200, 0, 0, 0, 0, 0, 448, 240, 0, 0, 0, 240, 240, 0, 0, 0, 0, 0,
                                      64, 432, 48, 256, 248, 432, 176, 272, 272, 16, 0, 0, 160, 192, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-                                     0, 0, 0, 0, 0, 0, 240, 320, 248, 160, 240, 448, 136, 360, 128, 128, 0, 0, 240, 0, 0, 0, 0, 0};
+                                     0, 0, 0, 0, 0, 0, 240, 320, 248, 160, 240, 448, 136, 360, 128, 128, 0, 0, 240, 0, 0, 0, 0, 0,
+                                     64, 432, 0, 0, 0, 0, 240, 0, 0, 0, 0, 0};
 const s16 objZonaY[NUM_ZONAS * 6] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 224, 192, 0, 0, 0, 0, 96, 112, 0, 0, 0, 0,
                                      128, 0, 0, 0, 0, 0, 208, 160, 0, 0, 0, 64, 80, 0, 0, 0, 0, 0,
                                      48, 48, 384, 112, 48, 384, 96, 336, 192, 288, 0, 0, 144, 144, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-                                     0, 0, 0, 0, 0, 0, 272, 272, 352, 272, 176, 272, 64, 64, 320, 384, 0, 0, 96, 0, 0, 0, 0, 0};
+                                     0, 0, 0, 0, 0, 0, 272, 272, 352, 272, 176, 272, 64, 64, 320, 384, 0, 0, 96, 0, 0, 0, 0, 0,
+                                     352, 176, 0, 0, 0, 0, 96, 0, 0, 0, 0, 0};
 const u16 objZonaEvento[NUM_ZONAS * 6] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, EV_COFRE_CORAZON, EV_PUERTA, 0, 0, 0, 0, EV_LUZ_AMBAR, EV_PIP, 0, 0, 0, 0,
                                           0, 0, 0, 0, 0, 0, EV_BRAZALETE, EV_PLACA, 0, 0, 0, EV_NYRA, EV_LUZ_ROCIO, 0, 0, 0, 0, 0,
                                           0, 0, 0, EV_BARRERA, EV_COFRE_LLAVE, EV_COFRE_GALERIA, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-                                          0, 0, 0, 0, 0, 0, 0, 0, 1, 2, EV2_RELOJ, EV2_LINTERNA, 1, 2, 0, EV2_COFRE_OSCURO, 0, 0, EV2_LUZ_PIEDRA, 0, 0, 0, 0, 0};
+                                          0, 0, 0, 0, 0, 0, 0, 0, 1, 2, EV2_RELOJ, EV2_LINTERNA, 1, 2, 0, EV2_COFRE_OSCURO, 0, 0, EV2_LUZ_PIEDRA, 0, 0, 0, 0, 0,
+                                          EV2_BOTAS, EV2_COFRE_SENDERO, 0, 0, 0, 0, EV2_LUZ_VIENTO, 0, 0, 0, 0, 0};
 
 // Exits: if the hero's feet step into the block rectangle (x1,y1)-(x2,y2)
 // of zone 'salZona', they travel to zone 'salDestino' at position (salDestX, salDestY)
-#define NUM_SALIDAS 27
+#define NUM_SALIDAS 31
 const u8 salZona[NUM_SALIDAS] = {ZONA_BOSQUE, ZONA_BOSQUE, ZONA_ALDEA, ZONA_CUEVA, ZONA_CUEVA, ZONA_SANTUARIO, ZONA_ALDEA,
                                  ZONA_LAGO, ZONA_TEMPLO, ZONA_TEMPLO, ZONA_ESTANQUE, ZONA_CUEVA, ZONA_GALERIA, ZONA_JUNCAL, ZONA_JUNCAL,
                                  ZONA_ALDEA, ZONA_ALDEA, ZONA_HOSTAL, ZONA_HERRERIA,
-                                 ZONA_ALDEA, ZONA_LADERA, ZONA_LADERA, ZONA_RUINAS, ZONA_RUINAS, ZONA_OSCURA, ZONA_RUINAS, ZONA_GNOMON};
-const u8 salX1[NUM_SALIDAS] = {15, 26, 15, 15, 15, 15, 0, 31, 15, 15, 15, 0, 31, 31, 0, 15, 4, 15, 15, 31, 0, 20, 15, 0, 31, 15, 15};
-const u8 salY1[NUM_SALIDAS] = {0, 6, 27, 27, 1, 27, 24, 22, 27, 1, 27, 17, 17, 24, 22, 6, 14, 19, 19, 7, 7, 6, 27, 17, 17, 1, 27};
-const u8 salX2[NUM_SALIDAS] = {16, 26, 16, 16, 16, 16, 0, 31, 16, 16, 16, 0, 31, 31, 0, 16, 4, 16, 16, 31, 0, 20, 16, 0, 31, 16, 16};
-const u8 salY2[NUM_SALIDAS] = {0, 6, 27, 27, 1, 27, 25, 23, 27, 1, 27, 18, 18, 25, 23, 6, 14, 19, 19, 8, 8, 6, 27, 18, 18, 1, 27};
+                                 ZONA_ALDEA, ZONA_LADERA, ZONA_LADERA, ZONA_RUINAS, ZONA_RUINAS, ZONA_OSCURA, ZONA_RUINAS, ZONA_GNOMON,
+                                 ZONA_LADERA, ZONA_SENDERO, ZONA_SENDERO, ZONA_CUMBRE};
+const u8 salX1[NUM_SALIDAS] = {15, 26, 15, 15, 15, 15, 0, 31, 15, 15, 15, 0, 31, 31, 0, 15, 4, 15, 15, 31, 0, 20, 15, 0, 31, 15, 15, 31, 0, 15, 15};
+const u8 salY1[NUM_SALIDAS] = {0, 6, 27, 27, 1, 27, 24, 22, 27, 1, 27, 17, 17, 24, 22, 6, 14, 19, 19, 7, 7, 6, 27, 17, 17, 1, 27, 17, 23, 0, 27};
+const u8 salX2[NUM_SALIDAS] = {16, 26, 16, 16, 16, 16, 0, 31, 16, 16, 16, 0, 31, 31, 0, 16, 4, 16, 16, 31, 0, 20, 16, 0, 31, 16, 16, 31, 0, 16, 16};
+const u8 salY2[NUM_SALIDAS] = {0, 6, 27, 27, 1, 27, 25, 23, 27, 1, 27, 18, 18, 25, 23, 6, 14, 19, 19, 8, 8, 6, 27, 18, 18, 1, 27, 18, 24, 0, 27};
 const u8 salDestino[NUM_SALIDAS] = {ZONA_ALDEA, ZONA_CUEVA, ZONA_BOSQUE, ZONA_BOSQUE, ZONA_SANTUARIO, ZONA_CUEVA, ZONA_JUNCAL,
                                     ZONA_JUNCAL, ZONA_LAGO, ZONA_ESTANQUE, ZONA_TEMPLO, ZONA_GALERIA, ZONA_CUEVA, ZONA_ALDEA, ZONA_LAGO,
                                     ZONA_HOSTAL, ZONA_HERRERIA, ZONA_ALDEA, ZONA_ALDEA,
-                                    ZONA_LADERA, ZONA_ALDEA, ZONA_RUINAS, ZONA_LADERA, ZONA_OSCURA, ZONA_RUINAS, ZONA_GNOMON, ZONA_RUINAS};
-const s16 salDestX[NUM_SALIDAS] = {248, 248, 248, 416, 248, 248, 472, 24, 200, 248, 248, 456, 40, 24, 472, 248, 248, 248, 64, 24, 472, 248, 320, 456, 24, 248, 248};
-const s16 salDestY[NUM_SALIDAS] = {400, 400, 24, 112, 392, 44, 388, 356, 176, 392, 44, 276, 276, 388, 352, 284, 284, 116, 244, 116, 116, 400, 116, 276, 276, 392, 44};
+                                    ZONA_LADERA, ZONA_ALDEA, ZONA_RUINAS, ZONA_LADERA, ZONA_OSCURA, ZONA_RUINAS, ZONA_GNOMON, ZONA_RUINAS,
+                                    ZONA_SENDERO, ZONA_LADERA, ZONA_CUMBRE, ZONA_SENDERO};
+const s16 salDestX[NUM_SALIDAS] = {248, 248, 248, 416, 248, 248, 472, 24, 200, 248, 248, 456, 40, 24, 472, 248, 248, 248, 64, 24, 472, 248, 320, 456, 24, 248, 248, 24, 472, 248, 248};
+const s16 salDestY[NUM_SALIDAS] = {400, 400, 24, 112, 392, 44, 388, 356, 176, 392, 44, 276, 276, 388, 352, 284, 284, 116, 244, 116, 116, 400, 116, 276, 276, 392, 44, 372, 276, 392, 40};
 
 // ---- villagers: Tobías and Pip in the village; Marta inside her inn and Bram inside his forge,
 // behind their counters
@@ -427,7 +452,7 @@ const u16 tileEspada[8] = {320, 322, 352, 354, 324, 326, 356, 358};
 const s8 angX[8] = {14, 10, 0, -10, -14, -10, 0, 10};
 const s8 angY[8] = {0, 10, 14, 10, 0, -10, -14, -10};
 // Vertical shift of the sword sprite at each angle, so that its hilt lands on the hero's hand
-const s8 espadaDY[8] = {-1, -3, -4, -3, -1, 1, 3, 1};
+const s8 espadaDY[8] = {-1, -3, -4, -3, -1, -2, -5, -2}; // upwards a bit higher: the blade shows above the head
 // Swing of the normal attack: 3 angles for each direction (down, up, right, left)
 const u8 barrido[12] = {1, 2, 3, 7, 6, 5, 7, 0, 1, 5, 4, 3};
 // Speed of the shards at each angle, in quarters of a pixel per frame
@@ -517,6 +542,10 @@ u8 palEstatua;
 u8 relojPaso, sombraDir; // sundial: next stone to light; where the shadow points (255: none)
 u8 jefeDir; // where the Sentinel looks
 u8 jefeCiego; // frames the Sentinel stays blind after a blow in the eye
+u8 salto; // frames left of the jump over a chasm (wind boots)
+s8 saltoDX, saltoDY;
+u8 vientoActivo; // a gust of wind is blowing (mountain)
+u8 enemPaso[4]; // where a grazing goat is walking
 
 // ---------------------------------------------------------------- helpers
 
@@ -608,6 +637,8 @@ u8 objetoActivo(u8 n)
 {
     u8 tipo;
     tipo = objTipo[n]; // a local copy: reading the array in every comparison is slow
+    if (tipo == OBJ_CRISTAL && zona == ZONA_CUMBRE) // the Wind Light, after the last duel
+        return (eventos2 & EV2_NYRA4) && !(eventos2 & EV2_LUZ_VIENTO);
     if (tipo == OBJ_CRISTAL && zona == ZONA_GNOMON) // the Stone Light, after the duel with Nyra
         return (eventos2 & EV2_NYRA2) && !(eventos2 & EV2_LUZ_PIEDRA);
     if (tipo == OBJ_PUERTA_SOL)
@@ -1394,7 +1425,7 @@ void reiniciarEnemigo(u8 n)
     enemX[n] = enemInicioX[n];
     enemY[n] = enemInicioY[n];
     enemEstado[n] = EN_VIVO;
-    enemVida[n] = (enemTipo[n] == TIPO_ESCARABAJO || enemTipo[n] == TIPO_HONGO) ? 3 : 2;
+    enemVida[n] = (enemTipo[n] == TIPO_ESCARABAJO || enemTipo[n] == TIPO_HONGO || enemTipo[n] == TIPO_CABRA) ? 3 : 2;
     enemDir[n] = 0;
     enemInv[n] = 0;
     enemEmpuje[n] = 0;
@@ -1499,6 +1530,11 @@ void prepararZona(void)
     }
     else if (zona == ZONA_GNOMON && !(eventos2 & EV2_NYRA2))
         empezarNyra();
+    else if (zona == ZONA_CUMBRE && !(eventos2 & EV2_NYRA4))
+    {
+        empezarNyra(); // the last duel: stronger
+        jefeVida = NYRA_VIDA_CUMBRE;
+    }
     else if (zona == ZONA_ESTANQUE && !(eventos & EV_JEFE2))
     {
         jefeTipo = JEFE_ANGUILA;
@@ -1601,6 +1637,18 @@ void cargarDatosZona(void)
         cargarSpritesZona(&gfx_spr_zona14, (&gfx_spr_zona14_end - &gfx_spr_zona14), &pal_spr_zona14);
         colZona = (u8 *)&col_zona14;
     }
+    else if (zona == ZONA_SENDERO)
+    {
+        cargarFondo(&gfx_zona15, (&gfx_zona15_end - &gfx_zona15), &pal_zona15, (&pal_zona15_end - &pal_zona15), &map_zona15, (&map_zona15_end - &map_zona15));
+        cargarSpritesZona(&gfx_spr_zona15, (&gfx_spr_zona15_end - &gfx_spr_zona15), &pal_spr_zona15);
+        colZona = (u8 *)&col_zona15;
+    }
+    else if (zona == ZONA_CUMBRE)
+    {
+        cargarFondo(&gfx_zona16, (&gfx_zona16_end - &gfx_zona16), &pal_zona16, (&pal_zona16_end - &pal_zona16), &map_zona16, (&map_zona16_end - &map_zona16));
+        cargarSpritesZona(&gfx_spr_zona16, (&gfx_spr_zona16_end - &gfx_spr_zona16), &pal_spr_zona16);
+        colZona = (u8 *)&col_zona16;
+    }
     else if (zona == ZONA_HOSTAL)
     {
         cargarFondo(&gfx_zona10, (&gfx_zona10_end - &gfx_zona10), &pal_zona10, (&pal_zona10_end - &pal_zona10), &map_zona10, (&map_zona10_end - &map_zona10));
@@ -1633,11 +1681,11 @@ void cambiarZona(u8 nueva, s16 x, s16 y)
     // the music is loaded now, with the screen black (it pauses the game for almost a second);
     // in the sanctuary, if the Guardian is still alive, its music is already playing
     if ((zona == ZONA_SANTUARIO && !(eventos & EV_JEFE)) || (zona == ZONA_ESTANQUE && !(eventos & EV_JEFE2)) ||
-        (zona == ZONA_GNOMON && !(eventos2 & EV2_NYRA2)))
+        (zona == ZONA_GNOMON && !(eventos2 & EV2_NYRA2)) || (zona == ZONA_CUMBRE && !(eventos2 & EV2_NYRA4)))
         ponerMusica(MOD_JEFE);
     else if (zona == ZONA_BOSQUE)
         ponerMusica(MOD_BOSQUE);
-    else if (zona == ZONA_ALDEA || zona == ZONA_HERRERIA || zona == ZONA_HOSTAL || zona == ZONA_LADERA)
+    else if (zona == ZONA_ALDEA || zona == ZONA_HERRERIA || zona == ZONA_HOSTAL || zona == ZONA_LADERA || zona == ZONA_SENDERO || zona == ZONA_CUMBRE)
         ponerMusica(MOD_ALDEA);
     else if (zona == ZONA_LAGO || zona == ZONA_JUNCAL)
         ponerMusica(MOD_LAGO);
@@ -1652,6 +1700,7 @@ void cambiarZona(u8 nueva, s16 x, s16 y)
     carga = 0;
     empuje = 0;
     corriendo = 0;
+    salto = 0;
     cargarDatosZona();
     prepararZona();
     calcularSolidos();
@@ -1747,10 +1796,15 @@ void empezarEpisodio(u8 ep, u8 desdeCero)
             eventos = EV_EPISODIO2; // and episode 2
             monedas = 60;
         }
+        if (ep >= 4)
+        {
+            eventos2 = EV2_EPISODIO3; // and episode 3
+            monedas = 90;
+        }
     }
     fijarInicio(ep);
     reiniciarPartida();
-    abrirDialogo(ep == 1 ? DIALOGO_INTRO : ep == 2 ? DIALOGO_INTRO_EP2 : DIALOGO_INTRO_EP3, ACC_NADA);
+    abrirDialogo(ep == 1 ? DIALOGO_INTRO : ep == 2 ? DIALOGO_INTRO_EP2 : ep == 3 ? DIALOGO_INTRO_EP3 : DIALOGO_INTRO_EP4, ACC_NADA);
 }
 
 // Continue the saved game: at the door of the inn, with full health
@@ -1790,6 +1844,16 @@ void hablarConAldeano(u8 n)
     if (n == ALD_BRAM) // Bram: then his shop opens
     {
         abrirDialogo(DIALOGO_BRAM, ACC_TIENDA);
+        return;
+    }
+    if (episodio >= 4)
+    {
+        if (n == ALD_TOBIAS) // Tobías: when you bring the Wind Light, the episode ends
+            abrirDialogo((eventos2 & EV2_LUZ_VIENTO) ? DIALOGO_TOBIAS_FIN4 : DIALOGO_TOBIAS_EP4, (eventos2 & EV2_LUZ_VIENTO) ? ACC_FIN_EPISODIO : ACC_NADA);
+        else if (n == ALD_MARTA)
+            abrirDialogo(DIALOGO_MARTA_EP4, ACC_HOSTAL);
+        else
+            abrirDialogo((eventos2 & EV2_LUZ_VIENTO) ? DIALOGO_PIP_EP4_FIN : DIALOGO_PIP_EP4, ACC_NADA);
         return;
     }
     if (episodio >= 3)
@@ -1840,7 +1904,14 @@ void usarObjeto(u8 n)
         sfx(SFX_COFRE);
         // the chests of episode 3 first: their events are bits of eventos2 and would be
         // mistaken for the ones of episode 1 (the lantern's bit is the same as the key's)
-        if (zona == ZONA_RUINAS) // the lantern of the Dawn
+        if (zona == ZONA_SENDERO && objEvento[n] == EV2_BOTAS)
+            abrirDialogo(DIALOGO_BOTAS, ACC_NADA);
+        else if (zona == ZONA_SENDERO)
+        {
+            ganarMonedas(50);
+            abrirDialogo(DIALOGO_MONEDAS_50, ACC_NADA);
+        }
+        else if (zona == ZONA_RUINAS) // the lantern of the Dawn
             abrirDialogo(DIALOGO_LINTERNA, ACC_NADA);
         else if (zona == ZONA_OSCURA)
         {
@@ -1909,7 +1980,7 @@ void usarObjeto(u8 n)
     {
         ponerEv(objEvento[n]);
         sfx(SFX_INICIO);
-        abrirDialogo(zona == ZONA_GNOMON ? DIALOGO_CRISTAL_PIEDRA : objEvento[n] == EV_LUZ_AMBAR ? DIALOGO_CRISTAL : DIALOGO_CRISTAL_ROCIO, ACC_NADA);
+        abrirDialogo(zona == ZONA_CUMBRE ? DIALOGO_CRISTAL_VIENTO : zona == ZONA_GNOMON ? DIALOGO_CRISTAL_PIEDRA : objEvento[n] == EV_LUZ_AMBAR ? DIALOGO_CRISTAL : DIALOGO_CRISTAL_ROCIO, ACC_NADA);
     }
     else if (objTipo[n] == OBJ_BLOQUE)
     {
@@ -2080,6 +2151,26 @@ void reiniciarPuzle(void)
         sfx(SFX_PUERTA); // the stones grind back to their place
 }
 
+// Wind boots: running against the edge of a chasm (collision 4), the hero jumps 48 px if
+// there's solid ground on the other side
+u8 intentarSaltar(s8 dx, s8 dy)
+{
+    s16 lx, ly;
+    if (salto || !corriendo || !(eventos2 & EV2_BOTAS))
+        return 0;
+    if (esSolido(heroeX + 8 + dx * 6, heroeY + 12 + dy * 5) != 4)
+        return 0;
+    lx = heroeX + (dx > 0 ? 48 : dx < 0 ? -48 : 0);
+    ly = heroeY + (dy > 0 ? 48 : dy < 0 ? -48 : 0);
+    if (!puedeIrHeroe(lx, ly))
+        return 0;
+    salto = 24;
+    saltoDX = dx + dx;
+    saltoDY = dy + dy;
+    sfx(SFX_GIRO);
+    return 1;
+}
+
 // The hero takes a hit of 'danio' half hearts coming from (ox, oy), and knockback.
 // Any armor other than the tunic takes off half a heart from the strong hits.
 void herirHeroe(s16 ox, s16 oy, u8 danio)
@@ -2123,6 +2214,16 @@ void moverHeroe(void)
             heroeX += empujeX;
         if (puedeIrHeroe(heroeX, heroeY + empujeY))
             heroeY += empujeY;
+        return;
+    }
+
+    // In the air (jump over a chasm): no control until landing
+    if (salto)
+    {
+        salto--;
+        heroeX += saltoDX;
+        heroeY += saltoDY;
+        andando = 1;
         return;
     }
 
@@ -2187,7 +2288,7 @@ void moverHeroe(void)
             andando = 1;
             if (puedeIrHeroe(heroeX, heroeY - 1))
                 heroeY--;
-            else
+            else if (!intentarSaltar(0, -1))
                 intentarEmpujar(0, -1);
         }
         if (pad0 & KEY_DOWN)
@@ -2197,7 +2298,7 @@ void moverHeroe(void)
             andando = 1;
             if (puedeIrHeroe(heroeX, heroeY + 1))
                 heroeY++;
-            else
+            else if (!intentarSaltar(0, 1))
                 intentarEmpujar(0, 1);
         }
         if (pad0 & KEY_LEFT)
@@ -2207,7 +2308,7 @@ void moverHeroe(void)
             andando = 1;
             if (puedeIrHeroe(heroeX - 1, heroeY))
                 heroeX--;
-            else
+            else if (!intentarSaltar(-1, 0))
                 intentarEmpujar(-1, 0);
         }
         if (pad0 & KEY_RIGHT)
@@ -2217,7 +2318,7 @@ void moverHeroe(void)
             andando = 1;
             if (puedeIrHeroe(heroeX + 1, heroeY))
                 heroeX++;
-            else
+            else if (!intentarSaltar(1, 0))
                 intentarEmpujar(1, 0);
         }
     }
@@ -2628,6 +2729,63 @@ void moverEnemigo(u8 n)
         return;
     }
 
+    // Rock goat: if the hero is in line with it, it charges (3 px per frame) until it hits
+    // something, then it stays dizzy for a second. Otherwise it grazes around slowly.
+    if (enemTipo[n] == TIPO_CABRA)
+    {
+        if (enemDir[n] >= 1 && enemDir[n] <= 4)
+        {
+            mx = enemDir[n] == 1 ? 1 : enemDir[n] == 2 ? -1 : 0;
+            my = enemDir[n] == 3 ? 1 : enemDir[n] == 4 ? -1 : 0;
+            for (r = 0; r < 3; r++)
+            {
+                if (!enemigoPuede(n, enemX[n] + mx, enemY[n] + my))
+                {
+                    enemDir[n] = 5; // crash: dizzy
+                    enemTiempo[n] = 0;
+                    sfx(SFX_GOLPE);
+                    return;
+                }
+                enemX[n] += mx;
+                enemY[n] += my;
+            }
+            return;
+        }
+        if (enemDir[n] == 5)
+        {
+            if (enemTiempo[n] >= 60)
+                enemDir[n] = 0;
+            return;
+        }
+        dx = heroeX - enemX[n];
+        dy = heroeY - enemY[n];
+        if (absoluto(dy) < 10 && absoluto(dx) < 130)
+        {
+            enemDir[n] = dx > 0 ? 1 : 2;
+            enemMira[n] = dx > 0;
+            return;
+        }
+        if (absoluto(dx) < 10 && absoluto(dy) < 130)
+        {
+            enemDir[n] = dy > 0 ? 3 : 4;
+            return;
+        }
+        if (enemTiempo[n] & 3)
+            return;
+        if ((enemTiempo[n] & 127) == 0)
+            enemPaso[n] = aleatorio() & 7;
+        mx = enemPaso[n] == 0 ? 1 : enemPaso[n] == 1 ? -1 : 0;
+        my = enemPaso[n] == 2 ? 1 : enemPaso[n] == 3 ? -1 : 0;
+        if (mx)
+            enemMira[n] = mx > 0;
+        if ((mx || my) && enemigoPuede(n, enemX[n] + mx, enemY[n] + my))
+        {
+            enemX[n] += mx;
+            enemY[n] += my;
+        }
+        return;
+    }
+
     // Statue: frozen while the hero looks towards it; when you turn your back, it comes for you
     if (enemTipo[n] == TIPO_ESTATUA)
     {
@@ -3003,7 +3161,7 @@ void actualizarNyra(void)
     if (jefeEstado == JEFE_ESPERA)
     {
         jefeEstado = JEFE_PRESENTA;
-        abrirDialogo(DIALOGO_NYRA_2, ACC_EMPEZAR_JEFE);
+        abrirDialogo(zona == ZONA_CUMBRE ? DIALOGO_NYRA_4 : DIALOGO_NYRA_2, ACC_EMPEZAR_JEFE);
     }
     else if (jefeEstado == NY_OCULTA)
     {
@@ -3018,7 +3176,7 @@ void actualizarNyra(void)
     }
     else if (jefeEstado == NY_VISIBLE)
     {
-        if (jefeTiempo == 20 || jefeTiempo == 46)
+        if (jefeTiempo == 20 || jefeTiempo == 46 || (zona == ZONA_CUMBRE && jefeTiempo == 33))
             lanzarProyectil(jefeX + 8, jefeY + 4, 0);
         if (jefeTiempo >= 84)
         {
@@ -3031,8 +3189,16 @@ void actualizarNyra(void)
         if (jefeTiempo >= 60)
         {
             jefeEstado = JEFE_INACTIVO;
-            eventos2 |= EV2_NYRA2; // she gives up: the Stone Light appears on the altar
-            abrirDialogo(DIALOGO_NYRA_3, ACC_NADA);
+            if (zona == ZONA_CUMBRE)
+            {
+                eventos2 |= EV2_NYRA4; // she steps back... and falls into the void; the Wind Light appears
+                abrirDialogo(DIALOGO_NYRA_5, ACC_NADA);
+            }
+            else
+            {
+                eventos2 |= EV2_NYRA2; // she gives up: the Stone Light appears on the altar
+                abrirDialogo(DIALOGO_NYRA_3, ACC_NADA);
+            }
         }
     }
 }
@@ -3309,8 +3475,8 @@ void dibujarObjetos(void)
         if (tipo == OBJ_CRISTAL) // the Light floats over the altar
         {
             bote = ((reloj >> 4) & 1) ? 1 : 0;
-            ponerSprite(id, objX[n] + 8, objY[n] - 18 - bote, 0, zona == ZONA_GNOMON ? TILE_PIEDRA : objEvento[n] == EV_LUZ_AMBAR ? TILE_CRISTAL : TILE_ROCIO,
-                        zona == ZONA_GNOMON ? PAL_ZONA3 : PAL_UI, OBJ_SMALL);
+            ponerSprite(id, objX[n] + 8, objY[n] - 18 - bote, 0, zona >= ZONA_GNOMON ? TILE_PIEDRA : objEvento[n] == EV_LUZ_AMBAR ? TILE_CRISTAL : TILE_ROCIO,
+                        zona >= ZONA_GNOMON ? PAL_ZONA3 : PAL_UI, OBJ_SMALL); // (the summit's Light uses the same tile)
             continue;
         }
         tile = objTile[tipo];
@@ -3395,6 +3561,25 @@ void dibujarHUD(void)
     ponerSpritePantalla(SPR_MONEDA_HUD, 207, 4, TILE_MONEDA, PAL_UI, OBJ_SMALL);
 }
 
+// Streaks of wind crossing the screen during a gust (they use the villagers' slots)
+void dibujarViento(void)
+{
+    u8 k;
+    s16 x;
+    if (zona != ZONA_SENDERO && zona != ZONA_CUMBRE)
+        return;
+    for (k = 0; k < 3; k++)
+    {
+        if (!vientoActivo)
+        {
+            ocultar(SPR_ALDEANO + (k << 2));
+            continue;
+        }
+        x = (((reloj << 2) + k * 85) & 255) - 8; // blowing to the east
+        ponerSpritePantalla(SPR_ALDEANO + (k << 2), x, 40 + k * 56, TILE_RACHA + ((reloj & 8) ? 2 : 0), zona == ZONA_SENDERO ? PAL_ZONA4 : PAL_ZONA1, OBJ_SMALL);
+    }
+}
+
 void dibujar(void)
 {
     u16 f;
@@ -3411,7 +3596,7 @@ void dibujar(void)
             f = (DURACION_ATAQUE - ataque < 4 ? FOT_PREPARAR : FOT_ATAQUE) + direccion;
         else
             f = direccion * 3 + cicloPasos[pasoIdx];
-        ponerSprite(SPR_HEROE, heroeX - DESFASE_X, heroeY - DESFASE_Y, volteado, tileDe(f), PAL_HEROE, OBJ_LARGE);
+        ponerSprite(SPR_HEROE, heroeX - DESFASE_X, heroeY - DESFASE_Y - (salto ? (salto * (24 - salto)) >> 3 : 0), volteado, tileDe(f), PAL_HEROE, OBJ_LARGE);
     }
 
     // Sword: in front of the hero or behind it (when it points up)
@@ -3449,6 +3634,10 @@ void dibujar(void)
             ocultar(id);
     }
 
+    // shadow on the ground while jumping
+    if (salto)
+        ponerSprite(SPR_POLVO + 4, heroeX, heroeY + 4, 0, TILE_POLVO + 2, PAL_UI, OBJ_SMALL);
+
     // Charge: a glint at the hand while charging; two glints spinning when it's ready
     for (n = 0; n < 2; n++)
     {
@@ -3480,6 +3669,9 @@ void dibujar(void)
                 ponerSprite(id, enemX[n], enemY[n], 0, enemPremio[n] == PREMIO_CORAZON ? TILE_CORAZONCITO : enemPremio[n] == PREMIO_MONEDA ? TILE_MONEDA : TILE_SAQUITO,
                             PAL_UI, OBJ_SMALL);
         }
+        else if (enemTipo[n] == TIPO_CABRA) // head down while it charges; it wobbles while dizzy
+            ponerSprite(id, enemX[n] - DESFASE_X + ((enemDir[n] == 5 && (reloj & 4)) ? 1 : 0), enemY[n] - DESFASE_Y, enemMira[n],
+                        tileDe(FOT_CABRA + ((enemDir[n] >= 1 && enemDir[n] <= 4) ? 1 : 0)), PAL_ZONA1, OBJ_LARGE);
         else if (enemTipo[n] == TIPO_ESTATUA) // it trembles while it moves
             ponerSprite(id, enemX[n] - DESFASE_X + ((enemDir[n] && (reloj & 2)) ? 1 : 0), enemY[n] - DESFASE_Y, 0, tileDe(FOT_ESTATUA), palEstatua, OBJ_LARGE);
         else if (enemTipo[n] == TIPO_HONGO) // opens its cap a moment before spitting
@@ -3509,6 +3701,7 @@ void dibujar(void)
     dibujarObjetos();
     dibujarJefe();
     dibujarSombra();
+    dibujarViento();
 
     dibujarHUD();
 }
@@ -3696,6 +3889,8 @@ void tarjetaEpisodio(u8 ep)
         escribirTexto(4, 23, "EL LAGO DE LOS SUSURROS");
     else if (ep == 3)
         escribirTexto(2, 23, "LAS RUINAS DEL RELOJ DE SOL");
+    else if (ep == 4)
+        escribirTexto(4, 23, "LA CUMBRE DE LOS VIENTOS");
     cajaSubir();
     setBrightness(0);
     WaitForVBlank();
@@ -3761,6 +3956,11 @@ void bucleJuego(void)
 
         calcularSolidos();
         moverHeroe();
+        // gusts of wind on the mountain: every 5 s, for a second and a half, it pushes you east
+        // (towards the cliffs: to the west there is the way out, and it would blow you out of the zone)
+        vientoActivo = (zona == ZONA_SENDERO || zona == ZONA_CUMBRE) && (reloj % 300) < 90;
+        if (vientoActivo && !salto && (reloj & 1) && puedeIrHeroe(heroeX + 1, heroeY))
+            heroeX++;
         actualizarBloque();
         reiniciarPuzle();
         actualizarAtaque();

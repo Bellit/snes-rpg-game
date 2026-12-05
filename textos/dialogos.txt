@@ -339,3 +339,71 @@ La Luz de Piedra es pesada y cálida, como una piedra que ha pasado el día al s
 Al tocarla, una imagen te cruza la mente: una niña con una cinta verde igual a la tuya.
 
 ¡Has conseguido la Luz de Piedra!
+
+# ======================================================== EPISODIO 4
+[INTRO_EP4]
+Brezal amanece de fiesta. Hay farolillos de papel en las ventanas y huele a pan de calabaza.
+
+Es la Fiesta de la Cosecha. Pero el sol apenas se levanta sobre las montañas.
+
+Tres Luces laten en tu bolsa. Falta una.
+
+[TOBIAS_EP4]
+Abuelo Tobías: ¡Feliz Cosecha, Aren! Esta noche, en el altar de la plaza, las cuatro Luces volverán a brillar juntas.
+
+La última, la Luz de Viento, está en la Cumbre de los Vientos. Sube por la ladera del este y sigue el sendero de la montaña.
+
+En el sendero hay abismos que nadie puede saltar... salvo con las botas de viento que dejaron los antiguos.
+
+[TOBIAS_FIN4]
+Abuelo Tobías: ¡Las cuatro Luces! Por fin.
+
+¿Nyra? ¿Que cayó al vacío? ...Lo siento, muchacho. Las sombras siempre acaban así.
+
+Ven, Aren. Esta noche, en la fiesta, pondremos las Luces en el altar. Y el sol ya nunca volverá a irse.
+
+[MARTA_EP4]
+Marta: ¡Feliz Cosecha! He hecho tarta de moras para la fiesta. Te guardo un trozo.
+
+Por cierto, Pip lleva todo el día escondido. Dice que tiene que vigilar algo.
+
+[PIP_EP4]
+Pip: Aren... no se lo digas a nadie. El abuelo Tobías no tiene sombra. Lo he comprobado tres veces.
+
+Y esta mañana le he oído hablar solo delante del altar. Decía: «trescientos años... ya falta poco».
+
+[PIP_EP4_FIN]
+Pip: ¿La de las lechuzas te dijo que tú vienes de fuera de la Bruma?
+
+Yo me voy a esconder en la cueva durante la fiesta. Por si acaso. Tú... ten cuidado, ¿vale?
+
+[BOTAS]
+¡Has encontrado las botas de viento! Son ligeras como una pluma.
+
+Corre hacia un abismo y saltarás al otro lado.
+
+[MONEDAS_50]
+¡Has encontrado 50 monedas!
+
+[NYRA_4]
+Nyra: Sabía que vendrías, Aren. Escúchame, solo esta vez.
+
+Yo vengo de más allá de la Bruma. Allí el sol no sale nunca: el valle se lo roba al mundo, y esas Luces son las cadenas.
+
+Y tú también vienes de allí. Eres... Si le llevas la última Luz, no habrá vuelta atrás.
+
+No me crees. Lo veo en tus ojos. Entonces tendré que impedírtelo.
+
+[NYRA_5]
+Nyra retrocede tambaleándose hasta el borde de la cumbre.
+
+Nyra: Aren... la cinta... nos la hizo mamá...
+
+La roca cede bajo sus pies. Nyra cae al vacío, envuelta en sus lechuzas, y desaparece entre las nubes.
+
+[CRISTAL_VIENTO]
+La Luz de Viento gira sobre la roca como un remolino de hojas.
+
+Al tocarla, el viento te susurra un nombre que no consigues entender.
+
+¡Has conseguido la Luz de Viento!

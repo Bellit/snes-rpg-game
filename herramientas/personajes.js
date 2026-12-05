@@ -221,3 +221,43 @@ function escarabajo(f = 0) {
 }
 
 module.exports = { escarabajo, heroe, espadaAngulo, anciano, marta, pip, bram, odo, barquero, nyra };
+
+// ---------------------------------------------------------------- episode 4
+Object.assign(A.COLORES, {
+  xK0: '#707088', xK1: '#c8c8d8', xK2: '#f8f8ff', // goat fur
+  xK3: '#a07040', xK4: '#e0b070', // horns
+  xVi: '#e8fcff', xVj: '#90d8f0', // wind
+});
+// Rock goat (side view, looking left): white fur, curved horns. f = 1: charging (head down)
+function cabra(f = 0) {
+  const b = A.lienzo(20, 18);
+  const baja = f ? 2 : 0;
+  for (const [x, d] of [[6, 0], [9, 1], [13, 0], [16, 1]]) caja(b, x + (f ? d : 0), 13, x + 2 + (f ? d : 0), 18, 'xK0'); // legs
+  bola(b, 12, 10, 7, 4.6, ['xK0', 'xK1', 'xK2']); // body
+  bola(b, 4.5, 7 + baja, 3.6, 3.4, ['xK0', 'xK1', 'xK2']); // head
+  caja(b, 2, 10 + baja, 5, 12 + baja, 'xK1'); // beard
+  bola(b, 6.5, 3 + baja, 2.4, 2.8, ['xK3', 'xK4'], (x, y) => y < 4 + baja || x > 7); // horn
+  pon(b, 3, 6 + baja, 'K'); pon(b, 3, 5 + baja, 'xWh'); // eye
+  pon(b, 19, 8, 'xK1'); pon(b, 19, 9, 'xK0'); // tail
+  contorno(b);
+  const l = A.lienzo(32, 32);
+  A.estampar(l, b, 6, 12);
+  return l;
+}
+// A streak of wind (16x16) and the Wind Light (16x16)
+function racha(f = 0) {
+  const l = A.lienzo(16, 16);
+  for (let x = 1; x < 15; x++) pon(l, x, 6 + (f ? 1 : 0), x > 11 ? 'xVj' : 'xVi');
+  for (let x = 3; x < 11; x++) pon(l, x, 10 - (f ? 1 : 0), x > 8 ? 'xVj' : 'xVi');
+  return l;
+}
+function luzViento() {
+  const l = A.lienzo(16, 16);
+  const filas = ['...##...', '..####..', '.######.', '########', '########', '.######.', '..####..', '...##...', '...##...'];
+  filas.forEach((f, y) => [...f].forEach((c, x) => { if (c === '#') pon(l, 4 + x, 2 + y, x < 3 ? 'xVi' : x < 5 ? 'xVj' : 'xG1'); }));
+  pon(l, 6, 4, 'xWh');
+  return contorno(l);
+}
+module.exports.cabra = cabra;
+module.exports.racha = racha;
+module.exports.luzViento = luzViento;

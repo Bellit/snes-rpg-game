@@ -346,6 +346,33 @@ rect(salaGnomon, 15, 27, 16, 27, 'C');
 rect(salaGnomon, 14, 5, 17, 6, 'a');
 varios(salaGnomon, [[10, 4], [12, 4], [19, 4], [21, 4]], 'M');
 
+// ---------------------------------------------------------------- EPISODE 4
+rect(ladera, 24, 17, 31, 18, '='); // to the east: the mountain path
+
+// ZONE 15: the mountain path. Two chasms ('h') cross the whole mountain: you can only jump
+// them running with the wind boots (chest at the bottom). Rock goats and gusts of wind.
+const sendero = plano('.');
+rect(sendero, 0, 0, 31, 1, 'A'); rect(sendero, 0, 26, 31, 27, 'A');
+rect(sendero, 0, 0, 0, 27, 'A'); rect(sendero, 31, 0, 31, 27, 'A');
+rect(sendero, 15, 0, 16, 1, '='); // to the summit (north)
+rect(sendero, 0, 23, 0, 24, '='); // from the slope (west)
+rect(sendero, 1, 19, 30, 20, 'h'); // first chasm
+rect(sendero, 1, 7, 30, 8, 'h'); // second chasm
+rect(sendero, 1, 23, 12, 24, '='); rect(sendero, 11, 21, 12, 24, '=');
+rect(sendero, 11, 9, 12, 18, '='); rect(sendero, 11, 13, 24, 14, '='); rect(sendero, 23, 9, 24, 14, '=');
+rect(sendero, 15, 2, 24, 3, '='); rect(sendero, 23, 2, 24, 6, '=');
+rect(sendero, 14, 15, 20, 17, 'A'); // a crag in the middle
+varios(sendero, [[5, 21], [18, 24], [26, 22], [4, 11], [20, 10], [27, 16], [7, 16], [8, 4], [27, 4], [19, 5]], 'o');
+varios(sendero, [[3, 25], [9, 22], [22, 22], [28, 25], [3, 10], [16, 11], [28, 12], [5, 3], [12, 5], [29, 3]], '*');
+
+// ZONE 16: the summit of the winds: a plateau surrounded by the void. Nyra waits there.
+const cumbre = plano('h');
+rect(cumbre, 5, 4, 26, 24, '.');
+varios(cumbre, [[5, 4], [26, 4], [5, 24], [26, 24], [6, 4], [25, 4], [5, 5], [26, 5]], 'h');
+rect(cumbre, 15, 20, 16, 27, '='); // the way down (south)
+varios(cumbre, [[14, 5], [17, 5], [8, 8], [23, 8], [8, 20], [23, 20]], 'o');
+varios(cumbre, [[10, 12], [21, 12], [12, 17], [19, 17], [15, 9]], '*');
+
 // Blocks you can walk on (the rest are solid)
 const PASABLE = new Set(['.', '*', '=', 'c', 'p', ':', 'C', 'N', 'd', 'b', 'P', 'W', 'E', 'D', 'r']);
 
@@ -353,7 +380,7 @@ function colisiones(z) {
   const solidos = [];
   z.forEach((fila, by) => {
     if (fila.length !== ANCHO) throw new Error(`fila ${by} mide ${fila.length}`);
-    fila.forEach((ch) => solidos.push(PASABLE.has(ch) ? 0 : ch === 'n' ? 2 : ch === 'T' ? 3 : 1)); // 2 = counter (you talk across it), 3 = tree
+    fila.forEach((ch) => solidos.push(PASABLE.has(ch) ? 0 : ch === 'n' ? 2 : ch === 'T' ? 3 : ch === 'h' ? 4 : 1)); // 2 = counter (you talk across it), 3 = tree
   });
   return Buffer.from(solidos);
 }
@@ -397,6 +424,13 @@ comprobarAlcance('ruinas', ruinas, [15, 26], [[15, 1, 'la sala del Gnomon']]);
 comprobarAlcance('oscura', oscura, [30, 17], [[9, 5, 'el mural de los Guardianes'], [23, 5, 'el mural del sol'], [8, 19, 'el muro falso']], [[8, 20]]);
 comprobarAlcance('oscura', oscura, [30, 17], [[8, 24, 'el cofre escondido']]);
 comprobarAlcance('salaGnomon', salaGnomon, [15, 25], [[15, 7, 'el altar']]);
+comprobarAlcance('ladera', ladera, [1, 7], [[31, 17, 'el camino a la montaña']]);
+comprobarAlcance('sendero', sendero, [1, 23], [[4, 22, 'el cofre de las botas'], [10, 21, 'el borde del primer abismo']]);
+{ // with the boots the chasms are jumped: treat them as floor
+  const saltando = sendero.map((f) => f.map((c) => (c === 'h' ? '.' : c)));
+  comprobarAlcance('sendero', saltando, [1, 23], [[27, 11, 'el cofre de monedas'], [15, 0, 'la salida a la cumbre']]);
+}
+comprobarAlcance('cumbre', cumbre, [15, 26], [[15, 6, 'la Luz de Viento']]);
 comprobarAlcance('hostal', hostalDentro, [15, 18], [[15, 13, 'el mostrador de Marta'], [15, 19, 'la salida']]);
 const BARRERA = [[16, 7], [17, 7]];
 comprobarAlcance('galeria', galeria, [30, 17], [[4, 3, 'el cristal noroeste'], [27, 3, 'el cristal noreste'], [3, 24, 'el cristal suroeste'], [16, 8, 'la barrera'], [27, 24, 'el cofre de monedas']], BARRERA);
@@ -447,6 +481,10 @@ const oscuraDibujada = dibujarCueva(oscura, 'ruinas');
 const rOscura = escribirZona('zona13', oscura, SNES.convertirFondo(oscuraDibujada.escena, ARTE.COLORES, oscuraDibujada.paletas, 'K', 1));
 const gnomonDibujada = dibujarCueva(salaGnomon, 'ruinas');
 const rGnomon = escribirZona('zona14', salaGnomon, SNES.convertirFondo(gnomonDibujada.escena, ARTE.COLORES, gnomonDibujada.paletas, 'K', 1));
+const lienzoSendero = dibujarExterior(sendero);
+const rSendero = escribirZona('zona15', sendero, SNES.convertirFondo(lienzoSendero, ARTE.COLORES, PALETAS_EXTERIOR, 'xH1', 1));
+const lienzoCumbre = dibujarExterior(cumbre);
+const rCumbre = escribirZona('zona16', cumbre, SNES.convertirFondo(lienzoCumbre, ARTE.COLORES, PALETAS_EXTERIOR, 'xH1', 1));
 const estanqueDibujado = dibujarCueva(estanque, 'templo');
 const rEstanque = escribirZona('zona6', estanque, SNES.convertirFondo(estanqueDibujado.escena, ARTE.COLORES, estanqueDibujado.paletas, 'K', 1));
 // title screen: one static illustration (256x224) on BG1
@@ -456,7 +494,7 @@ guardar('titulo.pic', rTitulo.pic);
 guardar('titulo.map', rTitulo.map);
 guardar('titulo.pal', rTitulo.pal);
 console.log(`  titulo: ${rTitulo.numTiles} tiles, ${rTitulo.pal.length / 32} paletas`);
-for (const [nombre, r] of [['bosque', rBosque], ['aldea', rAldea], ['cueva', rCueva], ['santuario', rSantuario], ['lago', rLago], ['templo', rTemplo], ['estanque', rEstanque], ['galeria', rGaleria], ['juncal', rJuncal], ['herreria', rHerreria], ['hostal', rHostal], ['ladera', rLadera], ['ruinas', rRuinas], ['oscura', rOscura], ['gnomon', rGnomon], ['titulo', rTitulo]]) {
+for (const [nombre, r] of [['bosque', rBosque], ['aldea', rAldea], ['cueva', rCueva], ['santuario', rSantuario], ['lago', rLago], ['templo', rTemplo], ['estanque', rEstanque], ['galeria', rGaleria], ['juncal', rJuncal], ['herreria', rHerreria], ['hostal', rHostal], ['ladera', rLadera], ['ruinas', rRuinas], ['oscura', rOscura], ['gnomon', rGnomon], ['sendero', rSendero], ['cumbre', rCumbre], ['titulo', rTitulo]]) {
   if (r.numTiles > 1000) throw new Error(`La zona ${nombre} no cabe en la memoria de vídeo (${r.numTiles} tiles)`);
 }
 
@@ -612,6 +650,12 @@ hojaZona('zona10', (c) => { c(26, PJ.marta(0)); c(27, PJ.marta(1)); }, [R(26, 4,
 //   dark:     24-25 bat (1), 26-27 chest (3), 28 false wall (4)
 //   gnomon:   Sentinel 64x64 24 25 / 28 29 (1); 26 small: eye 392 (3), orb 394 424 (4), stone 426 (3); 27 Nyra (4)
 const E3 = require('./arte_episodio3');
+//   path:     24-25 rock goat (1), 26-27 chest (3), 28 small: wind 448 450 (4)
+//   summit:   26 small: orb 394 424 (4), Wind Light 426 (3); 27 Nyra (4); 28 small: wind 448 450 (1)
+hojaZona('zona15', (c, p) => { c(24, PJ.cabra(0)); c(25, PJ.cabra(1)); c(26, E1.cofre(false)); c(27, E1.cofre(true)); p(PJ.racha(0), 0, 32); p(PJ.racha(1), 16, 32); },
+  [R(24, 1, 64), R(26, 3, 64), { x: 0, y: 32, ancho: 32, alto: 16, paleta: 4 }]);
+hojaZona('zona16', (c, p) => { p(E3.orbe(0), 80, 0); p(E3.orbe(1), 64, 16); p(PJ.luzViento(), 80, 16); c(27, PJ.nyra(0)); p(PJ.racha(0), 0, 32); p(PJ.racha(1), 16, 32); },
+  [{ x: 80, y: 0, ancho: 16, alto: 16, paleta: 4 }, { x: 64, y: 16, ancho: 16, alto: 16, paleta: 4 }, { x: 80, y: 16, ancho: 16, alto: 16, paleta: 3 }, R(27, 4), { x: 0, y: 32, ancho: 32, alto: 16, paleta: 1 }]);
 hojaZona('zona11', (c) => { c(24, PJ.escarabajo(0)); c(25, PJ.escarabajo(1)); c(31, MEJ.estatua(true)); }, [R(24, 1, 64), R(31, 3)]);
 hojaZona('zona12', (c, p) => {
   c(24, E3.gnomon()); p(E3.piedraSol(false), 32, 0); p(E3.piedraSol(true), 48, 0); p(E3.sombra(), 32, 16);
@@ -677,6 +721,8 @@ SNES.guardarPNG(path.join(SALIDA, 'vista_zona8.png'), lienzoJuncal, ARTE.COLORES
 SNES.guardarPNG(path.join(SALIDA, 'vista_zona9.png'), herreriaDibujada.escena, ARTE.COLORES, 0, 0, 512, 448, 1);
 SNES.guardarPNG(path.join(SALIDA, 'vista_zona10.png'), hostalDibujado.escena, ARTE.COLORES, 0, 0, 512, 448, 1);
 for (const [k, lz] of [[11, lienzoLadera], [12, ruinasDibujadas.escena], [13, oscuraDibujada.escena], [14, gnomonDibujada.escena]]) SNES.guardarPNG(path.join(SALIDA, `vista_zona${k}.png`), lz, ARTE.COLORES, 0, 0, 512, 448, 1);
+SNES.guardarPNG(path.join(SALIDA, 'vista_zona15.png'), lienzoSendero, ARTE.COLORES, 0, 0, 512, 448, 1);
+SNES.guardarPNG(path.join(SALIDA, 'vista_zona16.png'), lienzoCumbre, ARTE.COLORES, 0, 0, 512, 448, 1);
 SNES.guardarPNG(path.join(SALIDA, 'vista_titulo.png'), titulo.lienzo, ARTE.COLORES, 0, 0, 256, 224, 3);
 SNES.guardarPNG(path.join(SALIDA, 'vista_sprites.png'), hoja, ARTE.COLORES, 0, 0, 128, 192, 3, 'G2');
 for (const [nombre, h] of hojasZona) SNES.guardarPNG(path.join(SALIDA, `vista_sprites_${nombre}.png`), h, ARTE.COLORES, 0, 0, 128, 64, 3, 'G2');

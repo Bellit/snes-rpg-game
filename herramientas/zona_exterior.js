@@ -6,7 +6,7 @@
 // Plan letters: '.' grass, '*' flowers, '=' path, 'w' water, 'o' rock,
 //                'T' tree, 'A' cliff, 'c' cave mouth, 'p' plaza (cobbles),
 //                'v' fence, 'H' house (5x5), 'I' inn (8x6), 'S' shop (6x5), 'F' fountain (2x2),
-//                '+' covered by an object, 'd' wooden jetty over the water, 'D' door
+//                '+' covered by an object, 'd' wooden jetty over the water, 'D' door, 'h' chasm
 
 const A = require('./arte_bosque');
 const E = require('./estilo');
@@ -40,7 +40,7 @@ function dibujarExterior(plano) {
     const c = debajo[by][bx];
     return c === 'D' ? '.' : c;
   };
-  const clase = (c) => (c === '=' ? 'camino' : c === 'p' ? 'plaza' : c === 'w' || c === 'd' ? 'agua' : c === 'A' || c === 'c' ? 'roca' : 'hierba');
+  const clase = (c) => (c === '=' ? 'camino' : c === 'p' ? 'plaza' : c === 'w' || c === 'd' ? 'agua' : c === 'A' || c === 'c' ? 'roca' : c === 'h' ? 'hueco' : 'hierba');
   // rounded edges: a point belongs to a kind if most of the samples around it do
   const tipo = (x, y) => {
     const centro = clase(bloque(x, y));
@@ -70,6 +70,10 @@ function dibujarExterior(plano) {
       if (borde(x, y, t)) c = 'K';
       else if (T(x, y - 2) !== t || T(x, y - 3) !== t) c = 'xA0'; // shade under the shore
       else if ((y % 16 === 6 && x % 32 >= 4 && x % 32 < 10) || (y % 16 === 13 && x % 32 >= 18 && x % 32 < 26)) c = x % 32 === 4 || x % 32 === 9 || x % 32 === 18 || x % 32 === 25 ? 'xA2' : 'xA3';
+    } else if (t === 'hueco') { // chasm: the far wall of rock under the edge, then darkness
+      let k = 0;
+      for (let i = 1; i <= 10; i++) if (T(x, y - i) !== t) { k = i; break; }
+      c = borde(x, y, t) ? 'K' : k && k <= 8 ? ((x + Math.floor((y - k) / 4) * 4) % 12 === 0 || k === 8 ? 'xR0' : k < 4 ? 'xR1' : 'xR0') : (x * 7 + y * 13) % 97 === 0 ? 'xR0' : 'K';
     } else if (t === 'roca') { // chunky blocks of rock, darker towards the bottom
       const fila = Math.floor(y / 12), dx = (x + (fila % 2) * 8) % 16, dy = y % 12;
       c = dy === 11 || dx === 15 ? 'xR0' : dy === 0 || dx === 0 ? 'xR3' : dy < 4 && dx < 6 ? 'xR3' : dy > 7 ? 'xR1' : 'xR2';

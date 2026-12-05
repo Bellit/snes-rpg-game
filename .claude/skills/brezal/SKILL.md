@@ -16,7 +16,7 @@ An original action RPG for Super Nintendo (a real ROM, `juego.sfc`, 512 KB). The
    C:/msys64/usr/bin/bash.exe -lc "export OS=Windows_NT PVSNESLIB_HOME=/d/snesdev/pvsneslib; cd /d/snesdev/juego && make"
    ```
    (or `compilar_y_jugar.bat`, which does the same and opens Mesen). `OS=Windows_NT` is required from Bash: without it the linkfile gets `/d/...` paths and wlalink fails. It builds through the junction `D:\snesdev\juego` because the real path has spaces (`CURDIR := .` in the Makefile).
-3. Tests: `powershell -ExecutionPolicy Bypass -File pruebas/ejecutar_pruebas.ps1 [titulo|zonas|dialogo|combate|sonido|episodio1|episodio2|episodio3|sprites|tienda]`. Everything has to pass before committing.
+3. Tests: `powershell -ExecutionPolicy Bypass -File pruebas/ejecutar_pruebas.ps1 [titulo|zonas|dialogo|combate|sonido|episodio1|episodio2|episodio3|episodio4|enemigos|sprites|tienda]`. Everything has to pass before committing.
 4. Commit with a message in Spanish, ending in `Co-Authored-By`, and `git push`.
 
 Tools outside the repo: PVSnesLib 4.8 `D:\snesdev\pvsneslib`, Mesen 2 `D:\snesdev\mesen`, make in `C:\msys64`. Nothing is drawn by hand: graphics and audio come out of the generators; what's generated isn't uploaded (see `.gitignore`).
@@ -52,7 +52,8 @@ Outdoors: `.` grass, `*` flowers, `=` path, `w` water, `o` rock, `T` tree, `A` c
 Interiors: `#` wall, `:` floor, `k` crystal, `C` exit (light), `N` dark passage (north), `W`/`E` dark side passage (west/east), `a` altar, `w` water, `b` bridge, `P` plate.
 A plan can also be written as 28 strings of 32 letters with `deTexto([...])` (the gallery is).
 
-Zones: 0 forest, 1 village, 2 cave, 3 sanctuary, 4 lake, 5 temple, 6 pond, 7 crystal gallery (ep 1, west of the cave), 8 Juncal marsh (ep 2, between village and lake), 9 inside the forge, 10 inside the inn, 11 slope (ep 3, east of the village), 12 ruins of the sundial, 13 dark gallery, 14 hall of the Gnomon.
+Zones: 0 forest, 1 village, 2 cave, 3 sanctuary, 4 lake, 5 temple, 6 pond, 7 crystal gallery (ep 1, west of the cave), 8 Juncal marsh (ep 2, between village and lake), 9 inside the forge, 10 inside the inn, 11 slope (ep 3, east of the village), 12 ruins of the sundial, 13 dark gallery, 14 hall of the Gnomon, 15 mountain path (ep 4, east of the slope), 16 summit of the winds.
+**Episode 4**: chasms are 'h' (collision 4): with the wind boots (EV2_BOTAS) and running, `intentarSaltar` jumps 48 px if the landing is solid (`salto`, drawn in an arc with a shadow). Gusts (`vientoActivo`, every 300 frames for 90) push the hero EAST in zones 15-16 (west is the exit: it blew you out of the zone); streaks drawn with the villagers' slots. Rock goats (`TIPO_CABRA`): `enemDir` 0 graze, 1-4 charge, 5 dizzy. Nyra on the summit: `NYRA_VIDA_CUMBRE`, 3 orbs, ends with EV2_NYRA4 and the Wind Light (zone tile 426, like the Stone Light).
 Ruins style: `dibujarCueva(plano, 'ruinas')` (sandstone, straight walls); 'M' = wall with a mural. Art of episode 3 in `arte_episodio3.js`.
 **Episode 3 events** are bits of `eventos2` (EV2_*); the objects of zones 11+ use them through `tieneEv`/`ponerEv`. The chest code checks the zone before the event value (EV2 bits collide with EV ones). Saved game format 2 (22 bytes).
 Dark zone: `cambiarZona` leaves brightness 4 in the dark gallery without the lantern. Sundial: `OBJ_PIEDRA_SOL` (objEvento = turn), `relojPaso`, shadow drawn by `dibujarSombra` with the projectile slots. Bosses: `JEFE_CENTINELA` (`jefeDir`, `ladoDelHeroe`: only from behind; a blow on the eye side blinds it `CENTINELA_CIEGO` frames, `jefeCiego`) and `JEFE_NYRA` (states `NY_*`, `empezarNyra`).

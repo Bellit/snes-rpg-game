@@ -102,12 +102,13 @@ Cada episodio es un capítulo jugable de unos 20-40 minutos: una zona nueva o am
 - **Jefe:** **el Centinela del Gnomon**, una estatua gigante que gira con el sol.
 - **Estado:** jugable entero. La ladera al este de Brezal; las ruinas con el reloj de sol (tres piedras solares que hay que golpear en el orden del sol: alba, mediodía y ocaso); la galería oscura, que solo se ve con la linterna del Alba, con dos murales (uno es la pista del bastón de Tobías y el otro da el orden del reloj) y un muro falso; el Centinela, que gira hacia Aren y solo es vulnerable por la espalda; y el duelo con Nyra, que se rinde y le pide que pregunte a Tobías de dónde viene. Al tocar la Luz de Piedra, Aren ve a una niña con una cinta igual a la suya. Pip nota que Tobías no tiene sombra (la pista del episodio 4, adelantada).
 
-### Episodio 4: La cumbre de los vientos
+### Episodio 4: La cumbre de los vientos ✅ *(hecho)*
 - **Historia:** Brezal celebra la Fiesta de la Cosecha y Pip ve algo raro en Tobías. Aren sube a la cumbre a por la última Luz. Arriba le espera Nyra, que le cuenta que viene de más allá de la Bruma, que el valle le está robando el sol al mundo y que él también viene de allí. Aren no la cree. Combaten, Nyra cae al vacío y Aren vuelve con la cuarta Luz.
 - **Zonas:** sendero de montaña con viento y la cima.
 - **Nuevo:** las **botas de viento**, que dan un impulso en la carrera para saltar huecos.
 - **Enemigos:** cabras de roca que embisten y ráfagas de viento que empujan.
 - **Jefe:** **Nyra**. Un duelo, no una pelea para matar.
+- **Estado:** jugable entero. El sendero (zona 15) tiene dos abismos que cruzan la montaña de lado a lado: las botas de viento están en un cofre antes del primero y se salta corriendo hacia el borde. Cabras que embisten al alinearte con ellas y ráfagas que empujan hacia el acantilado. En la cumbre (zona 16) Nyra cuenta la verdad, pelea con más vida y tres orbes, y cae al vacío diciendo que la cinta se la hizo su madre. Pip oye a Tobías decir «trescientos años... ya falta poco» y decide esconderse en la cueva durante la fiesta (lo que le salva en el episodio 5).
 
 ### Episodio 5: El Alba Eterna *(el giro)*
 - **Historia:** en el altar de la fiesta, Tobías coloca las cuatro Luces. El sol se detiene, los aldeanos se congelan en la luz y Tobías confiesa la verdad. Crea un **reflejo de luz de Aren** para detenerlo. Pip, que se había escondido en la cueva, se libra del hechizo. Nyra, que sobrevivió a la caída, rompe la Bruma lo justo para sacar a Aren y a Pip del valle. Al cruzar, Aren **recupera la memoria**: Nyra es su hermana.
