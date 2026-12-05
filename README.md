@@ -6,7 +6,7 @@ La historia y el plan por episodios están en [GUION.md](GUION.md).
 
 ## Estado actual
 
-**Episodios 1, 2, 3 y 4 jugables de principio a fin.** En el título se elige el episodio con izquierda y derecha; al terminar uno se sigue directamente con el siguiente.
+**Episodios 1 a 5 jugables de principio a fin.** En el título se elige el episodio con izquierda y derecha; al terminar uno se sigue directamente con el siguiente.
 
 **Episodio 1, «El despertar en el musgo»:**
 
@@ -42,6 +42,12 @@ La historia y el plan por episodios están en [GUION.md](GUION.md).
 - Brezal celebra la **Fiesta de la Cosecha**, y Pip ya está seguro de que Tobías no tiene sombra.
 - El **sendero de la montaña**, al este de la ladera, con **abismos** que se cruzan saltando con las **botas de viento** (corriendo hacia el borde), **cabras de roca** que embisten en línea recta y se quedan mareadas al chocar, y **ráfagas de viento** que empujan a Aren.
 - La **Cumbre de los Vientos**: Nyra le cuenta a Aren de dónde viene, se baten en un último duelo y Nyra cae al vacío. La Luz de Viento.
+
+**Episodio 5, «El Alba Eterna»:**
+
+- En la fiesta, Tobías pone las cuatro Luces en el altar: el sol se detiene y **Brezal se congela en luz blanca**, en silencio. Marta y Bram se quedan quietos como estatuas de sal.
+- Tobías confiesa que robó el amanecer al mundo y crea el **Reflejo de Aren**, una copia de luz que se mueve como tu reflejo en la plaza, para tus golpes y te los devuelve, y copia también el giro. Solo se le puede herir cuando se queda agotado después de girar.
+- En el bosque congelado, **Pip** sale de la cueva donde se escondió, y **Nyra** abre la Bruma para sacarlos del valle. Al cruzarla, Aren recuerda: Nyra es su hermana.
 
 **En general:**
 
@@ -96,4 +102,4 @@ Los gráficos y el audio no se dibujan a mano: se generan con código, así que 
 powershell -ExecutionPolicy Bypass -File pruebas\ejecutar_pruebas.ps1
 ```
 
-Ejecuta la ROM en Mesen sin ventana y comprueba el título, las zonas, los diálogos, el combate, el sonido, los sprites, la tienda, el equipo y el hostal (con CONTINUAR) y **los episodios 1, 2, 3 y 4 completos**, de principio a fin. Las direcciones de memoria se leen solas de `juego.sym`. Para lanzar una sola prueba: `ejecutar_pruebas.ps1 episodio1`.
+Ejecuta la ROM en Mesen sin ventana y comprueba el título, las zonas, los diálogos, el combate, el sonido, los sprites, la tienda, el equipo y el hostal (con CONTINUAR) y **los episodios 1 a 5 completos**, de principio a fin. Las direcciones de memoria se leen solas de `juego.sym`. Para lanzar una sola prueba: `ejecutar_pruebas.ps1 episodio1`.

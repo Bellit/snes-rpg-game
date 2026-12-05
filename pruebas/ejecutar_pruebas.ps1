@@ -103,6 +103,10 @@ if (Toca "episodio4") {
     "Episodio 4 completo"
     $total += Mostrar (Ejecutar "episodio4.lua") @("se elige el episodio 4 en el titulo y empieza en Brezal", "llega al sendero de la montana", "botas de viento conseguidas", "andando no se cruza el abismo", "corriendo con las botas se salta el abismo", "las rachas de viento empujan al heroe", "la cabra embiste si te alineas con ella", "se salta el segundo abismo y se llega a la cumbre", "Nyra cuenta la verdad y empieza el duelo (5 de vida)", "Nyra cae al vacio", "Luz de Viento conseguida", "pantalla de FIN DEL EPISODIO 4")
 }
+if (Toca "episodio5") {
+    "Episodio 5 completo"
+    $total += Mostrar (Ejecutar "episodio5.lua") @("se elige el episodio 5 y Brezal esta congelado en luz blanca", "Tobias crea el Reflejo (6 de vida)", "el Reflejo se mueve como tu reflejo en la plaza", "la espada rebota en el Reflejo (y sale la pista)", "el Reflejo copia tu tajo", "el Reflejo copia tu giro y se queda agotado", "agotado recibe el golpe y se rompe", "Tobias se va", "el bosque tambien esta congelado", "Pip sale de la cueva", "Nyra abre la Bruma: FIN DEL EPISODIO 5")
+}
 if (Toca "enemigos") {
     "Enemigos y arboles"
     $total += Mostrar (Ejecutar "enemigos.lua") @("dos enemigos que persiguen no se montan uno encima del otro", "un enemigo vencido no reaparece mientras sigues en la zona", "al volver a entrar en la zona los enemigos estan otra vez", "bajando hacia un arbol los pies se paran antes de la copa")

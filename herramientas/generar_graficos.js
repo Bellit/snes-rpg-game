@@ -487,6 +487,19 @@ const lienzoCumbre = dibujarExterior(cumbre);
 const rCumbre = escribirZona('zona16', cumbre, SNES.convertirFondo(lienzoCumbre, ARTE.COLORES, PALETAS_EXTERIOR, 'xH1', 1));
 const estanqueDibujado = dibujarCueva(estanque, 'templo');
 const rEstanque = escribirZona('zona6', estanque, SNES.convertirFondo(estanqueDibujado.escena, ARTE.COLORES, estanqueDibujado.paletas, 'K', 1));
+// EPISODE 5: Brezal frozen in white light. Zones 17 (village) and 18 (forest) use the graphics,
+// map and collisions of zones 1 and 0; only the palette changes (burnt white).
+function blanquearPal(buf, f = 0.62) {
+  const b = Buffer.from(buf);
+  for (let k = 0; k < b.length; k += 2) {
+    const v = b.readUInt16LE(k);
+    const r = Math.round((v & 31) * (1 - f) + 31 * f), g = Math.round(((v >> 5) & 31) * (1 - f) + 30 * f), bl = Math.round(((v >> 10) & 31) * (1 - f) + 27 * f);
+    b.writeUInt16LE(r | (g << 5) | (bl << 10), k);
+  }
+  return b;
+}
+guardar('zona17.pal', blanquearPal(rAldea.pal));
+guardar('zona18.pal', blanquearPal(rBosque.pal));
 // title screen: one static illustration (256x224) on BG1
 const titulo = dibujarTitulo();
 const rTitulo = SNES.convertirFondo(titulo.lienzo, ARTE.COLORES, titulo.paletas, 'SK0', 1);
@@ -656,6 +669,20 @@ hojaZona('zona15', (c, p) => { c(24, PJ.cabra(0)); c(25, PJ.cabra(1)); c(26, E1.
   [R(24, 1, 64), R(26, 3, 64), { x: 0, y: 32, ancho: 32, alto: 16, paleta: 4 }]);
 hojaZona('zona16', (c, p) => { p(E3.orbe(0), 80, 0); p(E3.orbe(1), 64, 16); p(PJ.luzViento(), 80, 16); c(27, PJ.nyra(0)); p(PJ.racha(0), 0, 32); p(PJ.racha(1), 16, 32); },
   [{ x: 80, y: 0, ancho: 16, alto: 16, paleta: 4 }, { x: 64, y: 16, ancho: 16, alto: 16, paleta: 4 }, { x: 80, y: 16, ancho: 16, alto: 16, paleta: 3 }, R(27, 4), { x: 0, y: 32, ancho: 32, alto: 16, paleta: 1 }]);
+//   frozen village: 24-25 Tobías (3), 26 Marta frozen, 27 Bram frozen (4); palette 1 = the hero in light (the Reflection)
+//   frozen forest:  26 Pip (5), 30 Nyra (4)
+const luminancia = (hex) => (parseInt(hex.slice(1, 3), 16) * 0.3 + parseInt(hex.slice(3, 5), 16) * 0.59 + parseInt(hex.slice(5, 7), 16) * 0.11) / 255;
+Object.assign(ARTE.COLORES, { BL0: '#7c88a8', BL1: '#b8c4dc', BL2: '#e0e6f2', BL3: '#fcfcff' });
+const congelar = (spr) => ({ ...spr, px: spr.px.map((c) => { if (!c) return c; const l = luminancia(ARTE.COLORES[c]); return l < 0.25 ? 'BL0' : l < 0.5 ? 'BL1' : l < 0.75 ? 'BL2' : 'BL3'; }) });
+hojaZona('zona17', (c) => { c(24, PJ.anciano(0)); c(25, PJ.anciano(1)); c(26, congelar(PJ.marta(0))); c(27, congelar(PJ.bram(0))); }, [R(24, 3, 64), R(26, 4, 64)]);
+{ // palette 1: the hero's colors (same order) turned into light: dark gold outlines, cream and white
+  const f = path.join(SALIDA, 'sprites_zona17.pal'), pal = fs.readFileSync(f);
+  const mezcla = (a, b, t) => '#' + [1, 3, 5].map((i) => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - t) + parseInt(b.slice(i, i + 2), 16) * t).toString(16).padStart(2, '0')).join('');
+  pal.fill(0, 0, 32);
+  palHeroe.forEach((c, i) => pal.writeUInt16LE(SNES.bgr555(mezcla('#a87c20', '#fffbea', Math.pow(luminancia(ARTE.COLORES[c]), 0.6))), (i + 1) * 2));
+  fs.writeFileSync(f, pal);
+}
+hojaZona('zona18', (c) => { c(26, PJ.pip(0)); c(30, PJ.nyra(0)); }, [R(26, 5), R(30, 4)]);
 hojaZona('zona11', (c) => { c(24, PJ.escarabajo(0)); c(25, PJ.escarabajo(1)); c(31, MEJ.estatua(true)); }, [R(24, 1, 64), R(31, 3)]);
 hojaZona('zona12', (c, p) => {
   c(24, E3.gnomon()); p(E3.piedraSol(false), 32, 0); p(E3.piedraSol(true), 48, 0); p(E3.sombra(), 32, 16);

@@ -407,3 +407,73 @@ La Luz de Viento gira sobre la roca como un remolino de hojas.
 Al tocarla, el viento te susurra un nombre que no consigues entender.
 
 ¡Has conseguido la Luz de Viento!
+
+# ---------------------------------------------------------------- EPISODE 5: the Eternal Dawn
+[INTRO_EP5]
+Esa noche, toda Brezal se reúne en la plaza. Los farolillos brillan y huele a tarta de moras.
+
+El abuelo Tobías coloca las cuatro Luces en el altar: Ámbar, Rocío, Piedra y Viento.
+
+Un destello blanco lo inunda todo. El sol, que se estaba poniendo, se detiene en el cielo.
+
+Cuando abres los ojos, nadie se mueve. Marta, Bram, los vecinos... todos quietos y blancos como la sal.
+
+[REFLEJO]
+Abuelo Tobías: No te asustes, Aren. No sienten nada. Solo se han quedado quietos... para siempre.
+
+Hace trescientos años, mis compañeros y yo le robamos el amanecer al mundo y lo encerramos en este valle.
+
+Fuera de la Bruma el sol no ha vuelto a salir. Pero aquí ya nunca se pondrá.
+
+Tú vienes de fuera, muchacho, como Nyra. Por eso la luz no te ha congelado.
+
+No dejaré que lo estropees. Mira: tu propio reflejo, hecho de luz. Hará todo lo que tú hagas.
+
+[REFLEJO_PISTA]
+Tu espada rebota en el reflejo, y él te devuelve el golpe un instante después.
+
+Copia todo lo que haces. Quizá, si le enseñas tu giro desde lejos, se agote al imitarlo.
+
+[TOBIAS_HUYE]
+El reflejo se rompe en mil chispas de luz.
+
+Abuelo Tobías: ...Eres terco, igual que tu hermana.
+
+Pero ya es tarde. El Alba es mía, y Brezal dormirá en su luz para siempre.
+
+Tobías se eleva entre las cuatro Luces y desaparece en el cielo blanco.
+
+Todo está en silencio. Pip no estaba en la plaza... ¿Se habrá escondido en la cueva del bosque?
+
+[TOBIAS_EP5]
+Abuelo Tobías: Ríndete, Aren. Esta luz no se apagará nunca.
+
+[CONGELADO_MARTA]
+Marta sonríe con un plato de tarta en las manos. Está fría como la escarcha y no parpadea.
+
+[CONGELADO_BRAM]
+Bram tiene la jarra levantada para brindar. Su barba brilla como si fuera de cristal.
+
+[PIP_EP5]
+Pip: ¡Aren! ¡Aren! ¡Estás bien!
+
+Me escondí en la cueva, como te dije. Vi la luz blanca desde dentro... ¡y todo el bosque se quedó quieto!
+
+Hasta los pájaros están parados en el aire. ¿Qué le ha pasado a mi abuelo?
+
+[NYRA_EP5]
+Entre los árboles helados aparece una figura con una cinta en el pelo.
+
+Nyra: Sobreviví a la caída. Mis lechuzas me sostuvieron.
+
+No hay tiempo, Aren. Tobías se ha llevado el sol. Si os quedáis, la luz os congelará también.
+
+Nyra rasga el aire con su sombra y la Bruma se abre como una cortina. Cruzáis los tres.
+
+Al otro lado, un frío intenso te atraviesa... y de golpe, recuerdas.
+
+Una casa en un mundo sin sol. Una niña que te ataba una cinta en la muñeca. Su voz, llamándote.
+
+Nyra. Tu hermana. Viniste al valle a buscar la luz para tu gente... y la Bruma te borró la memoria.
+
+Nyra: Por fin me miras como antes, hermanito. Bienvenido a casa.

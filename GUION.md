@@ -110,11 +110,12 @@ Cada episodio es un capítulo jugable de unos 20-40 minutos: una zona nueva o am
 - **Jefe:** **Nyra**. Un duelo, no una pelea para matar.
 - **Estado:** jugable entero. El sendero (zona 15) tiene dos abismos que cruzan la montaña de lado a lado: las botas de viento están en un cofre antes del primero y se salta corriendo hacia el borde. Cabras que embisten al alinearte con ellas y ráfagas que empujan hacia el acantilado. En la cumbre (zona 16) Nyra cuenta la verdad, pelea con más vida y tres orbes, y cae al vacío diciendo que la cinta se la hizo su madre. Pip oye a Tobías decir «trescientos años... ya falta poco» y decide esconderse en la cueva durante la fiesta (lo que le salva en el episodio 5).
 
-### Episodio 5: El Alba Eterna *(el giro)*
+### Episodio 5: El Alba Eterna *(el giro)* ✅ *(hecho)*
 - **Historia:** en el altar de la fiesta, Tobías coloca las cuatro Luces. El sol se detiene, los aldeanos se congelan en la luz y Tobías confiesa la verdad. Crea un **reflejo de luz de Aren** para detenerlo. Pip, que se había escondido en la cueva, se libra del hechizo. Nyra, que sobrevivió a la caída, rompe la Bruma lo justo para sacar a Aren y a Pip del valle. Al cruzar, Aren **recupera la memoria**: Nyra es su hermana.
 - **Zonas:** Brezal congelado en luz blanca (la misma aldea con otra paleta, sin música, en silencio).
 - **Jefe:** **el Reflejo de Aren**, que copia tus ataques, incluido el giro.
 - **Episodio corto e intenso.** Es el momento emocional central del juego.
+- **Estado:** jugable entero. Brezal congelado (zona 17) y el bosque congelado (zona 18) usan el mapa de la aldea y del bosque con una paleta de blanco quemado, sin música. El Reflejo te imita en espejo al otro lado de la fuente, devuelve cada tajo un instante después y copia el giro; tras su giro se queda agotado y es el único momento en que se le hiere (la primera vez que rebota la espada sale una pista). Tobías se eleva con las Luces y desaparece. En la boca de la cueva aparece Pip y después Nyra, que abre la Bruma; Aren recupera la memoria.
 
 ### Episodio 6: Las tierras del crepúsculo
 - **Historia:** al otro lado de la Bruma, un mundo helado en un atardecer perpetuo. Velaluna, el pueblo de los exiliados. Aren entiende lo que hizo y lo que sacrificó al venir. Nyra le enseña a usar el **manto del Ocaso**. Para volver a la Torre del Alba tienen que entrar al valle por debajo, por las Raíces del Mundo.

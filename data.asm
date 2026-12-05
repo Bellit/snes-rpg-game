@@ -474,3 +474,33 @@ pal_zona16_end:
 col_zona16:
 .incbin "graficos/zona16.col"
 .ends
+
+;--------------------------------------------------------------- zone 17 (episode 5: frozen in light; graphics of zone 1)
+.section ".rodata_sprites_zona17" superfree
+gfx_spr_zona17:
+.incbin "graficos/sprites_zona17.pic"
+gfx_spr_zona17_end:
+pal_spr_zona17:
+.incbin "graficos/sprites_zona17.pal"
+.ends
+
+.section ".rodata_z17_pal" superfree
+pal_zona17:
+.incbin "graficos/zona17.pal"
+pal_zona17_end:
+.ends
+
+;--------------------------------------------------------------- zone 18 (episode 5: frozen in light; graphics of zone 0)
+.section ".rodata_sprites_zona18" superfree
+gfx_spr_zona18:
+.incbin "graficos/sprites_zona18.pic"
+gfx_spr_zona18_end:
+pal_spr_zona18:
+.incbin "graficos/sprites_zona18.pal"
+.ends
+
+.section ".rodata_z18_pal" superfree
+pal_zona18:
+.incbin "graficos/zona18.pal"
+pal_zona18_end:
+.ends
