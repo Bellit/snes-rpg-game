@@ -695,6 +695,8 @@ u8 escudoArriba, embestida, arcoTiempo; // R held; the shield bash; the pose of 
 s16 flechaX, flechaY; // the arrow in flight (its centre)
 s8 flechaVX, flechaVY;
 u8 flechaVida, flechaTile, flechaVolteo;
+#define ARCO_TIEMPO 18 // frames of the bow pose: drawing it, and a moment after the shot
+#define ARCO_SUELTA 8 // arcoTiempo when the arrow leaves
 u8 enemAturdido[MAX_ENEMIGOS]; // stunned by a shield bash
 u8 ranas; // frogs scared off for Odo
 u8 enemPremio[MAX_ENEMIGOS]; // what each defeated enemy left on the floor
@@ -2919,32 +2921,48 @@ void golpeDeEscudo(void)
     }
 }
 
-// The arrow leaves the bow, from the hero's hand
+// Where the nocked arrow is drawn (top-left of its 16x16 sprite), next to the hero's bow
+s16 flechaPuestaX(void)
+{
+    if (direccion != DIR_LADO)
+        return heroeX + 1;
+    return volteado ? heroeX - 10 : heroeX + 10;
+}
+
+s16 flechaPuestaY(void)
+{
+    if (direccion == DIR_ABAJO)
+        return heroeY + 5;
+    if (direccion == DIR_ARRIBA)
+        return heroeY - 17;
+    return heroeY - 3;
+}
+
+// The arrow leaves the bow, from where it was nocked
 void dispararFlecha(void)
 {
+    if (!flechas)
+        return;
     flechas--;
-    flechaX = heroeX + 8;
-    flechaY = heroeY + 4;
+    flechaX = flechaPuestaX() + 8; // (flechaX/Y is the centre of the arrow)
+    flechaY = flechaPuestaY() + 8;
     flechaVX = 0;
     flechaVY = 0;
     flechaVolteo = 0;
     if (direccion == DIR_ABAJO)
     {
         flechaVY = 2;
-        flechaY += 8;
         flechaTile = TILE_FLECHA + 2;
     }
     else if (direccion == DIR_ARRIBA)
     {
         flechaVY = -2;
-        flechaY -= 8;
         flechaTile = TILE_FLECHA + 2;
         flechaVolteo = 2;
     }
     else
     {
         flechaVX = volteado ? -2 : 2;
-        flechaX += volteado ? -8 : 8;
         flechaTile = TILE_FLECHA;
         flechaVolteo = volteado;
     }
@@ -3037,6 +3055,8 @@ void moverHeroe(void)
     if (arcoTiempo)
     {
         arcoTiempo--;
+        if (arcoTiempo == ARCO_SUELTA) // drawn: the arrow leaves
+            dispararFlecha();
         escudoArriba = 0;
         return;
     }
@@ -3044,8 +3064,7 @@ void moverHeroe(void)
     {
         if (flechas && !flechaVida)
         {
-            dispararFlecha();
-            arcoTiempo = 14;
+            arcoTiempo = ARCO_TIEMPO; // first the bow is drawn, with the arrow nocked
             escudoArriba = 0;
             return;
         }
@@ -5393,6 +5412,9 @@ void dibujar(void)
     // The arrow in flight
     if (flechaVida)
         ponerSprite(SPR_FLECHA, flechaX - 8, flechaY - 8, flechaVolteo, flechaTile, PAL_UI, OBJ_SMALL);
+    else if (arcoTiempo > ARCO_SUELTA) // nocked: only its tip shows past the bow
+        ponerSprite(SPR_FLECHA, flechaPuestaX(), flechaPuestaY(), direccion == DIR_ARRIBA ? 2 : (direccion == DIR_LADO && volteado),
+                    direccion == DIR_LADO ? TILE_FLECHA : TILE_FLECHA + 2, PAL_UI, OBJ_SMALL);
     else
         ocultar(SPR_FLECHA);
 

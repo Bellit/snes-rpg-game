@@ -1103,9 +1103,9 @@ SNES.guardarPNG(path.join(SALIDA, 'vista_sprites.png'), hoja, ARTE.COLORES, 0, 0
       fila.push(c);
     }
     const c = [heroe(9 + dir, vol)];
-    if (dir === 0) c.push(spr(296, HX, HY + 4, 16, 0, 36), spr(266, HX, HY + 4 + 10, 16, 0, 168));
-    else if (dir === 1) c.push(spr(296, HX, HY - 17, 16, 2, 44), spr(266, HX, HY - 17 - 8, 16, 2, 168));
-    else c.push(spr(298, HX + (vol ? -9 : 9), HY - 3, 16, vol, 36), spr(264, HX + (vol ? -18 : 18), HY - 4, 16, vol, 168));
+    if (dir === 0) c.push(spr(296, HX, HY + 4, 16, 0, 36), spr(266, HX + 1, HY + 5, 16, 0, 168));
+    else if (dir === 1) c.push(spr(296, HX, HY - 17, 16, 2, 44), spr(266, HX + 1, HY - 17, 16, 2, 168));
+    else c.push(spr(298, HX + (vol ? -9 : 9), HY - 3, 16, vol, 36), spr(264, HX + (vol ? -10 : 10), HY - 3, 16, vol, 168));
     fila.push(c);
     filas.push(fila);
   }
@@ -1135,7 +1135,7 @@ SNES.guardarPNG(path.join(SALIDA, 'vista_sprites.png'), hoja, ARTE.COLORES, 0, 0
     });
   }));
   SNES.guardarPNG(path.join(SALIDA, 'vista_equipo.png'), vista, ARTE.COLORES, 0, 0, ancho, alto, 3);
-  if (process.env.ZOOM) SNES.guardarPNG(process.env.ZOOM, vista, ARTE.COLORES, 0, 0, 4 * CW, alto, 5);
+  if (process.env.ZOOM) SNES.guardarPNG(process.env.ZOOM, vista, ARTE.COLORES, (+process.env.ZOOM_COL || 0) * CW, 0, 4 * CW, alto, 5);
 }
 for (const [nombre, h] of hojasZona) SNES.guardarPNG(path.join(SALIDA, `vista_sprites_${nombre}.png`), h, ARTE.COLORES, 0, 0, 128, 64, 3, 'G2');
 

@@ -124,10 +124,9 @@ function arco(vertical = false) {
 function flecha(vertical = false) {
   const l = L();
   const p = (a, b, c) => pon(l, vertical ? b : a, vertical ? a : b, c);
-  for (let a = 2; a <= 11; a++) p(a, 7, 'PL1');
-  p(12, 6, 'W3'); p(12, 7, 'W'); p(12, 8, 'W3'); p(13, 7, 'W'); p(11, 6, 'W2'); p(11, 8, 'W2'); // the tip
-  for (const a of [2, 3, 4]) { p(a, 6, 'RC2'); p(a, 8, 'RC2'); } // the feathers
-  p(1, 5, 'RC1'); p(1, 9, 'RC1');
+  for (let a = 4; a <= 10; a++) p(a, 7, 'PL1'); // a short shaft: it has to fit in the hero's bow
+  p(11, 6, 'W3'); p(11, 7, 'W'); p(11, 8, 'W3'); p(12, 7, 'W'); // the tip
+  p(4, 6, 'RC2'); p(4, 8, 'RC2'); p(3, 6, 'RC1'); p(3, 8, 'RC1'); // the feathers
   return contorno(l);
 }
 module.exports.escudoFrente = escudoFrente;
