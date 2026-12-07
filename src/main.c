@@ -694,7 +694,8 @@ u8 extras, flechas; // shield and bow (bits EXTRA_*), arrows left
 u8 escudoArriba, embestida, arcoTiempo; // R held; the shield bash; the pose of the shot
 s16 flechaX, flechaY; // the arrow in flight (its centre)
 s8 flechaVX, flechaVY;
-u8 flechaVida, flechaTile, flechaVolteo;
+u8 flechaVida, flechaVolteo;
+u16 flechaTile; // (a tile number above 255: it does not fit in a u8)
 #define ARCO_TIEMPO 18 // frames of the bow pose: drawing it, and a moment after the shot
 #define ARCO_SUELTA 8 // arcoTiempo when the arrow leaves
 u8 enemAturdido[MAX_ENEMIGOS]; // stunned by a shield bash

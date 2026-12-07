@@ -36,7 +36,10 @@ emu.addEventCallback(function()
   if fase == 0 then -- the bow, from the shore of the pond, facing the islet
     if dt == 1 then emu.write(DIR.extras, 5, W); emu.write(DIR.flechas, 20, W); ponerHeroe(104, 244, 1, 0) end
     if dt == 4 or dt == 5 then entrada = {l = true} end
-    if dt > 5 and r8('flechaVida') > 0 then disparo = true end
+    if dt > 5 and r8('flechaVida') > 0 and dt % 4 == 0 then -- in flight, drawn with the arrow tile (264: needs the 9th bit)
+      local o = emu.memType.snesSpriteRam
+      if emu.read(168 + 2, o) == 10 and (emu.read(168 + 3, o) & 1) == 1 then disparo = true end
+    end
     if dt > 6 and r8('dialogoActivo') == 1 then
       bit(0, disparo and r8('flechas') == 19)
       bit(1, (r16('eventos') & EV_DIANA) ~= 0)
