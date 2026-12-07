@@ -77,7 +77,7 @@ if (Toca "dialogo") {
 }
 if (Toca "combate") {
     "Combate y movimiento"
-    $total += Mostrar (Ejecutar "combate.lua") @("enemigo en el borde izquierdo bien dibujado", "doble toque activa correr", "corriendo avanza el doble", "ataque normal: un solo golpe", "la espada barre al menos 3 angulos", "mantener B carga el ataque", "al soltar B hace el giro", "el giro golpea a ambos lados con 2 de dano", "la estela se ve en pantalla")
+    $total += Mostrar (Ejecutar "combate.lua") @("enemigo en el borde izquierdo bien dibujado", "doble toque activa correr", "corriendo avanza el doble", "ataque normal: un solo golpe", "pinchazo y tajo encadenados: la espada barre al menos 3 angulos", "mantener B carga el ataque", "al soltar B hace el giro", "el giro golpea a ambos lados con 2 de dano", "la estela se ve en pantalla")
 }
 if (Toca "sonido") {
     "Sonido"
@@ -101,7 +101,7 @@ if (Toca "tienda") {
 }
 if (Toca "escudo_arco") {
     "Escudo y arco"
-    $total += Mostrar (Ejecutar "escudo_arco.lua") @("una flecha cruza el estanque y acierta en la diana", "la diana da un contenedor de corazon", "el escudo alzado para al escarabajo sin herir", "sin escudo el escarabajo hiere", "golpe de escudo reforzado: aturde", "comprar el escudo de roble", "comprar el arco y 20 flechas", "comprar 10 flechas; contador en el HUD", "Bram refuerza el escudo")
+    $total += Mostrar (Ejecutar "escudo_arco.lua") @("una flecha cruza el estanque y acierta en la diana", "la diana da un contenedor de corazon", "el escudo alzado para al escarabajo sin herir", "sin escudo el escarabajo hiere", "corriendo con el escudo: el escarabajo sale despedido y aturdido", "comprar el escudo de roble", "comprar el arco y 20 flechas", "comprar 10 flechas; contador en el HUD", "Bram refuerza el escudo", "parada justa: la esquirla vuelve", "escudo alzado antes: la esquirla solo se para")
 }
 if (Toca "episodio4") {
     "Episodio 4 completo"

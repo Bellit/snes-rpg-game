@@ -22,7 +22,7 @@ end
 -- strike the sun stone n (object 1, 2, 3) from below
 local function golpearPiedra(n, dt)
   if dt == 1 then ponerHeroe(emu.readWord(DIR.objX + n * 2, W), emu.readWord(DIR.objY + n * 2, W) + 18, 1, 0) end
-  if dt == 3 then entrada = {b = true} end
+  if dt == 3 or dt == 4 then entrada = {b = true} end -- (two frames: the first one after the teleport can be slow)
 end
 
 emu.addEventCallback(function() if entrada then emu.setInput(entrada, 0) end end, emu.eventType.inputPolled)

@@ -240,7 +240,7 @@ const u16 tileLuz[4] = {456, 458, 488, 490}; // the four Lights going back to th
 
 // Sprite numbers in OAM (* 4). Lower number = drawn on top.
 #define SPR_CORAZON 0 // up to 6 hearts: 0..20
-#define SPR_LLAVE 24
+#define SPR_ESCUDO_DELANTE 24 // the shield, in front of the hero (the key went to 180)
 #define SPR_OBJETO_HUD 28 // root bracelet in the HUD
 #define SPR_MONEDA_HUD 32
 #define SPR_ESPADA_DELANTE 36
@@ -257,7 +257,9 @@ const u16 tileLuz[4] = {456, 458, 488, 490}; // the four Lights going back to th
 #define SPR_TAJO2 164 // second piece of the trail
 #define SPR_FLECHA 168
 #define SPR_FLECHA_HUD 172
-#define NUM_SPRITES 176
+#define SPR_ESCUDO_DETRAS 176 // the shield behind the hero (facing up)
+#define SPR_LLAVE 180
+#define NUM_SPRITES 184
 #define SPR_LUZ 52 // fireflies on the title (they use the enemy and villager slots)
 
 // ---- hero and combat
@@ -608,9 +610,9 @@ const s8 angY[8] = {0, 10, 14, 10, 0, -10, -14, -10};
 // Vertical shift of the sword sprite at each angle, so that its hilt lands on the hero's hand
 const s8 espadaDY[8] = {-1, -3, -4, -3, -1, -2, -5, -2}; // upwards a bit higher: the blade shows above the head
 // Swing of the normal attack: 3 angles for each direction (down, up, right, left)
-const u8 barrido[12] = {1, 2, 3, 7, 6, 5, 7, 0, 1, 5, 4, 3};
+const u8 barrido[12] = {3, 2, 1, 7, 6, 5, 7, 0, 1, 5, 4, 3}; // (facing you the right hand is on your left: the shield is on the other side)
 // Wind-up before the swing (down, up, right, left): to the side the sword goes back over the shoulder
-const u8 preparar[4] = {0, 0, 5, 7};
+const u8 preparar[4] = {4, 0, 5, 7};
 // Speed of the shards at each angle, in quarters of a pixel per frame
 const s8 velX[8] = {8, 6, 0, -6, -8, -6, 0, 6};
 const s8 velY[8] = {0, 6, 8, 6, 0, -6, -8, -6};
@@ -691,7 +693,15 @@ u8 extras, flechas; // shield and bow (bits EXTRA_*), arrows left
 #define EXTRA_ESCUDO2 2 // reinforced by Bram: shield bash
 #define EXTRA_ARCO 4
 #define MAX_FLECHAS 50
-u8 escudoArriba, embestida, arcoTiempo; // R held; the shield bash; the pose of the shot
+u8 escudoArriba, embestida, arcoTiempo; // R held; the shield hitting something; the pose of the shot
+u8 escudoCarga; // running with the shield in front: whatever you run into is knocked away
+u8 escudoFrames; // frames with R held (a shield raised just in time parries: PARADA_FRAMES)
+#define PARADA_FRAMES 10
+u8 pinchazo, comboPedido; // the stab (frames left); B pressed again during it = the swing follows
+#define DURACION_PINCHAZO 12
+// How far the sword reaches at each frame of the stab (pulled back, thrust, back to the hand)
+const u8 alcancePinchazo[DURACION_PINCHAZO] = {8, 6, 10, 13, 14, 14, 14, 13, 12, 11, 10, 9}; // (14: the hilt in the hand, arm stretched)
+u8 esqDevuelta[MAX_ESQUIRLAS]; // shards sent back by a parry: they hurt enemies, not you
 s16 flechaX, flechaY; // the arrow in flight (its centre)
 s8 flechaVX, flechaVY;
 u8 flechaVida, flechaVolteo;
@@ -2900,25 +2910,34 @@ void bloquearEnemigo(u8 n)
 
 // Shield bash (reinforced shield): what's in front is pushed away and left stunned;
 // on Corvin's shield it makes him reel round, his back to you
-void golpeDeEscudo(void)
+void embestirEnemigo(u8 n)
 {
-    u8 n;
-    s16 px, py;
-    embestida = 20;
+    enemEmpuje[n] = 0;
+    bloquearEnemigo(n);
     sfx(SFX_GOLPE);
-    puntoDelante(&px, &py);
-    for (n = 0; n < MAX_ENEMIGOS; n++)
-        if (enemEstado[n] == EN_VIVO && !enemDormido(n) && seTocan(px - 8, py - 8, enemX[n], enemY[n], 4))
-        {
-            bloquearEnemigo(n);
-            enemEmpuje[n] = EMPUJE_FRAMES * 2;
-            enemAturdido[n] = 90;
-        }
-    if (jefeTipo == JEFE_CORVIN && jefeEnCombate() && !jefeInv && seTocan(px - 8, py - 8, jefeX, jefeY, 4) && ladoCorvin() == jefeDir)
+    enemEmpuje[n] = EMPUJE_FRAMES * 2;
+    enemEmpX[n] *= 2;
+    enemEmpY[n] *= 2;
+    enemAturdido[n] = (extras & EXTRA_ESCUDO2) ? 120 : 60;
+    corriendo = 0;
+    escudoCarga = 0;
+    embestida = 10;
+}
+
+// Running into a boss with the shield: you bounce off unhurt. With the reinforced shield,
+// Corvin reels round and shows you his back.
+void embestirJefe(s16 ox, s16 oy)
+{
+    corriendo = 0;
+    escudoCarga = 0;
+    embestida = 10;
+    rebotarHeroe(ox, oy);
+    if (jefeTipo == JEFE_CORVIN && (extras & EXTRA_ESCUDO2) && !jefeInv && ladoCorvin() == jefeDir)
     {
         jefeDir = (jefeDir + 2) & 3;
         jefeTiempo = 0;
         jefeInv = 12;
+        sfx(SFX_GOLPE);
     }
 }
 
@@ -3026,6 +3045,11 @@ void moverHeroe(void)
 
     andando = 0;
     empujado = 0;
+    escudoCarga = 0;
+    if (embestida)
+        embestida--;
+    if (!(pad0 & KEY_R))
+        escudoFrames = 0;
 
     // Knockback after taking a hit: you can't control the hero
     if (empuje)
@@ -3072,18 +3096,16 @@ void moverHeroe(void)
         sfx(SFX_TINTINEO); // no arrows left (or one still in the air)
     }
 
-    // R (held): the shield. Slow steps, always facing the same way, and no sword;
-    // with the reinforced shield, B is a shield bash that pushes and stuns
+    // R (held): the shield. Slow steps, always facing the same way, and no sword.
+    // Raised just as a shard arrives (escudoFrames), it sends it back.
     escudoArriba = 0;
-    if ((extras & EXTRA_ESCUDO) && (pad0 & KEY_R) && ataque == 0 && giro == 0)
+    if ((extras & EXTRA_ESCUDO) && (pad0 & KEY_R) && ataque == 0 && giro == 0 && pinchazo == 0)
     {
         escudoArriba = 1;
+        if (escudoFrames < 255)
+            escudoFrames++;
         carga = 0;
         corriendo = 0;
-        if (embestida)
-            embestida--;
-        else if ((padPulsado & KEY_B) && (extras & EXTRA_ESCUDO2))
-            golpeDeEscudo();
         if (reloj & 1)
         {
             if ((pad0 & KEY_UP) && puedeIrHeroe(heroeX, heroeY - 1))
@@ -3110,17 +3132,27 @@ void moverHeroe(void)
         return;
     }
 
-    // B: normal attack. Holding B afterwards charges it; releasing it when charged = spin attack.
-    if ((padPulsado & KEY_B) && ataque == 0 && giro == 0)
+    // B: a stab straight ahead; B again during it, the swing follows (combo).
+    // Holding B afterwards charges it; releasing it when charged = spin attack.
+    if ((padPulsado & KEY_B) && giro == 0)
     {
-        ataque = DURACION_ATAQUE;
-        carga = 0;
-        corriendo = 0;
-        sfx(SFX_ESPADA);
+        if (pinchazo)
+        {
+            if (DURACION_PINCHAZO - pinchazo >= 3)
+                comboPedido = 1;
+        }
+        else if (ataque == 0)
+        {
+            pinchazo = DURACION_PINCHAZO;
+            comboPedido = 0;
+            carga = 0;
+            corriendo = 0;
+            sfx(SFX_ESPADA);
+        }
     }
     if (pad0 & KEY_B)
     {
-        if (ataque == 0 && giro == 0 && carga < 255)
+        if (ataque == 0 && giro == 0 && pinchazo == 0 && carga < 255)
         {
             carga++;
             if (carga == CARGA_LISTA)
@@ -3139,7 +3171,7 @@ void moverHeroe(void)
     }
 
     // You can't walk while swinging the sword
-    if (ataque || giro)
+    if (ataque || giro || pinchazo)
         return;
 
     // Double tap in a direction: run (as long as you keep holding it)
@@ -3156,6 +3188,7 @@ void moverHeroe(void)
     }
     if (corriendo && (!(pad0 & teclaCarrera) || carga))
         corriendo = 0;
+    escudoCarga = corriendo && (extras & EXTRA_ESCUDO); // running: the shield goes in front
     paso = corriendo ? 2 : 1;
 
     for (k = 0; k < paso; k++)
@@ -3257,6 +3290,11 @@ u8 enemDormido(u8 n);
 void golpearDesdeHeroe(u8 n, u8 danio, s16 fuerza)
 {
     s16 dx, dy;
+    if (enemAturdido[n]) // knocked down by the shield: defenceless
+    {
+        danio++;
+        enemAturdido[n] = 0;
+    }
     dx = enemX[n] - heroeX;
     dy = enemY[n] - heroeY;
     if (absoluto(dx) > absoluto(dy))
@@ -3547,11 +3585,18 @@ void golpearObjetos(s16 x1, s16 y1, s16 x2, s16 y2)
 }
 
 // The tip of the sword (a 16x16 box) hits the enemies (and the boss) it touches
+void golpearEn(u8 danio);
 void golpearConEspada(u8 danio)
 {
-    u8 n;
     espadaX = heroeX + angX[anguloEspada];
     espadaY = heroeY + angY[anguloEspada];
+    golpearEn(danio);
+}
+
+// What the sword hits at (espadaX, espadaY), the corner of its 16x16 sprite
+void golpearEn(u8 danio)
+{
+    u8 n;
     for (n = 0; n < MAX_ENEMIGOS; n++)
         if (enemEstado[n] == EN_VIVO && !enemInv[n] && !enemDormido(n) && seTocan(espadaX, espadaY, enemX[n], enemY[n], 1))
             golpearDesdeHeroe(n, danio, 3);
@@ -3603,8 +3648,56 @@ void golpearAlrededor(u8 danio)
 // Advances the normal attack or the spin attack by one frame
 void actualizarAtaque(void)
 {
-    u8 t, base, a;
+    u8 t, base, a, d;
     anguloEspada = 255;
+    if (pinchazo)
+    {
+        t = DURACION_PINCHAZO - pinchazo;
+        d = alcancePinchazo[t];
+        espadaX = heroeX;
+        espadaY = heroeY;
+        if (direccion == DIR_ABAJO)
+        {
+            a = 2;
+            espadaX -= 4; // (the right hand: on your left when he faces you)
+            espadaY += d;
+        }
+        else if (direccion == DIR_ARRIBA)
+        {
+            a = 6;
+            espadaX += 4;
+            espadaY -= d;
+        }
+        else if (volteado)
+        {
+            a = 4;
+            espadaX -= d;
+        }
+        else
+        {
+            a = 0;
+            espadaX += d;
+        }
+        anguloEspada = a;
+        if (t >= 2 && t < 5 && puedeIrHeroe(heroeX + (a == 0 ? 1 : a == 4 ? -1 : 0), heroeY + (a == 2 ? 1 : a == 6 ? -1 : 0))) // a little step forward
+        {
+            heroeX += a == 0 ? 1 : a == 4 ? -1 : 0;
+            heroeY += a == 2 ? 1 : a == 6 ? -1 : 0;
+        }
+        if (t >= 2 && t < 8)
+            golpearEn(arma + 1); // short 1, iron 2, quartz 3
+        if (pinchazo)
+        {
+            pinchazo--;
+            if (!pinchazo && comboPedido) // the swing follows, straight from the stab (no wind-up)
+            {
+                comboPedido = 0;
+                ataque = DURACION_ATAQUE - 4;
+                sfx(SFX_ESPADA);
+            }
+        }
+        return;
+    }
     if (ataque)
     {
         t = DURACION_ATAQUE - ataque;
@@ -3617,6 +3710,8 @@ void actualizarAtaque(void)
             anguloEspada = barrido[base + 1];
         else
             anguloEspada = barrido[base + 2];
+        espadaX = heroeX + angX[anguloEspada];
+        espadaY = heroeY + angY[anguloEspada];
         if (t >= 4 && t < 12)
             golpearConEspada(arma + 1); // short 1, iron 2, quartz 3
         if (ataque) // (a hit may have opened a dialogue, which drops the sword)
@@ -3627,6 +3722,8 @@ void actualizarAtaque(void)
         t = DURACION_GIRO - giro;
         a = (inicioGiro + t / 3) & 7;
         anguloEspada = a;
+        espadaX = heroeX + angX[a];
+        espadaY = heroeY + angY[a];
         // the hero turns along with the sword
         if (a == 0 || a == 4)
         {
@@ -4067,22 +4164,26 @@ void moverEnemigo(u8 n)
 }
 
 // Contact with enemies, the boss and its shards
+// (the shield works even while the hero blinks after a hit: only the harm is skipped)
 void comprobarDanio(void)
 {
-    u8 n;
+    u8 n, inv;
+    inv = invulnerable;
     if (invulnerable)
-    {
         invulnerable--;
-        return;
-    }
     for (n = 0; n < MAX_ENEMIGOS; n++)
         if (enemEstado[n] == EN_VIVO && !enemDormido(n) && !enemAturdido[n] && seTocan(heroeX, heroeY, enemX[n], enemY[n], 3))
         {
-            if (escudoArriba && deFrente(enemX[n], enemY[n]))
+            if ((escudoArriba || escudoCarga) && deFrente(enemX[n], enemY[n]))
             {
-                bloquearEnemigo(n);
+                if (escudoCarga)
+                    embestirEnemigo(n);
+                else
+                    bloquearEnemigo(n);
                 continue;
             }
+            if (inv)
+                continue;
             herirHeroe(enemX[n], enemY[n], danioDe[enemTipo[n]]);
             return;
         }
@@ -4090,30 +4191,48 @@ void comprobarDanio(void)
     {
         if (jefeEnCombate() && seTocan(heroeX, heroeY, jefeX, jefeY, 3))
         {
-            if (escudoArriba && deFrente(jefeX, jefeY))
+            if (escudoCarga && deFrente(jefeX, jefeY))
+                embestirJefe(jefeX, jefeY);
+            else if (escudoArriba && deFrente(jefeX, jefeY))
                 rebotarHeroe(jefeX, jefeY);
-            else
+            else if (!inv)
                 herirHeroe(jefeX, jefeY, 1);
             return;
         }
     }
     else if (jefeTipo != JEFE_REFLEJO && jefeTipo != JEFE_MAREN && jefeEnCombate() && !(jefeTipo == JEFE_CUSTODIO && jefeEstado == CU_CANSADO) && heroeX + 12 > jefeX && heroeX < jefeX + 28 && heroeY + 12 > jefeY && heroeY < jefeY + 28)
     {
-        if (escudoArriba && deFrente(jefeX + 8, jefeY + 8))
+        if (escudoCarga && deFrente(jefeX + 8, jefeY + 8))
+            embestirJefe(jefeX + 8, jefeY + 8);
+        else if (escudoArriba && deFrente(jefeX + 8, jefeY + 8))
             rebotarHeroe(jefeX + 8, jefeY + 8);
-        else
+        else if (!inv)
             herirHeroe(jefeX + 8, jefeY + 8, (jefeTipo == JEFE_LOBO || jefeTipo == JEFE_CUSTODIO) ? 1 : 2);
         return;
     }
     for (n = 0; n < MAX_ESQUIRLAS; n++)
-        if (esqVida[n] && absoluto((esqX[n] >> 2) - (heroeX + 8)) < 9 && absoluto((esqY[n] >> 2) - (heroeY + 8)) < 9)
+        if (esqVida[n] && !esqDevuelta[n] && absoluto((esqX[n] >> 2) - (heroeX + 8)) < 9 && absoluto((esqY[n] >> 2) - (heroeY + 8)) < 9)
         {
-            if (escudoArriba && deFrente((esqX[n] >> 2) - 8, (esqY[n] >> 2) - 8)) // the shield stops it
+            if ((escudoArriba || escudoCarga) && deFrente((esqX[n] >> 2) - 8, (esqY[n] >> 2) - 8)) // the shield stops it
             {
-                esqVida[n] = 0;
-                sfx(SFX_TINTINEO);
+                if (escudoArriba && escudoFrames <= PARADA_FRAMES) // raised just in time: it goes back
+                {
+                    esqVX[n] = -esqVX[n];
+                    esqVY[n] = -esqVY[n];
+                    esqDevuelta[n] = 1;
+                    esqVida[n] = 90;
+                    embestida = 10;
+                    sfx(SFX_GOLPE);
+                }
+                else
+                {
+                    esqVida[n] = 0;
+                    sfx(SFX_TINTINEO);
+                }
                 continue;
             }
+            if (inv)
+                continue;
             esqVida[n] = 0;
             herirHeroe((esqX[n] >> 2) - 8, (esqY[n] >> 2) - 8, 1);
             return;
@@ -4141,6 +4260,7 @@ void lanzarAbanico(u8 a)
         esqVX[n] = velX[(a + 7 + k) & 7];
         esqVY[n] = velY[(a + 7 + k) & 7];
         esqVida[n] = 150;
+        esqDevuelta[n] = 0;
         k++;
     }
     sfx(SFX_ESQUIRLA);
@@ -4168,6 +4288,7 @@ void lanzarEsquirlas(void)
         esqVX[n] = velX[(a + 7 + k) & 7]; // fan: one angle to each side
         esqVY[n] = velY[(a + 7 + k) & 7];
         esqVida[n] = 150;
+        esqDevuelta[n] = 0;
         k++;
     }
     sfx(SFX_ESQUIRLA);
@@ -4187,6 +4308,7 @@ void lanzarProyectil(s16 cx, s16 cy, u8 lento)
         esqVX[n] = lento ? velX[a] / 2 : velX[a];
         esqVY[n] = lento ? velY[a] / 2 : velY[a];
         esqVida[n] = lento ? 200 : 120;
+        esqDevuelta[n] = 0;
         sfx(SFX_ESQUIRLA);
         return;
     }
@@ -4199,6 +4321,24 @@ void lanzarGota(void)
 
 // Shards, drops and spores move in a straight line. The Eel's drops fly over the water;
 // the rest break against walls, trees and water.
+// A shard sent back by a parry: it hurts the first enemy or the boss it meets
+void devueltaGolpea(u8 n, s16 px, s16 py)
+{
+    u8 k;
+    for (k = 0; k < MAX_ENEMIGOS; k++)
+        if (enemEstado[k] == EN_VIVO && !enemInv[k] && !enemDormido(k) && seTocan(px - 8, py - 8, enemX[k], enemY[k], 1))
+        {
+            golpearDesdeHeroe(k, 1, 2);
+            esqVida[n] = 0;
+            return;
+        }
+    if (jefeTipo != JEFE_MAREN && jefeEnCombate() && px > jefeX - 4 && px < jefeX + 36 && py > jefeY - 12 && py < jefeY + 32)
+    {
+        golpearJefe(1);
+        esqVida[n] = 0;
+    }
+}
+
 void moverProyectiles(void)
 {
     u8 n;
@@ -4214,6 +4354,8 @@ void moverProyectiles(void)
         py = esqY[n] >> 2;
         if (zona == ZONA_ESTANQUE ? (px < 0 || py < 0 || px >= ANCHO_ZONA || py >= ALTO_ZONA) : esSolido(px, py))
             esqVida[n] = 0;
+        else if (esqDevuelta[n])
+            devueltaGolpea(n, px, py);
     }
 }
 
@@ -4435,7 +4577,7 @@ void actualizarReflejo(void)
             jefeTiempo = 0;
             sfx(SFX_CARGA);
         }
-        else if (ataque == DURACION_ATAQUE - 1) // you slash: it copies it
+        else if (ataque == DURACION_ATAQUE - 1 || pinchazo == DURACION_PINCHAZO - 1) // you attack: it copies it
         {
             jefeEstado = RF_TAJO;
             jefeTiempo = 0;
@@ -5368,8 +5510,10 @@ void dibujar(void)
         ocultar(SPR_HEROE);
     else
     {
-        if (giro || arcoTiempo)
+        if (giro || arcoTiempo || (pinchazo && DURACION_PINCHAZO - pinchazo >= 2))
             f = FOT_ATAQUE + direccion;
+        else if (pinchazo)
+            f = FOT_PREPARAR + direccion;
         else if (ataque)
             f = (DURACION_ATAQUE - ataque < 4 ? FOT_PREPARAR : FOT_ATAQUE) + direccion;
         else
@@ -5382,7 +5526,7 @@ void dibujar(void)
     ocultar(SPR_ESPADA_DETRAS);
     if (anguloEspada != 255)
         ponerSprite(anguloEspada >= 5 ? SPR_ESPADA_DETRAS : SPR_ESPADA_DELANTE,
-                    heroeX + angX[anguloEspada], heroeY + angY[anguloEspada] + espadaDY[anguloEspada], 0, tileEspada[anguloEspada], PAL_ESPADA, OBJ_SMALL);
+                    espadaX, espadaY + espadaDY[anguloEspada], 0, tileEspada[anguloEspada], PAL_ESPADA, OBJ_SMALL);
     else if (arcoTiempo) // the bow, drawn in the direction you shoot (same slots as the sword)
     {
         if (direccion == DIR_ABAJO)
@@ -5392,21 +5536,25 @@ void dibujar(void)
         else
             ponerSprite(SPR_ESPADA_DELANTE, heroeX + (volteado ? -9 : 9), heroeY - 3, volteado, TILE_ARCO + 2, PAL_UI, OBJ_SMALL);
     }
-    else if (extras & EXTRA_ESCUDO) // the shield: raised in front with R; otherwise on the arm
+
+    // The shield: its own sprite, on the left arm (the sword is in the right hand). Raised with R
+    // or carried in front when running; it goes forward a little when it hits something.
+    ocultar(SPR_ESCUDO_DELANTE);
+    ocultar(SPR_ESCUDO_DETRAS);
+    if (extras & EXTRA_ESCUDO)
     {
         f = (extras & EXTRA_ESCUDO2) ? TILE_ESCUDO_REFORZADO : TILE_ESCUDO_HEROE;
-        n = escudoArriba ? 1 : 0;
+        n = (escudoArriba || escudoCarga) ? 1 : 0;
+        x = embestida > 4 ? 3 : 0;
         if (direccion == DIR_ABAJO)
-            ponerSprite(SPR_ESPADA_DELANTE, heroeX + (n ? 0 : 7), heroeY + (n ? 1 : -2), 0, f, PAL_UI, OBJ_SMALL);
+            ponerSprite(SPR_ESCUDO_DELANTE, heroeX + (n ? 0 : 7), heroeY + (n ? 1 + x : -2), 0, f, PAL_UI, OBJ_SMALL);
         else if (direccion == DIR_ARRIBA)
-            ponerSprite(SPR_ESPADA_DETRAS, heroeX + (n ? 0 : -7), heroeY - (n ? 15 : 4), 0, f, PAL_UI, OBJ_SMALL); // raised: it shows over the head
+            ponerSprite(SPR_ESCUDO_DETRAS, heroeX + (n ? 0 : -7), heroeY - (n ? 15 + x : 4), 0, f, PAL_UI, OBJ_SMALL);
         else
         {
             f = (extras & EXTRA_ESCUDO2) ? TILE_ESCUDO_REFORZADO_LADO : TILE_ESCUDO_HEROE + 2;
-            x = n ? 8 : 2;
-            if (embestida > 12)
-                x += 4; // shield bash: the shield goes forward
-            ponerSprite(SPR_ESPADA_DELANTE, heroeX + (volteado ? -x : x), heroeY - 2, volteado, f, PAL_UI, OBJ_SMALL);
+            x += n ? 8 : 2;
+            ponerSprite(SPR_ESCUDO_DELANTE, heroeX + (volteado ? -x : x), heroeY - 2, volteado, f, PAL_UI, OBJ_SMALL);
         }
     }
 

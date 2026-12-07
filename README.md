@@ -75,10 +75,10 @@ La historia y el plan por episodios están en [GUION.md](GUION.md).
 
 **En general:**
 
-- El héroe anda, **corre** (doble toque) y ataca: ataque normal en tres fases y **ataque giratorio cargado**.
+- El héroe anda, **corre** (doble toque) y ataca: **pinchazo**, **tajo** encadenado (B dos veces) y **ataque giratorio cargado**.
 - Los enemigos sueltan **corazones, monedas y materiales** (caparazón, cristal, piel y espora). La vida máxima sube con los contenedores.
 - **Equipo:** tres espadas y tres armaduras. Se compran o se **forjan con materiales** en la herrería de Bram, y se cambian con **Start**. La espada cambia de color y la armadura, el de la túnica.
-- **Escudo y arco** (herrería de Bram): con R se alza el escudo y se paran golpes y esquirlas de frente; reforzado, R + B da un golpe de escudo que aturde. Con L se disparan flechas (el contador sale junto a las monedas); en el estanque del bosque hay una diana que solo se alcanza con una flecha.
+- **Escudo y arco** (herrería de Bram): el escudo va siempre en el brazo izquierdo; con R se alza y para golpes y esquirlas de frente (alzado justo a tiempo, devuelve la esquirla), y corriendo con él se embiste al enemigo y se le deja aturdido. Con L se disparan flechas (el contador sale junto a las monedas); en el estanque del bosque hay una diana que solo se alcanza con una flecha.
 - **Guardar partida** en el hostal de Marta (memoria con pila del cartucho). En el título aparece **CONTINUAR**.
 - **Música** (7 temas) y **16 efectos de sonido** en el chip SPC700.
 
@@ -87,9 +87,10 @@ La historia y el plan por episodios están en [GUION.md](GUION.md).
 | Botón | Acción |
 |---|---|
 | Cruceta | Andar (doble toque y mantener: correr) |
-| B | Espada (mantener y soltar: ataque giratorio) |
+| B | Pinchazo (otra vez B: tajo; mantener y soltar: ataque giratorio) |
 | A | Hablar, abrir cofres y puertas, coger objetos, pasar el texto, comprar |
-| R (mantener) | Alzar el escudo (con el reforzado, R + B: golpe de escudo) |
+| R (mantener) | Alzar el escudo (justo a tiempo: devuelve las esquirlas) |
+| Correr con escudo | Embestir: el enemigo sale despedido y aturdido |
 | L | Disparar una flecha con el arco |
 | X / Y | Cambiar entre el día y la noche (con el manto del Ocaso) |
 | Start | Menú de equipo (la cruceta cambia arma y armadura) |

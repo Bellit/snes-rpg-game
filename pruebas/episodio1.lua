@@ -43,7 +43,7 @@ emu.addEventCallback(function()
     if cerrarDialogo(dt) then fase = 102; t = frame end
   elseif fase == 102 then -- one switch lights up... and goes out when the time runs out
     if dt == 1 then ponerHeroe(64, 66, 1, 0) end
-    if dt == 3 then entrada = {b = true} end
+    if dt == 3 or dt == 4 then entrada = {b = true} end -- (two frames: the first one after the teleport can be slow)
     if dt == 30 then
       encendido = emu.read(DIR.objFlag, W) == 1 and r16('tiempoInterruptores') > 0
       emu.writeWord(DIR.tiempoInterruptores, 2, W); fase = 103; t = frame
@@ -53,7 +53,7 @@ emu.addEventCallback(function()
     if dt > 5 and cerrarDialogo(dt) then bit(12, encendido and apagado); fase = 104; t = frame end
   elseif fase == 104 then -- the three switches in a row: the barrier opens
     if dt == 1 then ponerHeroe(64, 66, 1, 0) elseif dt == 40 then ponerHeroe(432, 66, 1, 0) elseif dt == 80 then ponerHeroe(48, 402, 1, 0) end
-    if dt == 3 or dt == 43 or dt == 83 then entrada = {b = true} end
+    if dt == 3 or dt == 4 or dt == 43 or dt == 44 or dt == 83 or dt == 84 then entrada = {b = true} end
     if dt > 83 and r8('dialogoActivo') == 1 then
       bit(13, vioBarrera and (r16('eventos') & EV_BARRERA) ~= 0)
       fase = 105; t = frame

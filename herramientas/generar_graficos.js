@@ -1066,17 +1066,26 @@ SNES.guardarPNG(path.join(SALIDA, 'vista_sprites.png'), hoja, ARTE.COLORES, 0, 0
 // same offsets as dibujar() in main.c (to fine-tune how the sword sits in the hand)
 {
   // the sword offsets are read from main.c, so this preview follows any change there
-  const leer = (n) => fs.readFileSync(path.join(__dirname, '..', 'src', 'main.c'), 'utf8').match(new RegExp(n + '\\[8\\] = \\{([^}]*)\\}'))[1].split(',').map(Number);
+  const leer = (n, k = 8) => fs.readFileSync(path.join(__dirname, '..', 'src', 'main.c'), 'utf8').match(new RegExp(n + '\\[' + k + '\\] = \\{([^}]*)\\}'))[1].split(',').map(Number);
   const angX = leer('angX'), angY = leer('angY');
   const espadaDY = leer('espadaDY');
+  const barrido = leer('barrido', 12), preparar = leer('preparar', 4);
+  const alcance = leer('alcancePinchazo', 'DURACION_PINCHAZO');
   const tileEspada = [320, 322, 352, 354, 324, 326, 356, 358];
-  const barrido = [1, 2, 3, 7, 6, 5, 7, 0, 1, 5, 4, 3];
   const CW = 64, CH = 72, HX = 24, HY = 32;
   const filas = [];
   // a sprite: tile of the common sheet, size, flip (1 horizontal, 2 vertical), order (lower = on top)
   const spr = (tile, x, y, tam, volteo, orden) => ({ tile, x, y, tam, volteo, orden });
   const heroe = (f, volteado) => spr(Math.floor(f / 4) * 64 + (f % 4) * 4, HX - 8, HY - 14, 32, volteado ? 1 : 0, 40);
-  const espada = (a) => spr(tileEspada[a], HX + angX[a], HY + angY[a] + espadaDY[a], 16, 0, a >= 5 ? 44 : 36);
+  const espadaEn = (a, x, y) => spr(tileEspada[a], x, y + espadaDY[a], 16, 0, a >= 5 ? 44 : 36);
+  const espada = (a) => espadaEn(a, HX + angX[a], HY + angY[a]);
+  // the shield on the left arm (as in dibujar): in front (slot 24) or behind (176)
+  const escudo = (dir, vol, alzado) => {
+    if (dir === 0) return spr(292, HX + (alzado ? 0 : 7), HY + (alzado ? 1 : -2), 16, 0, 24);
+    if (dir === 1) return spr(292, HX + (alzado ? 0 : -7), HY - (alzado ? 15 : 4), 16, 0, 176);
+    const x = alzado ? 8 : 2;
+    return spr(294, HX + (vol ? -x : x), HY - 2, 16, vol, 24);
+  };
   const tajo = (dir, volteado) => {
     const n = dir === 2 ? (volteado ? 4 : 0) : dir === 0 ? 2 : 6;
     const x = HX + 8 + angX[n] - 16, y = HY + 2 + angY[n] - 16;
@@ -1088,21 +1097,22 @@ SNES.guardarPNG(path.join(SALIDA, 'vista_sprites.png'), hoja, ARTE.COLORES, 0, 0
   for (const [dir, vol] of dirs) {
     const base = dir === 0 ? 0 : dir === 1 ? 3 : vol ? 9 : 6;
     const fila = [];
+    // the swing (the second blow of the combo; on its own it starts with the wind-up)
     for (const t of [0, 5, 8, 11]) {
-      const a = t < 4 ? [0, 0, 5, 7][base / 3] : t < 7 ? barrido[base] : t < 10 ? barrido[base + 1] : barrido[base + 2];
-      const c = [heroe((t < 4 ? 12 : 9) + dir, vol), espada(a)];
+      const a = t < 4 ? preparar[base / 3] : t < 7 ? barrido[base] : t < 10 ? barrido[base + 1] : barrido[base + 2];
+      const c = [heroe((t < 4 ? 12 : 9) + dir, vol), espada(a), escudo(dir, vol, false)];
       if (t >= 4 && t < 10) c.push(...tajo(dir, vol));
       fila.push(c);
     }
-    // shield on the arm, raised, and the bow
-    for (const arriba of [0, 1]) {
-      const c = [heroe(dir * 3, vol)];
-      if (dir === 0) c.push(spr(292, HX + (arriba ? 0 : 7), HY + (arriba ? 1 : -2), 16, 0, 36));
-      else if (dir === 1) c.push(spr(292, HX + (arriba ? 0 : -7), HY - (arriba ? 15 : 4), 16, 0, 44));
-      else { const x = arriba ? 8 : 2; c.push(spr(294, HX + (vol ? -x : x), HY - 2, 16, vol, 36)); }
-      fila.push(c);
+    // the stab: pulled back and thrust
+    for (const t of [0, 4]) {
+      const d = alcance[t], a = dir === 0 ? 2 : dir === 1 ? 6 : vol ? 4 : 0;
+      const x = dir === 0 ? HX - 4 : dir === 1 ? HX + 4 : HX + (vol ? -d : d), y = dir === 0 ? HY + d : dir === 1 ? HY - d : HY;
+      fila.push([heroe((t < 2 ? 12 : 9) + dir, vol), espadaEn(a, x, y), escudo(dir, vol, false)]);
     }
-    const c = [heroe(9 + dir, vol)];
+    // the shield raised (R, or running), and the bow
+    fila.push([heroe(dir * 3, vol), escudo(dir, vol, true)]);
+    const c = [heroe(9 + dir, vol), escudo(dir, vol, false)];
     if (dir === 0) c.push(spr(296, HX, HY + 4, 16, 0, 36), spr(266, HX + 1, HY + 5, 16, 0, 168));
     else if (dir === 1) c.push(spr(296, HX, HY - 17, 16, 2, 44), spr(266, HX + 1, HY - 17, 16, 2, 168));
     else c.push(spr(298, HX + (vol ? -9 : 9), HY - 3, 16, vol, 36), spr(264, HX + (vol ? -10 : 10), HY - 3, 16, vol, 168));
@@ -1113,7 +1123,7 @@ SNES.guardarPNG(path.join(SALIDA, 'vista_sprites.png'), hoja, ARTE.COLORES, 0, 0
   const giro = [];
   for (let a = 0; a < 8; a++) {
     const dir = (a === 0 || a === 4) ? 2 : a < 4 ? 0 : 1;
-    const c = [heroe(9 + dir, a === 4), espada(a)];
+    const c = [heroe(9 + dir, a === 4), espada(a), escudo(dir, a === 4, false)];
     if (!(a & 1)) c.push(...tajo(dir, a === 4));
     giro.push(c);
   }

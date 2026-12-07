@@ -39,11 +39,12 @@ emu.addEventCallback(function()
     -- 3) normal attack facing down with an enemy just below
     emu.write(DIR.direccion, 0, W); emu.write(DIR.volteado, 0, W)
     if dt == 2 then enemigo(0, emu.readWord(DIR.heroeX, W), emu.readWord(DIR.heroeY, W) + 20) end
-    if dt == 4 then entrada = {b = true} end
-    if dt >= 5 and dt <= 20 then local a = emu.read(DIR.anguloEspada, W); if a ~= 255 then angulos[a] = true end end
-    if dt == 30 then
+    if dt == 4 then entrada = {b = true} end -- a stab, and B again: the swing follows (combo)
+    if dt == 10 then entrada = {b = true} end
+    if dt >= 5 and dt <= 28 then local a = emu.read(DIR.anguloEspada, W); if a ~= 255 then angulos[a] = true end end
+    if dt == 34 then
       local distintos = 0; for _ in pairs(angulos) do distintos = distintos + 1 end
-      bit(3, emu.read(DIR.enemVida, W) == 2)
+      bit(3, emu.read(DIR.enemVida, W) <= 2)
       bit(4, distintos >= 3)
       quitarEnemigos(); fase = 3; t = frame
     end

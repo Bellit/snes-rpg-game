@@ -7,7 +7,7 @@ local W = emu.memType.snesWorkRam
 local ZONA_ALDEA, ZONA_HERRERIA = 1, 9
 local EV_DIANA = 0x8000
 local frame, res, fase, t, entrada = 0, 0, 0, 0, nil
-local vidaAntes, empujado, disparo = 0, false, false
+local vidaAntes, empujado, disparo, aturdido = 0, false, false, false
 local function bit(n, c) if c then res = res | (1 << n) end end
 local function r8(n) return emu.read(DIR[n], W) end
 local function r16(n) return emu.readWord(DIR[n], W) end
@@ -17,6 +17,10 @@ local function cerrarDialogo(dt) if r8('dialogoActivo') == 1 then if dt % 16 < 2
 local function escarabajoDelante(x, y) -- the first enemy, alive, right below the hero
   emu.write(DIR.enemEstado, 1, W); emu.writeWord(DIR.enemX, x, W); emu.writeWord(DIR.enemY, y, W)
   emu.write(DIR.enemInv, 0, W); emu.write(DIR.enemEmpuje, 0, W); emu.write(DIR.enemAturdido, 0, W)
+end
+local function esquirla() -- a shard 60 px to the east, flying west at 2 px per frame
+  emu.writeWord(DIR.esqX, 300 * 4, W); emu.writeWord(DIR.esqY, 128 * 4, W); emu.write(DIR.esqVX, 0xF8, W); emu.write(DIR.esqVY, 0, W)
+  emu.write(DIR.esqDevuelta, 0, W); emu.write(DIR.esqVida, 100, W)
 end
 local function comprar(dt, x) -- the shelf above (x, 164): A opens it, A buys
   if dt == 1 then ponerHeroe(x, 164, 1, 0) end
@@ -56,12 +60,23 @@ emu.addEventCallback(function()
     if dt == 40 then bit(2, empujado and r8('vida') == vidaAntes) end
     if dt == 44 then escarabajoDelante(248, 162) end -- without the shield it hurts
     if dt == 70 then bit(3, r8('vida') < vidaAntes); emu.write(DIR.vida, vidaAntes, W); siguiente() end
-  elseif fase == 3 then -- reinforced shield: R + B, a bash that stuns
-    if dt == 1 then emu.write(DIR.extras, 7, W); ponerHeroe(248, 150, 0, 0) end
-    if dt >= 2 and dt < 30 then entrada = {r = true} end
-    if dt == 6 then escarabajoDelante(248, 166) end
-    if dt == 7 or dt == 8 then entrada = {r = true, b = true} end
-    if dt == 14 then bit(4, r8('enemAturdido') > 0 and r8('embestida') > 0); siguiente() end
+  elseif fase == 3 then -- running with the shield into a beetle: it's knocked away, stunned
+    if dt == 1 then emu.write(DIR.extras, 7, W); ponerHeroe(240, 120, 2, 0) end
+    if dt == 3 then escarabajoDelante(300, 120) end
+    if dt == 4 or dt == 5 then entrada = {right = true} end
+    if dt >= 8 and dt < 40 then entrada = {right = true} end
+    if dt > 8 and dt < 45 and r8('enemAturdido') > 0 then aturdido = true end
+    if dt == 45 then bit(4, aturdido and r8('corriendo') == 0) end
+    -- a shard flying at you: the shield raised just in time sends it back
+    if dt == 50 then emu.write(DIR.enemEstado, 3, W); ponerHeroe(240, 120, 2, 0) end
+    if dt == 52 then esquirla() end
+    if dt >= 66 and dt < 82 then entrada = {r = true} end
+    if dt == 82 then local vx = emu.read(DIR.esqVX, W); bit(9, emu.read(DIR.esqDevuelta, W) == 1 and vx > 0 and vx < 128) end
+    -- raised long before, it only stops it
+    if dt == 86 then emu.write(DIR.esqVida, 0, W); ponerHeroe(240, 120, 2, 0) end
+    if dt == 90 then esquirla() end
+    if dt >= 86 and dt < 120 then entrada = {r = true} end
+    if dt == 120 then bit(10, emu.read(DIR.esqVida, W) == 0 and emu.read(DIR.esqDevuelta, W) == 0); siguiente() end
   elseif fase == 4 then -- without anything, to the village
     if dt == 1 then emu.write(DIR.extras, 0, W); emu.write(DIR.flechas, 0, W); ponerHeroe(248, 24, 1, 0) end
     entrada = {up = true}
