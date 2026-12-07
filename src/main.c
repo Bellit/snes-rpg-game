@@ -150,8 +150,17 @@ extern char gfx_titulo, gfx_titulo_end, map_titulo, map_titulo_end, pal_titulo, 
 #define TILE_LUCIERNAGA 328
 #define TILE_LLAVE 330
 #define TILE_CORAZONCITO 360
-#define TILE_CRISTAL 362
-#define TILE_ROCIO 332
+#define TILE_CRISTAL 428 // the Amber Light (sanctuary sheet, palette 3)
+#define TILE_ROCIO 396 // the Dew Light (pond sheet, palette 4)
+#define TILE_TAJO_ABAJO 256 // trail of the swing in 16x16 pieces: down 256 258, up 260 262, side 288 290
+#define TILE_TAJO_ARRIBA 260
+#define TILE_TAJO_LADO 288
+#define TILE_ESCUDO_HEROE 292 // shield of oak: front, side (+2)
+#define TILE_ESCUDO_REFORZADO 332 // reinforced: front 332, side 362
+#define TILE_ESCUDO_REFORZADO_LADO 362
+#define TILE_FLECHA 264 // arrow pointing right; pointing down +2
+#define TILE_ARCO 296 // bow held across; held up (side) +2
+#define TILE_DIANA 392 // forest: the target (hit +2)
 #define TILE_BRAZALETE 334
 #define TILE_MONEDA 364
 #define TILE_SAQUITO 366 // material pouch
@@ -245,7 +254,10 @@ const u16 tileLuz[4] = {456, 458, 488, 490}; // the four Lights going back to th
 #define SPR_ESQUIRLA 124 // 6: 124..144
 #define SPR_POLVO 148 // 2: 148, 152
 #define SPR_BRILLO 156 // 2: 156, 160
-#define NUM_SPRITES 164
+#define SPR_TAJO2 164 // second piece of the trail
+#define SPR_FLECHA 168
+#define SPR_FLECHA_HUD 172
+#define NUM_SPRITES 176
 #define SPR_LUZ 52 // fireflies on the title (they use the enemy and villager slots)
 
 // ---- hero and combat
@@ -287,6 +299,7 @@ const u16 tileLuz[4] = {456, 458, 488, 490}; // the four Lights going back to th
 #define PREMIO_CORAZON 0
 #define PREMIO_MONEDA 1
 #define PREMIO_MATERIAL 2
+#define PREMIO_FLECHAS 3 // a few arrows (only if you have the bow)
 #define VALOR_MONEDA 5
 #define MONEDAS_TOPE 999
 
@@ -332,6 +345,7 @@ const char *const nombreArmadura[3] = {"TUNICA", "COTA DE CUERO", "COTA CAPARAZO
 #define EV_MISION 0x2000 // Odo asked you to scare off the frogs
 #define EV_MISION_HECHA 0x4000 // and gave you the reward
 #define EV_EPISODIO2 0x1FFF // episodes 1 and 2 (to start directly at episode 3)
+#define EV_DIANA 0x8000 // the target of the forest pond: hit (a heart)
 // Episode 3 events: bits of 'eventos2' (the objects of zones 11-14 use them)
 #define EV2_LINTERNA 0x0001
 #define EV2_RELOJ 0x0002 // the sundial opened the sun door
@@ -400,6 +414,7 @@ const char *const nombreArmadura[3] = {"TUNICA", "COTA DE CUERO", "COTA CAPARAZO
 #define OBJ_MURAL 17 // painting on the wall: A reads it (only with the lantern); objEvento = which one
 #define OBJ_MURO_FALSO 18 // looks like a wall; the lantern reveals the passage
 #define OBJ_CONGELADO 19 // a villager frozen in the light (objEvento: 0 Marta, 1 Bram)
+#define OBJ_DIANA 21 // an old target: an arrow in it and something falls (forest pond)
 #define OBJ_HABITANTE 20 // someone in Velaluna (objEvento: 0 Nyra, 1 Pip, 2 Ilse)
 const u8 habFot[5] = {24, 25, 26, 26, 28}; // (3 Marta and 4 Bram: Brezal at dawn)
 const u8 habPal[5] = {4, 5, 3, 1, 3}; // PAL_ZONA4, PAL_PIP, PAL_ZONA3, PAL_ZONA1, PAL_ZONA3
@@ -492,7 +507,7 @@ const u8 enemZonaTipo[NUM_ZONAS * 4] = {0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0
 
 // Objects: type, position (collision box) and event that marks them as used
 const u8 objZonaTipo[NUM_ZONAS * 6] = {
-    0, 0, 0, 0, 0, 0, // forest
+    OBJ_DIANA, 0, 0, 0, 0, 0, // forest: the target on the islet of the pond
     0, 0, 0, 0, 0, 0, // village
     OBJ_COFRE, OBJ_PUERTA, 0, 0, 0, 0, // cave
     OBJ_CRISTAL, OBJ_PIP, 0, 0, 0, 0, // sanctuary
@@ -501,7 +516,7 @@ const u8 objZonaTipo[NUM_ZONAS * 6] = {
     OBJ_CRISTAL, 0, 0, 0, 0, 0, // pond
     OBJ_INTERRUPTOR, OBJ_INTERRUPTOR, OBJ_INTERRUPTOR, OBJ_BARRERA, OBJ_COFRE, OBJ_COFRE, // gallery
     OBJ_PESCADOR, OBJ_ZARZA, OBJ_ZARZA, OBJ_ZARZA, 0, 0, // marsh
-    OBJ_ESTANTE, OBJ_ESTANTE, 0, 0, 0, 0, // forge: the shelves (objEvento = item of the shop)
+    OBJ_ESTANTE, OBJ_ESTANTE, OBJ_ESTANTE, OBJ_ESTANTE, OBJ_ESTANTE, 0, // forge: the shelves (objEvento = item of the shop)
     0, 0, 0, 0, 0, 0, // inn
     0, 0, 0, 0, 0, 0, // slope
     OBJ_GNOMON, OBJ_PIEDRA_SOL, OBJ_PIEDRA_SOL, OBJ_PIEDRA_SOL, OBJ_PUERTA_SOL, OBJ_COFRE, // ruins
@@ -522,25 +537,25 @@ const u8 objZonaTipo[NUM_ZONAS * 6] = {
     0, 0, 0, OBJ_BLOQUE, OBJ_REJA, 0, // tower: the block and the grille of the stairs
     0, 0, 0, 0, 0, 0, // summit
     OBJ_HABITANTE, OBJ_HABITANTE, OBJ_HABITANTE, OBJ_HABITANTE, 0, 0}; // Brezal at dawn: Nyra, Pip, Marta and Bram
-const s16 objZonaX[NUM_ZONAS * 6] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 416, 240, 0, 0, 0, 0, 240, 192, 0, 0, 0, 0,
+const s16 objZonaX[NUM_ZONAS * 6] = {104, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 416, 240, 0, 0, 0, 0, 240, 192, 0, 0, 0, 0,
                                      200, 0, 0, 0, 0, 0, 448, 240, 0, 0, 0, 240, 240, 0, 0, 0, 0, 0,
-                                     64, 432, 48, 256, 248, 432, 176, 272, 272, 16, 0, 0, 160, 192, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                                     64, 432, 48, 256, 248, 432, 176, 272, 272, 16, 0, 0, 160, 192, 224, 256, 176, 0, 0, 0, 0, 0, 0, 0,
                                      0, 0, 0, 0, 0, 0, 240, 320, 248, 160, 240, 448, 136, 360, 128, 128, 0, 0, 240, 0, 0, 0, 0, 0,
                                      64, 432, 0, 0, 0, 0, 240, 0, 0, 0, 0, 0, 128, 368, 0, 0, 0, 0, 416, 368, 0, 0, 0, 0,
                                      0, 0, 0, 0, 0, 0, 192, 304, 248, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
                                      208, 288, 80, 384, 240, 0, 240, 208, 288, 0, 0, 0, 128, 384, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
                                      0, 0, 0, 96, 240, 0, 0, 0, 0, 0, 0, 0, 208, 240, 272, 304, 0, 0};
-const s16 objZonaY[NUM_ZONAS * 6] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 224, 192, 0, 0, 0, 0, 96, 112, 0, 0, 0, 0,
+const s16 objZonaY[NUM_ZONAS * 6] = {192, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 224, 192, 0, 0, 0, 0, 96, 112, 0, 0, 0, 0,
                                      128, 0, 0, 0, 0, 0, 208, 160, 0, 0, 0, 64, 80, 0, 0, 0, 0, 0,
-                                     48, 48, 384, 112, 48, 384, 96, 336, 192, 288, 0, 0, 144, 144, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                                     48, 48, 384, 112, 48, 384, 96, 336, 192, 288, 0, 0, 144, 144, 144, 144, 144, 0, 0, 0, 0, 0, 0, 0,
                                      0, 0, 0, 0, 0, 0, 272, 272, 352, 272, 176, 272, 64, 64, 320, 384, 0, 0, 96, 0, 0, 0, 0, 0,
                                      352, 176, 0, 0, 0, 0, 96, 0, 0, 0, 0, 0, 216, 216, 0, 0, 0, 0, 128, 128, 0, 0, 0, 0,
                                      0, 0, 0, 0, 0, 0, 224, 224, 176, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
                                      368, 368, 176, 256, 64, 0, 48, 352, 352, 0, 0, 0, 112, 96, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
                                      0, 0, 0, 272, 32, 0, 0, 0, 0, 0, 0, 0, 224, 240, 224, 240, 0, 0};
-const u16 objZonaEvento[NUM_ZONAS * 6] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, EV_COFRE_CORAZON, EV_PUERTA, 0, 0, 0, 0, EV_LUZ_AMBAR, EV_PIP, 0, 0, 0, 0,
+const u16 objZonaEvento[NUM_ZONAS * 6] = {EV_DIANA, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, EV_COFRE_CORAZON, EV_PUERTA, 0, 0, 0, 0, EV_LUZ_AMBAR, EV_PIP, 0, 0, 0, 0,
                                           0, 0, 0, 0, 0, 0, EV_BRAZALETE, EV_PLACA, 0, 0, 0, EV_NYRA, EV_LUZ_ROCIO, 0, 0, 0, 0, 0,
-                                          0, 0, 0, EV_BARRERA, EV_COFRE_LLAVE, EV_COFRE_GALERIA, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                                          0, 0, 0, EV_BARRERA, EV_COFRE_LLAVE, EV_COFRE_GALERIA, 0, 0, 0, 0, 0, 0, 0, 1, 4, 5, 6, 0, 0, 0, 0, 0, 0, 0,
                                           0, 0, 0, 0, 0, 0, 0, 0, 1, 2, EV2_RELOJ, EV2_LINTERNA, 1, 2, 0, EV2_COFRE_OSCURO, 0, 0, EV2_LUZ_PIEDRA, 0, 0, 0, 0, 0,
                                           EV2_BOTAS, EV2_COFRE_SENDERO, 0, 0, 0, 0, EV2_LUZ_VIENTO, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
                                           0, 0, 0, 0, 0, 0, 0, 1, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
@@ -594,6 +609,8 @@ const s8 angY[8] = {0, 10, 14, 10, 0, -10, -14, -10};
 const s8 espadaDY[8] = {-1, -3, -4, -3, -1, -2, -5, -2}; // upwards a bit higher: the blade shows above the head
 // Swing of the normal attack: 3 angles for each direction (down, up, right, left)
 const u8 barrido[12] = {1, 2, 3, 7, 6, 5, 7, 0, 1, 5, 4, 3};
+// Wind-up before the swing (down, up, right, left): to the side the sword goes back over the shoulder
+const u8 preparar[4] = {0, 0, 5, 7};
 // Speed of the shards at each angle, in quarters of a pixel per frame
 const s8 velX[8] = {8, 6, 0, -6, -8, -6, 0, 6};
 const s8 velY[8] = {0, 6, 8, 6, 0, -6, -8, -6};
@@ -669,6 +686,16 @@ u8 musicaActual;
 u16 monedas;
 u8 material[NUM_MATERIALES];
 u8 armas, armaduras, arma, armadura; // owned (bits) and equipped (index)
+u8 extras, flechas; // shield and bow (bits EXTRA_*), arrows left
+#define EXTRA_ESCUDO 1
+#define EXTRA_ESCUDO2 2 // reinforced by Bram: shield bash
+#define EXTRA_ARCO 4
+#define MAX_FLECHAS 50
+u8 escudoArriba, embestida, arcoTiempo; // R held; the shield bash; the pose of the shot
+s16 flechaX, flechaY; // the arrow in flight (its centre)
+s8 flechaVX, flechaVY;
+u8 flechaVida, flechaTile, flechaVolteo;
+u8 enemAturdido[MAX_ENEMIGOS]; // stunned by a shield bash
 u8 ranas; // frogs scared off for Odo
 u8 enemPremio[MAX_ENEMIGOS]; // what each defeated enemy left on the floor
 
@@ -1117,6 +1144,7 @@ u8 escribirNumero(u8 x, u8 y, u16 v)
 u16 hudMapa[32];
 u8 hudSucio;
 u16 hudMonedas; // value shown (0xFFFF = redraw)
+u8 hudFlechas; // arrows shown (255 = redraw)
 
 void hudBorrar(void)
 {
@@ -1125,6 +1153,7 @@ void hudBorrar(void)
         hudMapa[x] = 0;
     hudSucio = 1;
     hudMonedas = 0xFFFF;
+    hudFlechas = 255;
 }
 
 void hudSubir(void)
@@ -1137,16 +1166,25 @@ void hudActualizar(void)
 {
     u8 k;
     u16 v;
-    if (monedas == hudMonedas)
-        return;
-    hudMonedas = monedas;
-    v = monedas;
-    for (k = 0; k < 3; k++) // 3 digits, right-aligned at columns 28-30
+    if (monedas != hudMonedas)
     {
-        hudMapa[30 - k] = (k == 0 || v) ? ENTRADA(TXT_TRANSPARENTES + 26 + v % 10, 2) : 0;
-        v /= 10;
+        hudMonedas = monedas;
+        v = monedas;
+        for (k = 0; k < 3; k++) // 3 digits, right-aligned at columns 28-30
+        {
+            hudMapa[30 - k] = (k == 0 || v) ? ENTRADA(TXT_TRANSPARENTES + 26 + v % 10, 2) : 0;
+            v /= 10;
+        }
+        hudSucio = 1;
     }
-    hudSucio = 1;
+    k = (extras & EXTRA_ARCO) ? flechas : 254; // 254: no bow, no counter
+    if (k != hudFlechas)
+    {
+        hudFlechas = k;
+        hudMapa[22] = k < 254 ? ENTRADA(TXT_TRANSPARENTES + 26 + k / 10, 2) : 0; // columns 22-23
+        hudMapa[23] = k < 254 ? ENTRADA(TXT_TRANSPARENTES + 26 + k % 10, 2) : 0;
+        hudSucio = 1;
+    }
 }
 
 // dialogos.bin: table of offsets (2 bytes per dialogue) followed by the texts.
@@ -1155,6 +1193,8 @@ void hudActualizar(void)
 // Talking or a menu interrupts the sword: nothing is left floating next to the hero
 void soltarEspada(void)
 {
+    escudoArriba = 0;
+    arcoTiempo = 0;
     ataque = 0;
     giro = 0;
     carga = 0;
@@ -1274,7 +1314,7 @@ void subirEquipo(void)
 }
 
 // Saved game in the battery SRAM (only at Marta's inn)
-#define PARTIDA_TAM 24 // format 3 (format 2, without eventos3, had 22)
+#define PARTIDA_TAM 26 // format 4 (format 3, without the shield and the bow, had 24; format 2, without eventos3, 22)
 u8 partida[PARTIDA_TAM];
 
 void guardarPartida(void)
@@ -1282,7 +1322,7 @@ void guardarPartida(void)
     u8 k, suma;
     partida[0] = 'B';
     partida[1] = 'R';
-    partida[2] = 3; // format version
+    partida[2] = 4; // format version
     partida[3] = episodio;
     partida[4] = eventos & 255;
     partida[5] = eventos >> 8;
@@ -1301,6 +1341,8 @@ void guardarPartida(void)
     partida[20] = eventos2 >> 8;
     partida[21] = eventos3 & 255;
     partida[22] = eventos3 >> 8;
+    partida[23] = extras;
+    partida[24] = flechas;
     suma = 0;
     for (k = 0; k < PARTIDA_TAM - 1; k++)
         suma += partida[k];
@@ -1313,9 +1355,9 @@ u8 hayPartida(void)
 {
     u8 k, suma, tam;
     consoleLoadSram(partida, PARTIDA_TAM);
-    if (partida[0] != 'B' || partida[1] != 'R' || (partida[2] != 2 && partida[2] != 3))
+    if (partida[0] != 'B' || partida[1] != 'R' || partida[2] < 2 || partida[2] > 4)
         return 0;
-    tam = partida[2] == 2 ? 22 : PARTIDA_TAM;
+    tam = partida[2] == 2 ? 22 : partida[2] == 3 ? 24 : PARTIDA_TAM;
     suma = 0;
     for (k = 0; k < tam - 1; k++)
         suma += partida[k];
@@ -1339,6 +1381,8 @@ void cargarPartida(void)
     llaves = partida[18];
     eventos2 = partida[19] | (partida[20] << 8);
     eventos3 = partida[2] >= 3 ? partida[21] | (partida[22] << 8) : 0;
+    extras = partida[2] >= 4 ? partida[23] : 0;
+    flechas = partida[2] >= 4 ? partida[24] : 0;
 }
 
 void ganarMonedas(u16 n)
@@ -1362,10 +1406,13 @@ u8 menuActivo, menuCursor, menuItem;
 const char *menuAviso; // message in the help line (0 = the usual help)
 
 // Shop: price in coins and materials (caparazón, cristal, piel, espora) of each item
-#define NUM_TIENDA 4
-const char *const textoTienda[NUM_TIENDA] = {"ESPADA DE HIERRO", "COTA DE CUERO", "FORJA: ESPADA CUARZO", "FORJA: COTA CAPARAZON"};
-const u8 precioTienda[NUM_TIENDA] = {60, 40, 20, 20};
-const u8 recetaTienda[NUM_TIENDA * 4] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 0, 0, 4, 0, 4, 2};
+// (0 and 1, 4 to 6: shelves; 2, 3 and 7: Bram forges them)
+#define NUM_TIENDA 8
+const char *const textoTienda[NUM_TIENDA] = {"ESPADA DE HIERRO", "COTA DE CUERO", "FORJA: ESPADA CUARZO", "FORJA: COTA CAPARAZON", "ESCUDO DE ROBLE", "ARCO Y 20 FLECHAS", "10 FLECHAS", "FORJA: ESCUDO REFORZADO"};
+const u8 precioTienda[NUM_TIENDA] = {60, 40, 20, 20, 40, 50, 10, 30};
+const u8 recetaTienda[NUM_TIENDA * 4] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 0, 0, 4, 0, 4, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 2, 0, 0};
+const u8 forjaItem[3] = {2, 3, 7}; // what Bram forges
+const u16 iconoEstante[7] = {384, 386, 0, 0, 416, 418, 388}; // what is drawn on each shelf
 const char *const nombreMaterial[NUM_MATERIALES] = {"CAPARAZON", "CRISTAL", "PIEL", "ESPORA"};
 
 void menuLimpiarFila(u8 fila)
@@ -1397,6 +1444,14 @@ u8 tieneItem(u8 item)
         return (armaduras >> ARMADURA_CUERO) & 1;
     if (item == 2)
         return (armas >> ARMA_CUARZO) & 1;
+    if (item == 4)
+        return extras & EXTRA_ESCUDO;
+    if (item == 5)
+        return (extras & EXTRA_ARCO) != 0;
+    if (item == 6) // arrows: there are always more (while your quiver isn't full)
+        return flechas + 10 > MAX_FLECHAS;
+    if (item == 7)
+        return (extras & EXTRA_ESCUDO2) != 0;
     return (armaduras >> ARMADURA_CAPARAZON) & 1;
 }
 
@@ -1428,26 +1483,25 @@ void dibujarMenu(void)
         }
         escribirCaja(3, FILA_MENU + 5, menuAviso ? menuAviso : "CRUCETA: CAMBIAR EQUIPO");
     }
-    else if (menuActivo == MENU_TIENDA) // Bram's forge: items 2 and 3 of the shop
+    else if (menuActivo == MENU_TIENDA) // Bram's forge: items 2, 3 and 7 of the shop
     {
         escribirCaja(2, FILA_MENU, "FORJA DE BRAM");
         x = escribirCaja(18, FILA_MENU, "MONEDAS ");
         escribirNumero(x, FILA_MENU, monedas);
-        for (k = 0; k < 2; k++)
+        for (k = 0; k < 3; k++)
         {
             if (k == menuCursor)
                 cajaPoner(2, FILA_MENU + 1 + k, ENTRADA(letraTile['>' - 32], 1));
-            escribirCaja(3, FILA_MENU + 1 + k, textoTienda[2 + k]);
-            if (tieneItem(2 + k))
+            escribirCaja(3, FILA_MENU + 1 + k, textoTienda[forjaItem[k]]);
+            if (tieneItem(forjaItem[k]))
                 escribirCaja(27, FILA_MENU + 1 + k, "-");
             else
-                escribirNumero(27, FILA_MENU + 1 + k, precioTienda[2 + k]);
+                escribirNumero(27, FILA_MENU + 1 + k, precioTienda[forjaItem[k]]);
         }
-        escribirCaja(3, FILA_MENU + 3, "NECESITA:");
-        escribirReceta(3, FILA_MENU + 4, 2 + menuCursor);
+        escribirReceta(3, FILA_MENU + 4, forjaItem[menuCursor]);
         if (menuAviso)
             escribirCaja(3, FILA_MENU + 5, menuAviso);
-        else if (tieneItem(2 + menuCursor))
+        else if (tieneItem(forjaItem[menuCursor]))
             escribirCaja(3, FILA_MENU + 5, "YA LO TIENES");
         else
             escribirCaja(3, FILA_MENU + 5, "A: FORJAR   B: SALIR");
@@ -1517,7 +1571,19 @@ void comprar(u8 item)
     u8 m;
     if (tieneItem(item))
     {
-        menuAviso = "YA LO TIENES";
+        menuAviso = item == 6 ? "NO TE CABEN MAS" : "YA LO TIENES";
+        return;
+    }
+    if (item == 6 && !(extras & EXTRA_ARCO))
+    {
+        menuAviso = "PRIMERO NECESITAS UN ARCO";
+        sfx(SFX_DANO);
+        return;
+    }
+    if (item == 7 && !(extras & EXTRA_ESCUDO))
+    {
+        menuAviso = "PRIMERO NECESITAS UN ESCUDO";
+        sfx(SFX_DANO);
         return;
     }
     if (monedas < precioTienda[item])
@@ -1536,6 +1602,23 @@ void comprar(u8 item)
     monedas -= precioTienda[item];
     for (m = 0; m < NUM_MATERIALES; m++)
         material[m] -= recetaTienda[item * 4 + m];
+    if (item >= 4) // the shield, the bow and the arrows
+    {
+        if (item == 4)
+            extras |= EXTRA_ESCUDO;
+        else if (item == 5)
+        {
+            extras |= EXTRA_ARCO;
+            flechas = 20;
+        }
+        else if (item == 6)
+            flechas += 10;
+        else
+            extras |= EXTRA_ESCUDO2;
+        sfx(SFX_COFRE);
+        menuAviso = item == 7 ? "BRAM LO FORJA PARA TI" : item == 6 ? "HECHO. 10 FLECHAS MAS" : "HECHO. YA ES TUYO";
+        return;
+    }
     // you put it on straight away
     if (item == 0)
         arma = ARMA_HIERRO;
@@ -1558,7 +1641,7 @@ void actualizarMenu(void)
 {
     u8 opciones, cambio;
     cambio = 0;
-    opciones = 2;
+    opciones = menuActivo == MENU_TIENDA ? 3 : 2;
     if (padPulsado & KEY_UP)
     {
         menuCursor = menuCursor ? menuCursor - 1 : opciones - 1;
@@ -1584,7 +1667,7 @@ void actualizarMenu(void)
     {
         if (menuActivo == MENU_TIENDA)
         {
-            comprar(2 + menuCursor);
+            comprar(forjaItem[menuCursor]);
             cambio = 1;
         }
         else if (menuActivo == MENU_COMPRA)
@@ -1594,11 +1677,12 @@ void actualizarMenu(void)
                 cerrarMenu();
                 return;
             }
+            menuAviso = 0;
             comprar(menuItem);
-            if (tieneItem(menuItem)) // bought: the shelf is left empty
+            if (tieneItem(menuItem) || (menuItem == 6 && menuAviso && menuAviso[0] == 'H')) // bought (the shelf is left empty; the arrows always have more)
             {
                 cerrarMenu();
-                abrirDialogo(menuItem == 0 ? DIALOGO_COMPRA_ESPADA : DIALOGO_COMPRA_COTA, ACC_NADA);
+                abrirDialogo(menuItem == 0 ? DIALOGO_COMPRA_ESPADA : menuItem == 1 ? DIALOGO_COMPRA_COTA : menuItem == 4 ? DIALOGO_COMPRA_ESCUDO : menuItem == 5 ? DIALOGO_COMPRA_ARCO : DIALOGO_COMPRA_FLECHAS, ACC_NADA);
                 return;
             }
             cambio = 1;
@@ -1637,6 +1721,7 @@ void reiniciarEnemigo(u8 n)
     enemDir[n] = 0;
     enemInv[n] = 0;
     enemEmpuje[n] = 0;
+    enemAturdido[n] = 0;
     enemTiempo[n] = n * 29 + (aleatorio() & 15); // out of step with the others
 }
 
@@ -2064,6 +2149,12 @@ void cargarDatosZona(void)
 }
 
 void dibujar(void);
+u8 enemDormido(u8 n);
+u8 jefeEnCombate(void);
+u8 ladoCorvin(void);
+void golpearDesdeHeroe(u8 n, u8 danio, s16 fuerza);
+void tocarObjeto(u8 n);
+void golpearJefe(u8 danio);
 
 // Fade to black, change zone and fade back in
 void cambiarZona(u8 nueva, s16 x, s16 y)
@@ -2109,6 +2200,9 @@ void cambiarZona(u8 nueva, s16 x, s16 y)
     empuje = 0;
     corriendo = 0;
     salto = 0;
+    flechaVida = 0;
+    arcoTiempo = 0;
+    escudoArriba = 0;
     noche = 0; // every zone starts at dusk
     paletaSucia = 0;
     cargarDatosZona();
@@ -2230,6 +2324,8 @@ void empezarEpisodio(u8 ep, u8 desdeCero)
         ranas = 0;
         eventos2 = 0;
         eventos3 = 0;
+        extras = 0;
+        flechas = 0;
         if (ep >= 2)
         {
             eventos = EV_EPISODIO1; // as if you had played episode 1
@@ -2250,6 +2346,8 @@ void empezarEpisodio(u8 ep, u8 desdeCero)
         {
             eventos2 = EV2_EPISODIO4; // and episode 4
             monedas = 120;
+            extras = EXTRA_ESCUDO | EXTRA_ARCO; // what Bram sold you
+            flechas = 20;
         }
         if (ep >= 6)
         {
@@ -2264,6 +2362,7 @@ void empezarEpisodio(u8 ep, u8 desdeCero)
         if (ep >= 8)
         {
             eventos3 = EV3_EPISODIO7; // and episode 7: the quartz sword (Bram) and the heart of the foundations
+            extras |= EXTRA_ESCUDO2;
             monedas = 210;
             armas |= 1 << ARMA_CUARZO;
             arma = ARMA_CUARZO;
@@ -2733,6 +2832,174 @@ void herirHeroe(s16 ox, s16 oy, u8 danio)
         empujeY = dy > 0 ? 2 : -2;
 }
 
+// Is (x, y) (a 16x16 thing) in front of the hero? (what the shield covers)
+u8 deFrente(s16 x, s16 y)
+{
+    s16 dx, dy;
+    dx = x - heroeX;
+    dy = y - heroeY;
+    if (direccion == DIR_ABAJO)
+    {
+        if (dy <= 0)
+            return 0;
+        return dy + 4 >= absoluto(dx);
+    }
+    if (direccion == DIR_ARRIBA)
+    {
+        if (dy >= 0)
+            return 0;
+        return 4 - dy >= absoluto(dx);
+    }
+    if (volteado)
+    {
+        if (dx >= 0)
+            return 0;
+        return 4 - dx >= absoluto(dy);
+    }
+    if (dx <= 0)
+        return 0;
+    return dx + 4 >= absoluto(dy);
+}
+
+// The shield stops it: a clink, and you slide back a little (no harm done)
+void rebotarHeroe(s16 ox, s16 oy)
+{
+    s16 dx, dy;
+    sfx(SFX_TINTINEO);
+    empuje = EMPUJE_FRAMES / 2;
+    empujeX = 0;
+    empujeY = 0;
+    dx = heroeX - ox;
+    dy = heroeY - oy;
+    if (absoluto(dx) > absoluto(dy))
+        empujeX = dx > 0 ? 2 : -2;
+    else
+        empujeY = dy > 0 ? 2 : -2;
+}
+
+// An enemy runs into the shield: it bounces off
+void bloquearEnemigo(u8 n)
+{
+    s16 dx, dy;
+    if (enemEmpuje[n])
+        return;
+    sfx(SFX_TINTINEO);
+    dx = enemX[n] - heroeX;
+    dy = enemY[n] - heroeY;
+    enemEmpuje[n] = EMPUJE_FRAMES;
+    enemEmpX[n] = 0;
+    enemEmpY[n] = 0;
+    if (absoluto(dx) > absoluto(dy))
+        enemEmpX[n] = dx > 0 ? 3 : -3;
+    else
+        enemEmpY[n] = dy > 0 ? 3 : -3;
+}
+
+// Shield bash (reinforced shield): what's in front is pushed away and left stunned;
+// on Corvin's shield it makes him reel round, his back to you
+void golpeDeEscudo(void)
+{
+    u8 n;
+    s16 px, py;
+    embestida = 20;
+    sfx(SFX_GOLPE);
+    puntoDelante(&px, &py);
+    for (n = 0; n < MAX_ENEMIGOS; n++)
+        if (enemEstado[n] == EN_VIVO && !enemDormido(n) && seTocan(px - 8, py - 8, enemX[n], enemY[n], 4))
+        {
+            bloquearEnemigo(n);
+            enemEmpuje[n] = EMPUJE_FRAMES * 2;
+            enemAturdido[n] = 90;
+        }
+    if (jefeTipo == JEFE_CORVIN && jefeEnCombate() && !jefeInv && seTocan(px - 8, py - 8, jefeX, jefeY, 4) && ladoCorvin() == jefeDir)
+    {
+        jefeDir = (jefeDir + 2) & 3;
+        jefeTiempo = 0;
+        jefeInv = 12;
+    }
+}
+
+// The arrow leaves the bow, from the hero's hand
+void dispararFlecha(void)
+{
+    flechas--;
+    flechaX = heroeX + 8;
+    flechaY = heroeY + 4;
+    flechaVX = 0;
+    flechaVY = 0;
+    flechaVolteo = 0;
+    if (direccion == DIR_ABAJO)
+    {
+        flechaVY = 2;
+        flechaY += 8;
+        flechaTile = TILE_FLECHA + 2;
+    }
+    else if (direccion == DIR_ARRIBA)
+    {
+        flechaVY = -2;
+        flechaY -= 8;
+        flechaTile = TILE_FLECHA + 2;
+        flechaVolteo = 2;
+    }
+    else
+    {
+        flechaVX = volteado ? -2 : 2;
+        flechaX += volteado ? -8 : 8;
+        flechaTile = TILE_FLECHA;
+        flechaVolteo = volteado;
+    }
+    flechaVida = 60;
+    sfx(SFX_ESPADA);
+}
+
+// The arrow in flight: 4 px per frame, over water and chasms; walls and trees stop it.
+// It hurts enemies and the boss, lights the switches, cuts the brambles and hits targets.
+void moverFlecha(void)
+{
+    u8 n, k, c;
+    if (!flechaVida)
+        return;
+    flechaVida--;
+    for (k = 0; k < 2; k++)
+    {
+        flechaX += flechaVX;
+        flechaY += flechaVY;
+        c = esSolido(flechaX, flechaY);
+        if (c == 1 || c == 3)
+        {
+            flechaVida = 0;
+            return;
+        }
+    }
+    for (n = 0; n < MAX_ENEMIGOS; n++)
+        if (enemEstado[n] == EN_VIVO && !enemInv[n] && !enemDormido(n) && seTocan(flechaX - 8, flechaY - 8, enemX[n], enemY[n], 1))
+        {
+            golpearDesdeHeroe(n, 1, 2);
+            flechaVida = 0;
+            return;
+        }
+    for (n = 0; n < MAX_OBJETOS; n++)
+        if (objActivo[n] && (objTipo[n] == OBJ_DIANA || objTipo[n] == OBJ_INTERRUPTOR || objTipo[n] == OBJ_ZARZA || objTipo[n] == OBJ_PIEDRA_SOL) &&
+            flechaX + 4 > objX[n] && flechaX - 4 < objX[n] + 16 && flechaY + 4 > objY[n] && flechaY - 4 < objY[n] + 16)
+        {
+            tocarObjeto(n);
+            flechaVida = 0;
+            return;
+        }
+    if (jefeTipo != JEFE_MAREN && jefeEnCombate())
+    {
+        if (jefeTipo == JEFE_REFLEJO || jefeTipo == JEFE_CORVIN)
+            c = seTocan(flechaX - 8, flechaY - 8, jefeX, jefeY, 1);
+        else
+            c = flechaX + 8 > jefeX - 4 && flechaX - 8 < jefeX + 36 && flechaY + 8 > jefeY - 12 && flechaY - 8 < jefeY + 32;
+        if (c)
+        {
+            golpearJefe(1);
+            flechaVida = 0;
+        }
+    }
+}
+
 void moverHeroe(void)
 {
     u16 teclas;
@@ -2765,6 +3032,63 @@ void moverHeroe(void)
     // A: talk or use what's in front
     if ((padPulsado & KEY_A) && ataque == 0 && giro == 0 && interactuar())
         return;
+
+    // L: the bow. A moment still, drawing it; then the arrow flies where you look
+    if (arcoTiempo)
+    {
+        arcoTiempo--;
+        escudoArriba = 0;
+        return;
+    }
+    if ((padPulsado & KEY_L) && (extras & EXTRA_ARCO) && ataque == 0 && giro == 0)
+    {
+        if (flechas && !flechaVida)
+        {
+            dispararFlecha();
+            arcoTiempo = 14;
+            escudoArriba = 0;
+            return;
+        }
+        sfx(SFX_TINTINEO); // no arrows left (or one still in the air)
+    }
+
+    // R (held): the shield. Slow steps, always facing the same way, and no sword;
+    // with the reinforced shield, B is a shield bash that pushes and stuns
+    escudoArriba = 0;
+    if ((extras & EXTRA_ESCUDO) && (pad0 & KEY_R) && ataque == 0 && giro == 0)
+    {
+        escudoArriba = 1;
+        carga = 0;
+        corriendo = 0;
+        if (embestida)
+            embestida--;
+        else if ((padPulsado & KEY_B) && (extras & EXTRA_ESCUDO2))
+            golpeDeEscudo();
+        if (reloj & 1)
+        {
+            if ((pad0 & KEY_UP) && puedeIrHeroe(heroeX, heroeY - 1))
+            {
+                heroeY--;
+                andando = 1;
+            }
+            if ((pad0 & KEY_DOWN) && puedeIrHeroe(heroeX, heroeY + 1))
+            {
+                heroeY++;
+                andando = 1;
+            }
+            if ((pad0 & KEY_LEFT) && puedeIrHeroe(heroeX - 1, heroeY))
+            {
+                heroeX--;
+                andando = 1;
+            }
+            if ((pad0 & KEY_RIGHT) && puedeIrHeroe(heroeX + 1, heroeY))
+            {
+                heroeX++;
+                andando = 1;
+            }
+        }
+        return;
+    }
 
     // B: normal attack. Holding B afterwards charges it; releasing it when charged = spin attack.
     if ((padPulsado & KEY_B) && ataque == 0 && giro == 0)
@@ -3111,6 +3435,15 @@ void tocarObjeto(u8 n)
         objFlag[n] = 16; // cut: a puff for 16 frames
         sfx(SFX_GOLPE);
     }
+    else if (objTipo[n] == OBJ_DIANA && !(eventos & EV_DIANA)) // right in the middle: a heart falls from it
+    {
+        eventos |= EV_DIANA;
+        if (vidaMax < VIDA_CONTENEDORES)
+            vidaMax += 2;
+        vida = vidaTotal();
+        sfx(SFX_COFRE);
+        abrirDialogo(DIALOGO_DIANA, ACC_NADA);
+    }
     else if (objTipo[n] == OBJ_PIEDRA_SOL && !objFlag[n] && !(eventos2 & EV2_RELOJ))
     {
         if (objEvento[n] != relojPaso) // out of the order of the sun: they all go out
@@ -3257,7 +3590,7 @@ void actualizarAtaque(void)
         t = DURACION_ATAQUE - ataque;
         base = direccion == DIR_ABAJO ? 0 : direccion == DIR_ARRIBA ? 3 : volteado ? 9 : 6;
         if (t < 4)
-            anguloEspada = (barrido[base] * 2 - barrido[base + 1]) & 7; // wind-up: sword back
+            anguloEspada = preparar[base / 3]; // wind-up: sword back
         else if (t < 7)
             anguloEspada = barrido[base];
         else if (t < 10)
@@ -3326,6 +3659,11 @@ void recogerPremio(u8 n)
     else if (enemPremio[n] == PREMIO_MONEDA)
     {
         ganarMonedas(VALOR_MONEDA);
+        sfx(SFX_MONEDA);
+    }
+    else if (enemPremio[n] == PREMIO_FLECHAS)
+    {
+        flechas = flechas + 5 > MAX_FLECHAS ? MAX_FLECHAS : flechas + 5;
         sfx(SFX_MONEDA);
     }
     else
@@ -3404,6 +3742,8 @@ void moverEnemigo(u8 n)
                 enemPremio[n] = PREMIO_MONEDA;
             else if (r < 7 && materialDe[enemTipo[n]] != MAT_NINGUNO)
                 enemPremio[n] = PREMIO_MATERIAL;
+            else if ((extras & EXTRA_ARCO) && flechas < MAX_FLECHAS)
+                enemPremio[n] = PREMIO_FLECHAS;
             else
                 enemEstado[n] = EN_MUERTO;
             enemTiempo[n] = 0;
@@ -3439,6 +3779,11 @@ void moverEnemigo(u8 n)
             enemX[n] += enemEmpX[n];
         if (enemigoPuede(n, enemX[n], enemY[n] + enemEmpY[n]))
             enemY[n] += enemEmpY[n];
+        return;
+    }
+    if (enemAturdido[n]) // stunned by a shield bash: it doesn't move
+    {
+        enemAturdido[n]--;
         return;
     }
 
@@ -3711,8 +4056,13 @@ void comprobarDanio(void)
         return;
     }
     for (n = 0; n < MAX_ENEMIGOS; n++)
-        if (enemEstado[n] == EN_VIVO && !enemDormido(n) && seTocan(heroeX, heroeY, enemX[n], enemY[n], 3))
+        if (enemEstado[n] == EN_VIVO && !enemDormido(n) && !enemAturdido[n] && seTocan(heroeX, heroeY, enemX[n], enemY[n], 3))
         {
+            if (escudoArriba && deFrente(enemX[n], enemY[n]))
+            {
+                bloquearEnemigo(n);
+                continue;
+            }
             herirHeroe(enemX[n], enemY[n], danioDe[enemTipo[n]]);
             return;
         }
@@ -3720,18 +4070,30 @@ void comprobarDanio(void)
     {
         if (jefeEnCombate() && seTocan(heroeX, heroeY, jefeX, jefeY, 3))
         {
-            herirHeroe(jefeX, jefeY, 1);
+            if (escudoArriba && deFrente(jefeX, jefeY))
+                rebotarHeroe(jefeX, jefeY);
+            else
+                herirHeroe(jefeX, jefeY, 1);
             return;
         }
     }
     else if (jefeTipo != JEFE_REFLEJO && jefeTipo != JEFE_MAREN && jefeEnCombate() && !(jefeTipo == JEFE_CUSTODIO && jefeEstado == CU_CANSADO) && heroeX + 12 > jefeX && heroeX < jefeX + 28 && heroeY + 12 > jefeY && heroeY < jefeY + 28)
     {
-        herirHeroe(jefeX + 8, jefeY + 8, (jefeTipo == JEFE_LOBO || jefeTipo == JEFE_CUSTODIO) ? 1 : 2);
+        if (escudoArriba && deFrente(jefeX + 8, jefeY + 8))
+            rebotarHeroe(jefeX + 8, jefeY + 8);
+        else
+            herirHeroe(jefeX + 8, jefeY + 8, (jefeTipo == JEFE_LOBO || jefeTipo == JEFE_CUSTODIO) ? 1 : 2);
         return;
     }
     for (n = 0; n < MAX_ESQUIRLAS; n++)
         if (esqVida[n] && absoluto((esqX[n] >> 2) - (heroeX + 8)) < 9 && absoluto((esqY[n] >> 2) - (heroeY + 8)) < 9)
         {
+            if (escudoArriba && deFrente((esqX[n] >> 2) - 8, (esqY[n] >> 2) - 8)) // the shield stops it
+            {
+                esqVida[n] = 0;
+                sfx(SFX_TINTINEO);
+                continue;
+            }
             esqVida[n] = 0;
             herirHeroe((esqX[n] >> 2) - 8, (esqY[n] >> 2) - 8, 1);
             return;
@@ -4066,7 +4428,7 @@ void actualizarReflejo(void)
             t = jefeTiempo - 8;
             base = rfDir == DIR_ABAJO ? 0 : rfDir == DIR_ARRIBA ? 3 : rfVolteado ? 9 : 6;
             if (t < 4)
-                rfAngulo = (barrido[base] * 2 - barrido[base + 1]) & 7;
+                rfAngulo = preparar[base / 3];
             else if (t < 7)
                 rfAngulo = barrido[base];
             else if (t < 10)
@@ -4579,7 +4941,7 @@ void escribirOAM(u8 id, s16 sx, s16 sy, u8 volteo, u16 tile, u8 paleta, u8 grand
     o[0] = sx;
     o[1] = sy;
     o[2] = tile;
-    o[3] = (volteo ? 0x70 : 0x30) | (paleta << 1) | (tile >> 8);
+    o[3] = (volteo == 2 ? 0xB0 : volteo ? 0x70 : 0x30) | (paleta << 1) | (tile >> 8);
     k = 512 + (id >> 4); // high bits: 9th bit of X and size
     pos = (id >> 2) & 3;
     oamMemory[k] = (oamMemory[k] & mascaraAlta[pos]) | valorAlto[(pos << 2) | (sx < 0 ? 1 : 0) | (grande << 1)];
@@ -4850,7 +5212,12 @@ void dibujarObjetos(void)
         {
             bote = ((reloj >> 4) & 1) ? 1 : 0;
             ponerSprite(id, objX[n] + 8, objY[n] - 18 - bote, 0, zona >= ZONA_GNOMON ? TILE_PIEDRA : objEvento[n] == EV_LUZ_AMBAR ? TILE_CRISTAL : TILE_ROCIO,
-                        zona >= ZONA_GNOMON ? PAL_ZONA3 : PAL_UI, OBJ_SMALL); // (the summit's Light uses the same tile)
+                        (zona >= ZONA_GNOMON || objEvento[n] == EV_LUZ_AMBAR) ? PAL_ZONA3 : PAL_ZONA4, OBJ_SMALL); // (the summit's Light uses the same tile)
+            continue;
+        }
+        if (tipo == OBJ_DIANA) // the target (with the arrow in it, once hit)
+        {
+            ponerSprite(id, objX[n], objY[n] - 4, 0, (eventos & EV_DIANA) ? TILE_DIANA + 2 : TILE_DIANA, PAL_ZONA3, OBJ_SMALL);
             continue;
         }
         if (tipo == OBJ_HABITANTE) // the people of Velaluna; they breathe at different rhythms
@@ -4884,9 +5251,9 @@ void dibujarObjetos(void)
             if ((reloj >> 5) & 1)
                 tile += 4;
         }
-        else if (tipo == OBJ_ESTANTE)
-            tile += objEvento[n] << 1;
-        ponerSprite(id, objX[n] + objDX[tipo], objY[n] + objDY[tipo], 0, tile, objPal[tipo], objGrande[tipo]);
+        else if (tipo == OBJ_ESTANTE) // shelves: the swords and the armor (palette 1), the shield, the bow and the arrows (4)
+            tile = iconoEstante[objEvento[n]];
+        ponerSprite(id, objX[n] + objDX[tipo], objY[n] + objDY[tipo], 0, tile, (tipo == OBJ_ESTANTE && objEvento[n] >= 4) ? PAL_ZONA4 : objPal[tipo], objGrande[tipo]);
     }
 }
 
@@ -4910,16 +5277,18 @@ void dibujarSombra(void)
 
 // HUD: hearts (2 health points each), key, bracelet and coin (the digits go on BG3).
 // Only redrawn when something in it changes: it's 9 sprites, too many to write every frame.
-u8 hudVida, hudTotal, hudLlaves, hudBrazalete, hudFijo; // what's drawn now (hudFijo = 0: redraw)
+u8 hudVida, hudTotal, hudLlaves, hudBrazalete, hudArco, hudFijo; // what's drawn now (hudFijo = 0: redraw)
 void dibujarHUD(void)
 {
-    u8 n, id, total, braz, x;
+    u8 n, id, total, braz, x, arco;
     total = vidaTotal();
     braz = (eventos & EV_BRAZALETE) ? 1 : 0;
+    arco = extras & EXTRA_ARCO;
     hudActualizar();
-    if (hudFijo && vida == hudVida && total == hudTotal && llaves == hudLlaves && braz == hudBrazalete)
+    if (hudFijo && vida == hudVida && total == hudTotal && llaves == hudLlaves && braz == hudBrazalete && arco == hudArco)
         return;
     hudFijo = 1;
+    hudArco = arco;
     hudVida = vida;
     hudTotal = total;
     hudLlaves = llaves;
@@ -4943,6 +5312,10 @@ void dibujarHUD(void)
     else
         ocultar(SPR_OBJETO_HUD);
     ponerSpritePantalla(SPR_MONEDA_HUD, 207, 4, TILE_MONEDA, PAL_UI, OBJ_SMALL);
+    if (arco)
+        ponerSpritePantalla(SPR_FLECHA_HUD, 159, 4, TILE_FLECHA, PAL_UI, OBJ_SMALL);
+    else
+        ocultar(SPR_FLECHA_HUD);
 }
 
 // Streaks of wind crossing the screen during a gust (they use the villagers' slots)
@@ -4968,13 +5341,14 @@ void dibujar(void)
 {
     u16 f;
     u8 n, id;
+    s16 x, y;
 
     // Hero: blinks while invulnerable
     if (invulnerable && (invulnerable & 4))
         ocultar(SPR_HEROE);
     else
     {
-        if (giro)
+        if (giro || arcoTiempo)
             f = FOT_ATAQUE + direccion;
         else if (ataque)
             f = (DURACION_ATAQUE - ataque < 4 ? FOT_PREPARAR : FOT_ATAQUE) + direccion;
@@ -4989,6 +5363,38 @@ void dibujar(void)
     if (anguloEspada != 255)
         ponerSprite(anguloEspada >= 5 ? SPR_ESPADA_DETRAS : SPR_ESPADA_DELANTE,
                     heroeX + angX[anguloEspada], heroeY + angY[anguloEspada] + espadaDY[anguloEspada], 0, tileEspada[anguloEspada], PAL_ESPADA, OBJ_SMALL);
+    else if (arcoTiempo) // the bow, drawn in the direction you shoot (same slots as the sword)
+    {
+        if (direccion == DIR_ABAJO)
+            ponerSprite(SPR_ESPADA_DELANTE, heroeX, heroeY + 4, 0, TILE_ARCO, PAL_UI, OBJ_SMALL);
+        else if (direccion == DIR_ARRIBA)
+            ponerSprite(SPR_ESPADA_DETRAS, heroeX, heroeY - 17, 2, TILE_ARCO, PAL_UI, OBJ_SMALL); // above the head
+        else
+            ponerSprite(SPR_ESPADA_DELANTE, heroeX + (volteado ? -9 : 9), heroeY - 3, volteado, TILE_ARCO + 2, PAL_UI, OBJ_SMALL);
+    }
+    else if (extras & EXTRA_ESCUDO) // the shield: raised in front with R; otherwise on the arm
+    {
+        f = (extras & EXTRA_ESCUDO2) ? TILE_ESCUDO_REFORZADO : TILE_ESCUDO_HEROE;
+        n = escudoArriba ? 1 : 0;
+        if (direccion == DIR_ABAJO)
+            ponerSprite(SPR_ESPADA_DELANTE, heroeX + (n ? 0 : 7), heroeY + (n ? 1 : -2), 0, f, PAL_UI, OBJ_SMALL);
+        else if (direccion == DIR_ARRIBA)
+            ponerSprite(SPR_ESPADA_DETRAS, heroeX + (n ? 0 : -7), heroeY - (n ? 15 : 4), 0, f, PAL_UI, OBJ_SMALL); // raised: it shows over the head
+        else
+        {
+            f = (extras & EXTRA_ESCUDO2) ? TILE_ESCUDO_REFORZADO_LADO : TILE_ESCUDO_HEROE + 2;
+            x = n ? 8 : 2;
+            if (embestida > 12)
+                x += 4; // shield bash: the shield goes forward
+            ponerSprite(SPR_ESPADA_DELANTE, heroeX + (volteado ? -x : x), heroeY - 2, volteado, f, PAL_UI, OBJ_SMALL);
+        }
+    }
+
+    // The arrow in flight
+    if (flechaVida)
+        ponerSprite(SPR_FLECHA, flechaX - 8, flechaY - 8, flechaVolteo, flechaTile, PAL_UI, OBJ_SMALL);
+    else
+        ocultar(SPR_FLECHA);
 
     // Trail of the swing (normal attack) or of the spin (when passing through the 4 main directions)
     f = 255;
@@ -4998,12 +5404,28 @@ void dibujar(void)
         f = direccion;
     if (f != 255)
     {
+        // the trail is two 16x16 pieces (the empty part of the old 32x32 frame isn't stored)
         n = (f == DIR_LADO) ? (volteado ? 4 : 0) : (f == DIR_ABAJO ? 2 : 6);
-        ponerSprite(SPR_TAJO, heroeX + 8 + angX[n] - 16, heroeY + 2 + angY[n] - 16, f == DIR_LADO && volteado,
-                    tileDe(FOT_TAJO + f), PAL_UI, OBJ_LARGE);
+        x = heroeX + 8 + angX[n] - 16;
+        y = heroeY + 2 + angY[n] - 16;
+        if (f == DIR_LADO)
+        {
+            ponerSprite(SPR_TAJO, x + 8, y, volteado, TILE_TAJO_LADO, PAL_UI, OBJ_SMALL);
+            ponerSprite(SPR_TAJO2, x + 8, y + 16, volteado, TILE_TAJO_LADO + 2, PAL_UI, OBJ_SMALL);
+        }
+        else
+        {
+            n = (f == DIR_ABAJO) ? 8 : 9;
+            f = (f == DIR_ABAJO) ? TILE_TAJO_ABAJO : TILE_TAJO_ARRIBA;
+            ponerSprite(SPR_TAJO, x, y + n, 0, f, PAL_UI, OBJ_SMALL);
+            ponerSprite(SPR_TAJO2, x + 16, y + n, 0, f + 2, PAL_UI, OBJ_SMALL);
+        }
     }
     else
+    {
         ocultar(SPR_TAJO);
+        ocultar(SPR_TAJO2);
+    }
 
     // Dust from running
     for (n = 0; n < 2; n++)
@@ -5050,7 +5472,7 @@ void dibujar(void)
             if (enemTiempo[n] > DURACION_PREMIO - 100 && (reloj & 4)) // blinks before vanishing
                 ocultar(id);
             else
-                ponerSprite(id, enemX[n], enemY[n], 0, enemPremio[n] == PREMIO_CORAZON ? TILE_CORAZONCITO : enemPremio[n] == PREMIO_MONEDA ? TILE_MONEDA : TILE_SAQUITO,
+                ponerSprite(id, enemX[n], enemY[n], 0, enemPremio[n] == PREMIO_CORAZON ? TILE_CORAZONCITO : enemPremio[n] == PREMIO_MONEDA ? TILE_MONEDA : enemPremio[n] == PREMIO_FLECHAS ? TILE_FLECHA : TILE_SAQUITO,
                             PAL_UI, OBJ_SMALL);
         }
         else if (enemTipo[n] == TIPO_LOBO) // legs stretched while it lunges
@@ -5395,6 +5817,7 @@ void bucleJuego(void)
         actualizarBloque();
         reiniciarPuzle();
         actualizarAtaque();
+        moverFlecha();
         for (i = 0; i < MAX_ENEMIGOS; i++)
             moverEnemigo(i);
         moverProyectiles();

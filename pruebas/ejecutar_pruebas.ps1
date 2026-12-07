@@ -99,6 +99,10 @@ if (Toca "tienda") {
     "Tienda, equipo y hostal"
     $total += Mostrar (Ejecutar "tienda.lua") @("la estanteria de la herreria ofrece su arma", "comprar la espada de hierro en la estanteria", "Bram forja la espada de cuarzo (con 5 cristales)", "la hoja de la espada cambia de color", "menu de equipo: cambiar de arma", "recoger una moneda", "dentro del hostal: descansar y guardar (SRAM)", "CONTINUAR en el titulo vuelve al hostal")
 }
+if (Toca "escudo_arco") {
+    "Escudo y arco"
+    $total += Mostrar (Ejecutar "escudo_arco.lua") @("una flecha cruza el estanque y acierta en la diana", "la diana da un contenedor de corazon", "el escudo alzado para al escarabajo sin herir", "sin escudo el escarabajo hiere", "golpe de escudo reforzado: aturde", "comprar el escudo de roble", "comprar el arco y 20 flechas", "comprar 10 flechas; contador en el HUD", "Bram refuerza el escudo")
+}
 if (Toca "episodio4") {
     "Episodio 4 completo"
     $total += Mostrar (Ejecutar "episodio4.lua") @("se elige el episodio 4 en el titulo y empieza en Brezal", "llega al sendero de la montana", "botas de viento conseguidas", "andando no se cruza el abismo", "corriendo con las botas se salta el abismo", "las rachas de viento empujan al heroe", "la cabra embiste si te alineas con ella", "se salta el segundo abismo y se llega a la cumbre", "Nyra cuenta la verdad y empieza el duelo (5 de vida)", "Nyra cae al vacio", "Luz de Viento conseguida", "pantalla de FIN DEL EPISODIO 4")

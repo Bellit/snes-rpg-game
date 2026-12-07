@@ -14,6 +14,9 @@ emu.addEventCallback(function()
   if not PARTIDA_LISTA then return end
   frame = frame + 1
   emu.write(DIR.invulnerable, 59, W) -- after the decrement it's 58: visible phase of the blink
+  if frame == 10 then -- a beetle next to the hero (where they wander depends on the timing)
+    emu.write(DIR.enemEstado, 1, W); emu.writeWord(DIR.enemX, emu.readWord(DIR.heroeX, W) + 64, W); emu.writeWord(DIR.enemY, emu.readWord(DIR.heroeY, W), W)
+  end
   if frame == 30 then a = contar(255, 214, 173); b = contar(132, 49, 181); c = contar(231, 57, 74) end
   if frame == 45 then
     d = contar(255, 255, 255)

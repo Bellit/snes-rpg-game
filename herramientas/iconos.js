@@ -88,3 +88,61 @@ function brillo(grande) { // sparkle: no outline, just light
 }
 
 module.exports = { corazon, corazonPequeno, llave, cristalAmbar, cristalRocio, brazalete, moneda, saquito, destello, polvo, brillo };
+
+// ---------------------------------------------------------------- shield, bow and arrows
+// The shield of oak (seen from the front: a round shield with a golden boss) and, reinforced by
+// Bram, with a rim of steel and a red sun. Side: the same shield seen edge-on (a thin rounded plank).
+function escudoFrente(reforzado = false) {
+  const l = L();
+  bola(l, 8, 8, 6, 6.4, reforzado ? ['W2', 'W3', 'W'] : ['OR0', 'OR0', 'PL0']);
+  bola(l, 8, 8, 4.4, 4.8, reforzado ? ['RC1', 'RC2', 'RC3'] : ['OR0', 'PL0', 'PL1']);
+  if (!reforzado) for (let y = 4; y < 13; y++) pon(l, 8, y, 'OR0'); // the planks
+  bola(l, 8, 8, 1.6, 1.6, ['OR0', 'AM', 'AM2']); // the boss
+  return contorno(l);
+}
+function escudoLado(reforzado = false) {
+  const l = L();
+  for (let y = 2; y < 15; y++) {
+    const w = y < 4 || y > 12 ? 1 : 2;
+    for (let x = 7 - w + 1; x <= 7 + w - 1 + 1; x++) pon(l, x, y, x === 7 - w + 1 ? (reforzado ? 'W3' : 'PL1') : reforzado ? 'W2' : 'OR0');
+  }
+  pon(l, 9, 8, 'AM'); pon(l, 10, 8, 'AM2'); // the boss, sticking out
+  return contorno(l);
+}
+// The bow: a curved stave of wood with a light string. vertical = held to the side
+function arco(vertical = false) {
+  const l = L();
+  for (let k = -6; k <= 6; k++) {
+    const curva = Math.round(3.2 - (k * k) / 12);
+    const [x, y] = vertical ? [6 + curva, 8 + k] : [8 + k, 6 + curva];
+    pon(l, x, y, Math.abs(k) > 4 ? 'PL0' : 'OR0');
+    if (Math.abs(k) <= 5) pon(l, vertical ? 6 : 8 + k, vertical ? 8 + k : 6, 'PL1'); // the string
+  }
+  return contorno(l);
+}
+// An arrow: pointing right (horizontal) or down (vertical)
+function flecha(vertical = false) {
+  const l = L();
+  const p = (a, b, c) => pon(l, vertical ? b : a, vertical ? a : b, c);
+  for (let a = 2; a <= 11; a++) p(a, 7, 'PL1');
+  p(12, 6, 'W3'); p(12, 7, 'W'); p(12, 8, 'W3'); p(13, 7, 'W'); p(11, 6, 'W2'); p(11, 8, 'W2'); // the tip
+  for (const a of [2, 3, 4]) { p(a, 6, 'RC2'); p(a, 8, 'RC2'); } // the feathers
+  p(1, 5, 'RC1'); p(1, 9, 'RC1');
+  return contorno(l);
+}
+module.exports.escudoFrente = escudoFrente;
+module.exports.escudoLado = escudoLado;
+module.exports.arco = arco;
+module.exports.flecha = flecha;
+// A straw target on a post (the islet of the forest pond); clavada = with an arrow in it
+function diana(clavada = false) {
+  const l = L();
+  caja(l, 7, 10, 9, 16, 'OR0'); // the post
+  bola(l, 8, 7, 6, 6, ['PL0', 'PL1']);
+  bola(l, 8, 7, 4, 4, ['RC1', 'RC2']);
+  bola(l, 8, 7, 2.2, 2.2, ['PL1', 'W']);
+  bola(l, 8, 7, 1, 1, ['RC2']);
+  if (clavada) { for (let x = 9; x < 15; x++) pon(l, x, 6, 'PL1'); pon(l, 14, 5, 'RC2'); pon(l, 14, 7, 'RC2'); }
+  return contorno(l);
+}
+module.exports.diana = diana;

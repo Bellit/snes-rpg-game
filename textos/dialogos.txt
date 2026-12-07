@@ -218,6 +218,25 @@ Bram: Cuero curtido de Brezal. Aguanta golpes que te tumbarían.
 
 ¡Ya llevas puesta la cota de cuero!
 
+[COMPRA_ESCUDO]
+Bram: Roble con un aro de hierro. No es bonito, pero para casi todo lo que te tiren de frente.
+
+¡Tienes el escudo de roble! Mantén R para alzarlo: andarás despacio, pero lo que te venga de frente rebotará.
+
+[COMPRA_ARCO]
+Bram: Tejo de la ladera, cuerda de tripa. Apunta donde miras y suelta.
+
+¡Tienes el arco! Pulsa L para disparar. Las flechas vuelan sobre el agua y los abismos y pueden tocar lo que la espada no alcanza.
+
+[COMPRA_FLECHAS]
+Bram: Diez flechas con punta de hierro. Si las pierdes, aquí tengo más.
+
+# La diana del islote del bosque: solo se alcanza con una flecha.
+[DIANA]
+¡Justo en el centro! Bajo la diana, alguien escondió un regalo para el que tuviera buena puntería.
+
+¡Has conseguido un contenedor de corazón!
+
 # Marta ofrece el hostal (después de su diálogo de siempre).
 [HOSTAL_GUARDADO]
 Duermes como un tronco. Tu vida se ha recuperado y tu viaje queda guardado.

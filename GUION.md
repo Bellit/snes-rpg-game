@@ -175,9 +175,10 @@ En el **hostal de Marta** se descansa (vida llena) y se **guarda la partida**; e
 
 Ideas para ir metiendo a medida que avanza la historia:
 
-- **Escudo:** un botón para cubrirse y parar golpes y proyectiles de frente; más adelante, un golpe de escudo que empuja y aturde (útil contra enemigos con coraza). Podría conseguirse en el episodio 4 y mejorarse en la herrería de Bram.
-- **Arco:** disparar flechas a distancia, con munición que se compra o se encuentra. Puzles que solo se resuelven con el arco: dianas o interruptores lejanos, cuerdas que sostienen puentes, ojos de estatuas que hay que acertar desde el otro lado de un foso.
-- **Animaciones de la espada:** seguir afinando cómo la sujeta Aren en cada dirección y en el ataque giratorio.
+- ✅ **Escudo** *(hecho)*: el escudo de roble se compra en la herrería (40 monedas). Con **R** mantenido Aren lo alza: anda despacio y para de frente los golpes y las esquirlas; los enemigos rebotan. Bram lo forja como **escudo reforzado** (30 monedas, 3 caparazones y 2 cristales): con R + **B** da un golpe de escudo que empuja y aturde; a Corvin le hace girar y le deja la espalda al aire.
+- ✅ **Arco** *(hecho)*: el arco con 20 flechas se compra en la herrería (50 monedas), y 10 flechas más por 10 monedas (máximo 50). Los enemigos a veces sueltan 5 flechas. Con **L** se dispara: la flecha vuela sobre el agua y los abismos, hiere a enemigos y jefes, enciende interruptores, corta zarzas y gira las piedras del reloj de sol. Primer puzle: una **diana en el islote del estanque del bosque** que da un contenedor de corazón.
+- **Arco, más puzles:** cuerdas que sostienen puentes, ojos de estatuas que hay que acertar desde el otro lado de un foso.
+- ✅ **Animaciones de la espada** *(hecho)*: de lado, Aren echa la espada atrás por encima del hombro antes del tajo, y la estela se dibuja en trozos de 16x16. `graficos/vista_equipo.png` enseña todas las posturas (tajo, giro, escudo y arco) con las mismas posiciones que el juego, para seguir afinándolas.
 
 ## Tono y temas
 

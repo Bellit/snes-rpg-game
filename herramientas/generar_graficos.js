@@ -43,6 +43,7 @@ rect(bosque, 15, 7, 27, 8, '=');
 bosque[6][26] = 'c';
 rect(bosque, 4, 10, 9, 14, 'w');
 varios(bosque, [[4, 10], [9, 10], [4, 14], [9, 14]], '.');
+rect(bosque, 6, 12, 7, 12, '.'); // an islet with an old target: only an arrow gets there
 rect(bosque, 2, 18, 14, 19, '=');
 varios(bosque, [[3, 3], [7, 2], [11, 4], [19, 3], [20, 11], [24, 13], [28, 16], [12, 23], [5, 24], [26, 23], [20, 20], [9, 16], [27, 10], [3, 7], [18, 25]], 'T');
 varios(bosque, [[12, 11], [22, 17], [6, 21]], 'o');
@@ -252,7 +253,7 @@ const herreria = deTexto([
   '################################',
   '#########mmmmmmmmmmmmmm#########',
   '#########mmmmmmmmmmmmmm#########',
-  '#########:eee::::::ff:q#########',
+  '#########:eeeeeee::ff:q#########',
   '#########::::::::::::::#########',
   '#########::::::::::y:::#########',
   '#########:::::nnnn:::::#########',
@@ -518,7 +519,7 @@ function colisiones(z) {
   const solidos = [];
   z.forEach((fila, by) => {
     if (fila.length !== ANCHO) throw new Error(`fila ${by} mide ${fila.length}`);
-    fila.forEach((ch) => solidos.push(PASABLE.has(ch) ? 0 : ch === 'n' ? 2 : ch === 'T' ? 3 : ch === 'h' ? 4 : ch === 'Y' || ch === 'R' ? 5 : ch === 'Z' ? 6 : 1)); // 'R' (sleeping roots) is floor only at night, like a bridge // 5 = shadow bridge, 6 = shadow brambles (night only) // 2 = counter (you talk across it), 3 = tree
+    fila.forEach((ch) => solidos.push(PASABLE.has(ch) ? 0 : ch === 'n' ? 2 : ch === 'T' ? 3 : ch === 'h' ? 4 : ch === 'Y' || ch === 'R' ? 5 : ch === 'Z' ? 6 : ch === 'w' ? 7 : 1)); // 'R' (sleeping roots) is floor only at night, like a bridge // 5 = shadow bridge, 6 = shadow brambles (night only) // 2 = counter (you talk across it), 3 = tree
   });
   return Buffer.from(solidos);
 }
@@ -793,15 +794,33 @@ for (const dir of ['abajo', 'arriba', 'lado']) for (const paso of [0, 1, -1]) ma
 for (const dir of ['abajo', 'arriba', 'lado']) marcos.push(PJ.heroe(dir, 0, true));
 marcos.forEach((m, k) => pegar(m, ...celda(k)));
 ['abajo', 'arriba', 'lado'].forEach((dir, n) => pegar(PJ.heroe(dir, 0, 'preparar'), ...celda(12 + n)));
-['abajo', 'arriba', 'lado'].forEach((dir, n) => pegar(ARTE.tajo(dir), ...celda(16 + n)));
+// The trails of the swing fill only a band of 32x16 (down, up) or 16x32 (side) of their 32x32
+// frame: they are cut into 16x16 pieces, and the room left holds the shield, the bow and the arrow.
+//   256 258: trail down (from y 8 of its frame)   260 262: trail up (from y 9)
+//   288 290: trail side (from x 8; top, bottom)  292 294: shield of oak (front, side)
+//   264 266: arrow (right, down)                  296 298: bow (horizontal, vertical)
+//   332 362: shield reinforced (front, side)
+function trozoTajo(spr, x0, y0, ancho, alto) {
+  for (let y = 0; y < 32; y++) for (let x = 0; x < 32; x++) {
+    if (spr.px[y * 32 + x] && (x < x0 || x >= x0 + ancho || y < y0 || y >= y0 + alto)) throw new Error('la estela se sale de su banda');
+  }
+  return (dx, dy, tx, ty) => { const t = ARTE.lienzo(16, 16); for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) t.px[y * 16 + x] = spr.px[(y0 + ty + y) * 32 + x0 + tx + x]; pegar(t, dx, dy); };
+}
+{
+  const ab = trozoTajo(ARTE.tajo('abajo'), 0, 8, 32, 16); ab(0, 128, 0, 0); ab(16, 128, 16, 0);
+  const ar = trozoTajo(ARTE.tajo('arriba'), 0, 9, 32, 16); ar(32, 128, 0, 0); ar(48, 128, 16, 0);
+  const la = trozoTajo(ARTE.tajo('lado'), 8, 0, 16, 32); la(0, 144, 0, 0); la(16, 144, 0, 16);
+}
 const IC = require('./iconos'); // HUD icons and effects in the childlike style
+pegar(IC.escudoFrente(), 32, 144); pegar(IC.escudoLado(), 48, 144);
+pegar(IC.flecha(), 64, 128); pegar(IC.flecha(true), 80, 128); pegar(IC.arco(), 64, 144); pegar(IC.arco(true), 80, 144);
 pegar(IC.destello(), 96, 96); pegar(IC.corazon(2), 112, 96); pegar(IC.corazon(1), 96, 112); pegar(IC.corazon(0), 112, 112);
 pegar(IC.polvo(true), 96, 128); pegar(IC.polvo(false), 112, 128); pegar(IC.brillo(true), 96, 144); pegar(IC.brillo(false), 112, 144);
 [[0, 160], [16, 160], [0, 176], [16, 176], [32, 160], [48, 160], [32, 176], [48, 176]].forEach(([x, y], a) => pegar(PJ.espadaAngulo(a), x, y));
 [[7, 7, 'W'], [8, 7, 'AM2'], [7, 8, 'AM2'], [8, 8, 'AM'], [6, 7, 'AM'], [9, 8, 'AM'], [7, 6, 'AM'], [8, 9, 'AM']].forEach(([x, y, c]) => ARTE.pon(hoja, 64 + x, 160 + y, c)); // firefly
-pegar(IC.llave(), 80, 160); pegar(IC.corazonPequeno(), 64, 176); pegar(IC.cristalAmbar(), 80, 176);
+pegar(IC.llave(), 80, 160); pegar(IC.corazonPequeno(), 64, 176); pegar(IC.escudoLado(true), 80, 176); // (the Amber Light went to the sanctuary sheet)
 const E2 = require('./arte_episodio2');
-pegar(IC.cristalRocio(), 96, 160); pegar(IC.brazalete(), 112, 160); // 23 small: Dew Light 332, bracelet 334
+pegar(IC.escudoFrente(true), 96, 160); pegar(IC.brazalete(), 112, 160); // 23 small: shield reinforced 332 (the Dew Light went to the pond sheet), bracelet 334
 const MEJ = require('./arte_mejoras');
 pegar(IC.moneda(), 96, 176); pegar(IC.saquito(), 112, 176); // coin 364, material pouch 366
 
@@ -859,7 +878,7 @@ function hojaZona(nombre, colocar, regiones) {
   hojasZona.push([nombre, h]);
 }
 const R = (k, paleta, ancho = 32, alto = 32) => { const [x, y] = celda(k - 24); return { x, y, ancho, alto, paleta }; };
-hojaZona('zona0', (c) => { c(24, PJ.escarabajo(0)); c(25, PJ.escarabajo(1)); }, [R(24, 1, 64)]);
+hojaZona('zona0', (c, p) => { c(24, PJ.escarabajo(0)); c(25, PJ.escarabajo(1)); p(IC.diana(), 64, 0); p(IC.diana(true), 80, 0); }, [R(24, 1, 64), { x: 64, y: 0, ancho: 32, alto: 16, paleta: 3 }]); // target 392, hit 394
 hojaZona('zona1', (c) => {
   c(24, PJ.anciano(0)); c(25, PJ.anciano(1)); c(26, PJ.marta(0)); c(27, PJ.marta(1)); c(28, PJ.pip(0)); c(29, PJ.pip(1));
   c(30, PJ.bram(0)); c(31, PJ.bram(1));
@@ -875,7 +894,7 @@ hojaZona('zona3', (c, p) => {
   for (let y = 0; y < 32; y++) for (let x = 0; x < 64; x++) mitadAbajo.px[y * 64 + x] = abierto.px[(y + 32) * 64 + x];
   p(mitadAbajo, 64, 32); // frames 30 31
   c(26, PJ.pip(0));
-  p(E1.esquirla(0), 96, 0); p(E1.esquirla(1), 112, 0);
+  p(E1.esquirla(0), 96, 0); p(E1.esquirla(1), 112, 0); p(IC.cristalAmbar(), 96, 16); // the Amber Light 428
 }, [{ x: 0, y: 0, ancho: 64, alto: 64, paleta: 1 }, { x: 64, y: 32, ancho: 64, alto: 32, paleta: 1 }, R(26, 5), { x: 96, y: 0, ancho: 32, alto: 32, paleta: 3 }]);
 //   lake:     24-25 frog (1), 26-27 Bruno the boatman (3)
 //   temple:   24-25 owl (1), 26-27 chest (3), 28 grille (3), 29 block (3), 30-31 Nyra (4)
@@ -897,7 +916,7 @@ hojaZona('zona8', (c, p) => {
 }, [R(24, 1, 64), R(26, 4, 64), R(28, 3, 64), { x: 64, y: 32, ancho: 16, alto: 16, paleta: 1 }, { x: 80, y: 32, ancho: 16, alto: 16, paleta: 4 }, { x: 64, y: 48, ancho: 16, alto: 16, paleta: 4 }]);
 //   forge:    24 small: iron sword 384, leather armor 386 (1); 30-31 Bram (3)
 //   inn:      26-27 Marta (4)
-hojaZona('zona9', (c, p) => { p(MEJ.iconoEspada(), 0, 0); p(MEJ.iconoCota(), 16, 0); c(30, PJ.bram(0)); c(31, PJ.bram(1)); }, [{ x: 0, y: 0, ancho: 32, alto: 16, paleta: 1 }, R(30, 3, 64)]);
+hojaZona('zona9', (c, p) => { p(MEJ.iconoEspada(), 0, 0); p(MEJ.iconoCota(), 16, 0); p(IC.escudoFrente(), 0, 16); p(IC.arco(true), 16, 16); p(IC.flecha(), 32, 0); c(30, PJ.bram(0)); c(31, PJ.bram(1)); }, [{ x: 0, y: 0, ancho: 32, alto: 16, paleta: 1 }, { x: 0, y: 16, ancho: 32, alto: 16, paleta: 4 }, { x: 32, y: 0, ancho: 16, alto: 16, paleta: 4 }, R(30, 3, 64)]); // shelves: 384 386 (1), shield 416, bow 418, arrows 388 (4)
 hojaZona('zona10', (c) => { c(26, PJ.marta(0)); c(27, PJ.marta(1)); }, [R(26, 4, 64)]);
 //   slope:    24-25 beetle (1), 31 sandstone statue (3)
 //   ruins:    24 gnomon (1), 25 small: sun stone off 388, lit 390, shadow 420 (1), 26-27 chest (3), 28 sun door (1), 31 statue (1)
@@ -987,8 +1006,8 @@ hojaZona('zona14', (c, p) => {
 }, [{ x: 0, y: 0, ancho: 64, alto: 64, paleta: 1 }, { x: 64, y: 0, ancho: 16, alto: 16, paleta: 3 }, { x: 80, y: 0, ancho: 16, alto: 16, paleta: 4 }, { x: 64, y: 16, ancho: 16, alto: 16, paleta: 4 }, { x: 80, y: 16, ancho: 16, alto: 16, paleta: 3 }, R(27, 4)]);
 hojaZona('zona6', (c, p) => {
   c(24, E2.anguilaCabeza(false)); c(25, E2.anguilaCabeza(true)); c(28, E2.anguilaCuello());
-  p(E2.gota(0), 64, 0); p(E2.gota(1), 80, 0); p(E2.onda(0), 64, 16); p(E2.onda(1), 80, 16);
-}, [R(24, 1, 64), R(28, 1), { x: 64, y: 0, ancho: 32, alto: 32, paleta: 3 }]);
+  p(E2.gota(0), 64, 0); p(E2.gota(1), 80, 0); p(E2.onda(0), 64, 16); p(E2.onda(1), 80, 16); p(IC.cristalRocio(), 96, 0); // the Dew Light 396
+}, [R(24, 1, 64), R(28, 1), { x: 64, y: 0, ancho: 32, alto: 32, paleta: 3 }, { x: 96, y: 0, ancho: 16, alto: 16, paleta: 4 }]);
 
 // ---------------------------------------------------------------- text: font, frame and dialogues
 const FUENTE = require('./fuente');
@@ -1043,6 +1062,81 @@ SNES.guardarPNG(path.join(SALIDA, 'vista_zona15.png'), lienzoSendero, ARTE.COLOR
 SNES.guardarPNG(path.join(SALIDA, 'vista_zona16.png'), lienzoCumbre, ARTE.COLORES, 0, 0, 512, 448, 1);
 SNES.guardarPNG(path.join(SALIDA, 'vista_titulo.png'), titulo.lienzo, ARTE.COLORES, 0, 0, 256, 224, 3);
 SNES.guardarPNG(path.join(SALIDA, 'vista_sprites.png'), hoja, ARTE.COLORES, 0, 0, 128, 192, 3, 'G2');
+// Preview of the hero with the sword (swing and spin), the shield and the bow, placed with the
+// same offsets as dibujar() in main.c (to fine-tune how the sword sits in the hand)
+{
+  // the sword offsets are read from main.c, so this preview follows any change there
+  const leer = (n) => fs.readFileSync(path.join(__dirname, '..', 'src', 'main.c'), 'utf8').match(new RegExp(n + '\\[8\\] = \\{([^}]*)\\}'))[1].split(',').map(Number);
+  const angX = leer('angX'), angY = leer('angY');
+  const espadaDY = leer('espadaDY');
+  const tileEspada = [320, 322, 352, 354, 324, 326, 356, 358];
+  const barrido = [1, 2, 3, 7, 6, 5, 7, 0, 1, 5, 4, 3];
+  const CW = 64, CH = 72, HX = 24, HY = 32;
+  const filas = [];
+  // a sprite: tile of the common sheet, size, flip (1 horizontal, 2 vertical), order (lower = on top)
+  const spr = (tile, x, y, tam, volteo, orden) => ({ tile, x, y, tam, volteo, orden });
+  const heroe = (f, volteado) => spr(Math.floor(f / 4) * 64 + (f % 4) * 4, HX - 8, HY - 14, 32, volteado ? 1 : 0, 40);
+  const espada = (a) => spr(tileEspada[a], HX + angX[a], HY + angY[a] + espadaDY[a], 16, 0, a >= 5 ? 44 : 36);
+  const tajo = (dir, volteado) => {
+    const n = dir === 2 ? (volteado ? 4 : 0) : dir === 0 ? 2 : 6;
+    const x = HX + 8 + angX[n] - 16, y = HY + 2 + angY[n] - 16;
+    if (dir === 2) return [spr(288, x + 8, y, 16, volteado, 48), spr(290, x + 8, y + 16, 16, volteado, 164)];
+    const d = dir === 0 ? 8 : 9, t = dir === 0 ? 256 : 260;
+    return [spr(t, x, y + d, 16, 0, 48), spr(t + 2, x + 16, y + d, 16, 0, 164)];
+  };
+  const dirs = [[0, 0], [1, 0], [2, 0], [2, 1]]; // down, up, right, left
+  for (const [dir, vol] of dirs) {
+    const base = dir === 0 ? 0 : dir === 1 ? 3 : vol ? 9 : 6;
+    const fila = [];
+    for (const t of [0, 5, 8, 11]) {
+      const a = t < 4 ? [0, 0, 5, 7][base / 3] : t < 7 ? barrido[base] : t < 10 ? barrido[base + 1] : barrido[base + 2];
+      const c = [heroe((t < 4 ? 12 : 9) + dir, vol), espada(a)];
+      if (t >= 4 && t < 10) c.push(...tajo(dir, vol));
+      fila.push(c);
+    }
+    // shield on the arm, raised, and the bow
+    for (const arriba of [0, 1]) {
+      const c = [heroe(dir * 3, vol)];
+      if (dir === 0) c.push(spr(292, HX + (arriba ? 0 : 7), HY + (arriba ? 1 : -2), 16, 0, 36));
+      else if (dir === 1) c.push(spr(292, HX + (arriba ? 0 : -7), HY - (arriba ? 15 : 4), 16, 0, 44));
+      else { const x = arriba ? 8 : 2; c.push(spr(294, HX + (vol ? -x : x), HY - 2, 16, vol, 36)); }
+      fila.push(c);
+    }
+    const c = [heroe(9 + dir, vol)];
+    if (dir === 0) c.push(spr(296, HX, HY + 4, 16, 0, 36), spr(266, HX, HY + 4 + 10, 16, 0, 168));
+    else if (dir === 1) c.push(spr(296, HX, HY - 17, 16, 2, 44), spr(266, HX, HY - 17 - 8, 16, 2, 168));
+    else c.push(spr(298, HX + (vol ? -9 : 9), HY - 3, 16, vol, 36), spr(264, HX + (vol ? -18 : 18), HY - 4, 16, vol, 168));
+    fila.push(c);
+    filas.push(fila);
+  }
+  // the spin: the 8 angles, with the hero turned as in actualizarAtaque
+  const giro = [];
+  for (let a = 0; a < 8; a++) {
+    const dir = (a === 0 || a === 4) ? 2 : a < 4 ? 0 : 1;
+    const c = [heroe(9 + dir, a === 4), espada(a)];
+    if (!(a & 1)) c.push(...tajo(dir, a === 4));
+    giro.push(c);
+  }
+  filas.push(giro);
+  const ancho = 8 * CW, alto = filas.length * CH;
+  const vista = ARTE.lienzo(ancho, alto);
+  for (let y = 0; y < alto; y++) for (let x = 0; x < ancho; x++) vista.px[y * ancho + x] = ((x >> 3) + (y >> 3)) & 1 ? 'G3' : 'G2';
+  filas.forEach((fila, fy) => fila.forEach((celdaSpr, fx) => {
+    const ox = fx * CW, oy = fy * CH;
+    for (let k = ox; k < ox + CW; k++) ARTE.pon(vista, k, oy + HY + 15, 'G1'); // the ground line, under the feet
+    [...celdaSpr].sort((a, b) => b.orden - a.orden).forEach((s) => {
+      const sx = (s.tile % 16) * 8, sy = Math.floor(s.tile / 16) * 8;
+      for (let y = 0; y < s.tam; y++) for (let x = 0; x < s.tam; x++) {
+        const lx = s.volteo & 1 ? s.tam - 1 - x : x, ly = s.volteo & 2 ? s.tam - 1 - y : y;
+        const c = hoja.px[(sy + ly) * 128 + sx + lx];
+        const px = ox + s.x + x, py = oy + s.y + y;
+        if (c && px >= ox && px < ox + CW && py >= oy && py < oy + CH) vista.px[py * ancho + px] = c;
+      }
+    });
+  }));
+  SNES.guardarPNG(path.join(SALIDA, 'vista_equipo.png'), vista, ARTE.COLORES, 0, 0, ancho, alto, 3);
+  if (process.env.ZOOM) SNES.guardarPNG(process.env.ZOOM, vista, ARTE.COLORES, 0, 0, 4 * CW, alto, 5);
+}
 for (const [nombre, h] of hojasZona) SNES.guardarPNG(path.join(SALIDA, `vista_sprites_${nombre}.png`), h, ARTE.COLORES, 0, 0, 128, 64, 3, 'G2');
 
 console.log('Gráficos generados en graficos/');
